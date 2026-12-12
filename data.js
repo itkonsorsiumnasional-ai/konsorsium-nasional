@@ -44,15 +44,15 @@ const DP=["DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000
 /* img: foto produk, taruh di folder galeri/ lalu isi, contoh img:"galeri/3-negara-7d6n.jpg" (kosong = kartu biru polos) */
 /* price: [kota, harga]. Array kosong = "Hubungi admin" */
 const PACKAGES=[
- {slug:"3-negara-7d6n",img:"tour-3-negara-7d6n.png",name:"Tour 3 Negara Asia 7D6N",type:"3 Negara",route:"Malaysia - Singapore - Thailand (Hat Yai)",days:"7 hari 6 malam",
+ {slug:"3-negara-7d6n",img:"3-negara-7d6n",name:"Tour 3 Negara Asia 7D6N",type:"3 Negara",route:"Malaysia - Singapore - Thailand (Hat Yai)",days:"7 hari 6 malam",
   price:[["Medan",5950000],["Jakarta",6650000],["Surabaya",6990000]],sched:S7,it:IT7,inc:inc(6,"3/4"),exc:exc("650.000",INS),
   costs:["Single supplement: Rp 1.950.000 (low) / Rp 2.750.000 (peak)",...DP],note:"Free cable car Genting Highland"},
- {slug:"3-negara-8d7n",img:"tour-3-negara-bangkok-pattaya-8d7n.png",name:"Tour 3 Negara Asia 8D7N Bangkok Pattaya",type:"3 Negara",route:"Malaysia - Singapore - Bangkok - Pattaya",days:"8 hari 7 malam",
+ {slug:"3-negara-8d7n",img:"3-negara-8d7n",name:"Tour 3 Negara Asia 8D7N Bangkok Pattaya",type:"3 Negara",route:"Malaysia - Singapore - Bangkok - Pattaya",days:"8 hari 7 malam",
   price:[],sched:SS,it:IT8,inc:inc(7,"3"),exc:exc("700.000","Asuransi perjalanan"),
   costs:["Single supplement: Rp 3.000.000 (low) / Rp 4.000.000 (peak)","DP low season: dari Jakarta Rp 6.500.000, dari Surabaya Rp 8.500.000, Land Tour Only Rp 3.500.000","Pelunasan 20 hari sebelum berangkat"],note:"Free cable car Genting Highland"},
- {slug:"2-negara-4d3n",img:"tour-2-negara-4d3n.png",name:"Tour 2 Negara 4D3N",type:"2 Negara",route:"Malaysia - Singapore",days:"4 hari 3 malam",
+ {slug:"2-negara-4d3n",img:"2-negara-4d3n",name:"Tour 2 Negara 4D3N",type:"2 Negara",route:"Malaysia - Singapore",days:"4 hari 3 malam",
   price:[],sched:SS,it:IT4,inc:["Bagasi kabin 7 kg",...inc(3,"3")],exc:exc("550.000",INS),costs:["Single supplement: Rp 1.450.000 (low) / Rp 2.200.000 (peak)",...DP],note:"Free cable car Genting Highland"},
- {slug:"2-negara-5d4n",img:"tour-2-negara-5d4n.png",name:"Tour 2 Negara 5D4N",type:"2 Negara",route:"Malaysia - Singapore",days:"5 hari 4 malam",
+ {slug:"2-negara-5d4n",img:"2-negara-5d4n",name:"Tour 2 Negara 5D4N",type:"2 Negara",route:"Malaysia - Singapore",days:"5 hari 4 malam",
   price:[],sched:SS,it:IT5,inc:["Bagasi kabin 7 kg",...inc(4,"3")],exc:exc("550.000",INS),costs:["Single supplement: Rp 1.700.000 (low) / Rp 2.450.000 (peak)",...DP],note:"Free cable car Genting Highland"}];
 
 /* Flyer: taruh file di folder materi/ lalu isi, contoh {judul:"Flyer 3 Negara",file:"materi/flyer-3-negara.jpg"} */
