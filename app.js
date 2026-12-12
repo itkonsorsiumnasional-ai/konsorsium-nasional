@@ -1,5 +1,8 @@
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s);
+const FOTO_BAWAAN=["galeri/hero.jpg","galeri/hero.jpg","galeri/hero.jpg","galeri/hero.jpg"];
+const POS=["50% 25%","15% 70%","85% 70%","50% 85%"];
+PACKAGES.forEach((p,i)=>{p.foto=p.img||FOTO_BAWAAN[i%4];p.pos=p.img?"center":POS[i%4]});
 const wa=m=>`https://wa.me/${SITE.wa}?text=${encodeURIComponent(m)}`;
 const rp=n=>"Rp "+n.toLocaleString("id-ID");
 const li=a=>a.map(x=>`<li>${x}</li>`).join("");
@@ -7,8 +10,8 @@ const MONTH=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
 const today=new Date();today.setHours(0,0,0,0);
 const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{const[y,m]=ym.split("-").map(Number);return{d:new Date(y,m-1,parseInt(t)),peak:t.endsWith("*")}})).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
 const label=d=>`${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
-const minPrice=p=>p.price.length?`<small>Harga publish mulai</small><b>${rp(Math.min(...p.price.map(x=>x[1])))}</b><small>/orang</small>`:`<small>Harga publish</small><b>Hubungi admin</b>`;
-const card=p=>`<article class="card"><div class="top ${p.type[0]=="3"?"three":""}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p><div class="price">${minPrice(p)}</div><a class="btn" href="detail.html?p=${p.slug}">Lihat detail</a></div></article>`;
+const minPrice=p=>p.price.length?`<small>Harga mulai dari</small><b>${rp(Math.min(...p.price.map(x=>x[1])))}</b><small>/orang</small>`:`<small>Harga mulai dari</small><b>Hubungi admin</b>`;
+const card=p=>`<article class="card"><div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p><div class="price">${minPrice(p)}</div><a class="btn" href="detail.html?p=${p.slug}">Lihat detail</a></div></article>`;
 function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
   return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
@@ -17,15 +20,16 @@ const NAV=[["index.html","Beranda"],["paket.html","Paket"],["jadwal.html","Jadwa
 const here=location.pathname.split("/").pop()||"index.html";
 $("#head").innerHTML=`<div class="wrap nav"><a class="brand" href="index.html" aria-label="Konsorsium Nasional, beranda"><img src="logo.png" alt="Konsorsium Nasional" width="120" height="45"></a><button id="mt" aria-label="Menu" aria-expanded="false">☰</button><nav id="mn">${NAV.map(([h,t])=>`<a href="${h}"${h==here?' class="on"':""}>${t}</a>`).join("")}</nav></div>`;
 $("#mt").onclick=e=>{const o=$("#mn").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
-$("#foot").innerHTML=`<div class="wrap"><p><strong>Konsorsium Nasional</strong><br>Tour operator 2 &amp; 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.</p><p>WhatsApp <a href="${wa("Halo Konsorsium Nasional")}">${SITE.waDisplay}</a><br>${SITE.domain}</p><p class="muted">Harga dan seat berlaku selama persediaan masih ada.</p></div>`;
+$("#foot").innerHTML=`<div class="wrap fgrid2"><div><img class="flogo" src="logo.png" alt="Konsorsium Nasional" width="150" height="57"><p>Tour operator 2 &amp; 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.</p></div><div><h4>Paket</h4>${PACKAGES.map(p=>`<a href="detail.html?p=${p.slug}">${p.name}</a>`).join("")}</div><div><h4>Menu</h4>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div><div><h4>Kontak</h4><a href="${wa("Halo Konsorsium Nasional")}">WhatsApp ${SITE.waDisplay}</a><span>${SITE.domain}</span></div></div><div class="wrap copy"><span>Harga dan seat berlaku selama persediaan masih ada.</span><span>&copy; ${new Date().getFullYear()} Konsorsium Nasional</span></div>`;
+document.body.insertAdjacentHTML("afterbegin",`<div class="ticker" aria-hidden="true"><div class="mq">${[...Array(2)].map(()=>"<span>Berangkat reguler setiap Rabu</span><span>Daftar 1 orang bisa berangkat</span><span>Dari semua bandara di Indonesia</span><span>Komisi agent menarik</span>").join("")}</div></div>`);
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
 if($("#cards"))$("#cards").innerHTML=PACKAGES.map(card).join("");
 if($("#detail")){
   const p=PACKAGES.find(x=>x.slug==new URLSearchParams(location.search).get("p"))||PACKAGES[0];
   document.title=`${p.name} | Konsorsium Nasional`;
-  $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p>
-  <div class="box">${p.price.length?`<h2>Harga publish per orang</h2><table>${p.price.map(([k,v])=>`<tr><td>Start ${k}</td><td><b>${rp(v)}</b></td></tr>`).join("")}</table>`:`<h2>Harga publish</h2><p>Hubungi admin untuk harga terbaru.</p>`}
+  $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
+  <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(([k,v])=>`<tr><td>Start ${k}</td><td><b>${rp(v)}</b></td></tr>`).join("")}</table>`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
   <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="materi/itinerary-${p.slug}.pdf" download>Download itinerary PDF</a></p></div>
   <h2>Itinerary</h2>${p.it.map((d,i)=>`<details${i?"":" open"}><summary>Hari ${i+1}: ${d[0]} (${d[1]})</summary><p>${d[2]}</p>${d[3]?`<p class="muted">Hotel: ${d[3]}</p>`:""}</details>`).join("")}
   <div class="cols"><div class="box"><h2>Termasuk</h2><ul>${li(p.inc)}</ul></div><div class="box"><h2>Tidak termasuk</h2><ul>${li(p.exc)}</ul></div></div>
@@ -71,3 +75,27 @@ if($("#slider")){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(e.target)}}),{threshold:.15});
   els.forEach(e=>io.observe(e));
 })();
+
+/* kalkulator pesanan */
+if($("#c-paket")){
+  let cur=PACKAGES[0],pax=1;
+  const KOTA=["Jakarta","Medan","Surabaya","Padang","Banda Aceh","Yogyakarta","Kota lainnya"];
+  $("#c-kota").innerHTML=KOTA.map(k=>`<option>${k}</option>`).join("");
+  $("#c-paket").innerHTML=PACKAGES.map((p,i)=>`<button type="button" class="opt${i?"":" on"}" data-i="${i}"><b>${p.name}</b><span>${p.days}</span></button>`).join("");
+  const tgl=()=>{const d=dates(cur).slice(0,40);$("#c-tgl").innerHTML=d.map(x=>`<option value="${label(x.d)}">${label(x.d)}${x.peak?" (high season)":""}</option>`).join("")||"<option>Tanyakan admin</option>"};
+  const upd=()=>{
+    const kota=$("#c-kota").value,tg=$("#c-tgl").value,single=$("#c-single").checked,note=$("#c-note").value.trim();
+    $("#c-pax").textContent=pax;
+    const rows=[["Paket",cur.name],["Berangkat dari",kota],["Tanggal",tg],["Peserta",pax+" orang"]];if(single)rows.push(["Kamar","Sendiri (single supplement)"]);
+    $("#c-sum").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    const hit=cur.price.find(x=>x[0]==kota);
+    $("#c-est").textContent=hit?`Harga mulai dari ${rp(hit[1])} x ${pax} = ${rp(hit[1]*pax)} (estimasi, belum termasuk tipping dan biaya lain).`:"Harga untuk pilihan ini dikonfirmasi admin.";
+    $("#c-send").href=wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat dan harga:\nPaket: ${cur.name}\nBerangkat dari: ${kota}\nTanggal: ${tg}\nPeserta: ${pax} orang${single?"\nKamar sendiri (single supplement)":""}${note?"\nCatatan: "+note:""}`);
+    $("#c-send").target="_blank";$("#c-send").rel="noopener";
+  };
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=PACKAGES[+b.dataset.i];tgl();upd()});
+  $("#c-min").onclick=()=>{pax=Math.max(1,pax-1);upd()};$("#c-plus").onclick=()=>{pax=Math.min(50,pax+1);upd()};
+  ["c-kota","c-tgl","c-single","c-note"].forEach(id=>$("#"+id).addEventListener("input",upd));
+  tgl();upd();
+}
+if($("#cta-wa")){$("#cta-wa").href=wa("Halo Konsorsium Nasional, saya ingin bertanya tentang harga agent dan jadwal.");$("#cta-wa").target="_blank";$("#cta-wa").rel="noopener"}
