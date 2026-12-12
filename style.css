@@ -88,3 +88,11 @@ footer{background:var(--navy);color:#fff;padding:32px 0}footer p{margin-bottom:1
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 66px}}
 @media(prefers-reduced-motion:reduce){.hero,.orb,.pulse,.mq{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 .grid.five{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+
+/* foto latar hero + logo */
+.brand img{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px 10px}
+.hero{background:#0b2447;animation:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(11,36,71,.93) 0%,rgba(11,36,71,.82) 45%,rgba(25,69,125,.62) 100%),url("galeri/hero.jpg") center 30%/cover no-repeat;animation:zoom 24s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.orb{z-index:0;opacity:.3}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
