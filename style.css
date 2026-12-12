@@ -50,3 +50,41 @@ footer{background:var(--navy);color:#fff;padding:32px 0}footer p{margin-bottom:1
 .dots button.on{background:var(--gold);width:24px;border-radius:6px}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* ===== beranda: animasi ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2447,#19457d,#0f3a6b,#0b2447);background-size:300% 300%;animation:flow 16s ease-in-out infinite;padding:72px 0 84px}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hero .wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;pointer-events:none;animation:float 12s ease-in-out infinite}
+.o1{width:320px;height:320px;background:#2d6cb5;top:-90px;left:-70px}
+.o2{width:260px;height:260px;background:#e8b339;opacity:.22;right:8%;bottom:-100px;animation-delay:-4s}
+.o3{width:200px;height:200px;background:#4f8fd6;top:35%;left:46%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-34px)}}
+.badge{display:inline-block;background:rgba(232,179,57,.16);color:var(--gold);border:1px solid rgba(232,179,57,.5);border-radius:20px;padding:2px 14px;font-size:14px;font-weight:600;margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4)}
+.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,179,57,.6)}70%{box-shadow:0 0 0 14px rgba(232,179,57,0)}100%{box-shadow:0 0 0 0 rgba(232,179,57,0)}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-44px;position:relative;z-index:2}
+.stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;box-shadow:0 10px 26px rgba(11,36,71,.12)}
+.stats b{display:block;font-size:34px;line-height:1.1;color:var(--navy)}.stats span{font-size:13px;color:#667085;display:block;margin-top:4px}
+.marquee{overflow:hidden;margin:34px 0 0;background:var(--navy);padding:12px 0}
+.mq{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.mq span{color:#fff;font-weight:600;padding:0 26px;white-space:nowrap}.mq span::after{content:"✦";color:var(--gold);margin-left:52px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.why{position:relative;transition:transform .25s,box-shadow .25s}
+.why:hover,.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,36,71,.15)}
+.card{transition:transform .25s,box-shadow .25s,opacity .7s ease var(--d,0s)}
+.num{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;align-items:center;justify-content:center;margin-top:18px}
+.why h2{margin-top:12px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step i{font-style:normal;display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.cta{margin:36px 0 6px;border-radius:16px;padding:28px;background:linear-gradient(120deg,#0b2447,#19457d);color:#fff;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{margin:0 0 4px}.cta p{opacity:.9}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 66px}}
+@media(prefers-reduced-motion:reduce){.hero,.orb,.pulse,.mq{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+.grid.five{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
