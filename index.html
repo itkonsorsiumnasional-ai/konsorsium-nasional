@@ -6,19 +6,28 @@
 <div class="wrap hero-grid"><div class="hero-text"><span class="badge rv">Konsorsium B2B sejak 2017</span>
 <h1 class="rv" style="--d:.08s">Jual Tour 2 &amp; 3 Negara Asia <em>tanpa harus kumpulkan rombongan sendiri</em></h1>
 <p class="rv" style="--d:.16s">Konsorsium B2B untuk travel agent se-Indonesia. Daftarkan 1 pelanggan pun bisa berangkat.</p>
-<div class="rv" style="--d:.24s"><a class="btn gold pulse" href="agent.html">Daftar jadi agent</a> <a class="btn ghost" href="paket.html">Lihat paket</a></div></div>
+<div class="rv" style="--d:.24s"><a class="btn gold pulse" href="agent.html">Daftar jadi agent</a> <a class="btn ghost" href="#hitung">Hitung dan pesan</a></div>
+<div class="hstats rv" style="--d:.32s"><div><b data-count="2017" data-from="1990">2017</b><span>Berdiri sejak</span></div><div><b data-count="3">3</b><span>Negara tujuan</span></div><div><b>Rabu</b><span>Berangkat reguler</span></div><div><b data-count="1">1</b><span>Orang cukup berangkat</span></div></div></div>
 <div class="slider rv" style="--d:.2s" id="slider" role="region" aria-roledescription="carousel" aria-label="Galeri destinasi"></div></div></section>
-<div class="wrap"><div class="stats">
-<div class="rv"><b data-count="2017" data-from="1990">2017</b><span>Berdiri sejak</span></div>
-<div class="rv" style="--d:.08s"><b data-count="3">3</b><span>Negara: Malaysia, Singapore, Thailand</span></div>
-<div class="rv" style="--d:.16s"><b>Rabu</b><span>Keberangkatan reguler</span></div>
-<div class="rv" style="--d:.24s"><b data-count="1">1</b><span>Orang cukup untuk berangkat</span></div></div></div>
 <div class="marquee" aria-hidden="true"><div class="mq"><span>Kuala Lumpur</span><span>Genting Highland</span><span>Putrajaya</span><span>Singapore</span><span>Sentosa</span><span>Melaka</span><span>Hat Yai</span><span>Bangkok</span><span>Pattaya</span><span>Kuala Lumpur</span><span>Genting Highland</span><span>Putrajaya</span><span>Singapore</span><span>Sentosa</span><span>Melaka</span><span>Hat Yai</span><span>Bangkok</span><span>Pattaya</span></div></div>
-<main class="wrap"><h2 class="rv">Kenapa bermitra dengan kami</h2><div class="grid five"><div class="box why rv" style="--d:0.00s"><i class="num">01</i><h2>Semua bandara</h2><p>Berangkat dari seluruh airport di Indonesia.</p></div><div class="box why rv" style="--d:0.07s"><i class="num">02</i><h2>Mulai 1 orang</h2><p>Daftar 1 orang sudah bisa berangkat.</p></div><div class="box why rv" style="--d:0.14s"><i class="num">03</i><h2>Jadwal tetap</h2><p>Keberangkatan reguler setiap hari Rabu.</p></div><div class="box why rv" style="--d:0.21s"><i class="num">04</i><h2>Komisi menarik</h2><p>Komisi agent dikirim lewat WhatsApp.</p></div><div class="box why rv" style="--d:0.28s"><i class="num">05</i><h2>Tim ahli</h2><p>Staf profesional dan berpengalaman.</p></div></div><h2 class="rv">Paket</h2><div class="grid" id="cards"></div>
-<h2 class="rv">Cara bergabung</h2><div class="steps">
-<div class="step rv"><i>1</i><h3>Daftar jadi agent</h3><p>Isi form singkat, data terkirim ke WhatsApp admin.</p></div>
-<div class="step rv" style="--d:.1s"><i>2</i><h3>Pilih paket dan cek seat</h3><p>Lihat jadwal Rabu, ketuk tanggal untuk cek seat.</p></div>
-<div class="step rv" style="--d:.2s"><i>3</i><h3>Kirim data peserta</h3><p>Kirim paspor, terima invoice, bayar DP, lalu berangkat.</p></div></div>
-<div class="cta rv"><div><h2>Siap jual paket 2 &amp; 3 Negara?</h2><p>Daftar sekarang, harga agent dan komisi dikirim lewat WhatsApp.</p></div><a class="btn gold pulse" href="agent.html">Daftar jadi agent</a></div>
-<h2 class="rv">Tentang kami</h2><p class="rv">Berdiri sejak 2017, didirikan oleh Ibu Maryani (Travelkita) dan Bapak Mulyadi (Mulintrip). Dibangun dari pengalaman di dunia airlines, tour, dan transportasi.</p></main>
+<main class="wrap">
+<div class="sec-head rv"><span class="tag">Katalog</span><h2>Paket untuk agent</h2><p>Pilih paket, lihat itinerary dan jadwal, lalu pesan lewat WhatsApp.</p></div><div class="grid" id="cards"></div>
+<div class="sec-head rv" id="hitung"><span class="tag">Hitung dan pesan</span><h2>Susun pesanan dalam 3 langkah</h2><p>Pilih paket, atur detail, lalu kirim ke admin lewat WhatsApp.</p></div>
+<div class="calc rv"><div class="calc-main">
+<div class="cstep"><h3><i>1</i> Pilih paket</h3><div class="opts" id="c-paket"></div></div>
+<div class="cstep"><h3><i>2</i> Atur pesanan</h3><div class="fgrid">
+<label>Kota berangkat<select id="c-kota"></select></label>
+<label>Tanggal berangkat<select id="c-tgl"></select></label>
+<label>Jumlah peserta<div class="pax"><button type="button" id="c-min" aria-label="Kurangi">-</button><output id="c-pax">1</output><button type="button" id="c-plus" aria-label="Tambah">+</button></div></label>
+<label class="chk"><input type="checkbox" id="c-single"> Kamar sendiri (single supplement)</label></div>
+<label>Catatan<textarea id="c-note" rows="2" placeholder="Contoh: nama agent, permintaan khusus"></textarea></label></div></div>
+<aside class="calc-sum"><h3><i>3</i> Ringkasan</h3><dl id="c-sum"></dl><p class="muted" id="c-est"></p><a class="btn gold wide" id="c-send" href="#">Kirim lewat WhatsApp</a><p class="muted">Harga final, DP, dan ketersediaan seat dikonfirmasi admin.</p></aside></div>
+<div class="sec-head rv"><span class="tag">Kenapa kami</span><h2>Kenapa bermitra dengan kami</h2></div><div class="grid five"><div class="box why rv" style="--d:0.00s"><i class="num">01</i><h2>Semua bandara</h2><p>Berangkat dari seluruh airport di Indonesia.</p></div><div class="box why rv" style="--d:0.07s"><i class="num">02</i><h2>Mulai 1 orang</h2><p>Daftar 1 orang sudah bisa berangkat.</p></div><div class="box why rv" style="--d:0.14s"><i class="num">03</i><h2>Jadwal tetap</h2><p>Keberangkatan reguler setiap hari Rabu.</p></div><div class="box why rv" style="--d:0.21s"><i class="num">04</i><h2>Komisi menarik</h2><p>Komisi agent dikirim lewat WhatsApp.</p></div><div class="box why rv" style="--d:0.28s"><i class="num">05</i><h2>Tim ahli</h2><p>Staf profesional dan berpengalaman.</p></div></div>
+<div class="sec-head rv"><span class="tag">Untuk agent baru</span><h2>Yang kamu dapat setelah bergabung</h2></div>
+<div class="steps">
+<div class="step rv"><i>1</i><h3>Materi jualan siap pakai</h3><p>Itinerary PDF tanpa harga, bisa langsung diteruskan ke pelanggan.</p></div>
+<div class="step rv" style="--d:.1s"><i>2</i><h3>Cek seat cepat</h3><p>Ketuk tanggal di jadwal, pesan cek seat terkirim ke WhatsApp admin.</p></div>
+<div class="step rv" style="--d:.2s"><i>3</i><h3>Komisi dan harga agent</h3><p>Harga net dan komisi dikirim admin lewat WhatsApp setelah kamu bergabung.</p></div></div>
+<div class="cta rv"><div><h2>Punya pertanyaan? Chat langsung</h2><p>Admin siap membantu harga agent, jadwal, dan seat.</p><div class="badges"><span>Semua bandara</span><span>Mulai 1 orang</span><span>Berangkat tiap Rabu</span></div></div><a class="btn gold pulse" id="cta-wa" href="#">Chat WhatsApp</a></div>
+</main>
 <footer id="foot"></footer><script src="data.js"></script><script src="app.js"></script></body></html>
