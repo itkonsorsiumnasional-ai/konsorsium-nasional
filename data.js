@@ -72,3 +72,13 @@ const TERMS=["Tour gabungan. Peserta berangkat dan check in mandiri, bertemu tim
 "Itinerary dapat berubah mengikuti kondisi lapangan, cuaca, atau force majeure. Harga dapat berubah sebelum ada transaksi.",
 "Tour leader berhak mengeluarkan peserta yang membuat kerusuhan atau merugikan negara yang dikunjungi, tanpa pengembalian biaya.",
 "Dengan membayar DP atau pelunasan, peserta dianggap sudah membaca dan menyetujui syarat dan ketentuan."];
+
+/* GALERI SLIDE di beranda. Tambah foto: taruh file di folder galeri/ lalu isi img, contoh:
+   {img:"galeri/genting.jpg", judul:"Genting Highland", ket:"Free cable car"}
+   Tanpa img, slide tampil sebagai kartu teks berwarna. */
+const GALERI=[
+ {img:"",judul:"Kuala Lumpur",ket:"Petronas Twin Tower, Batu Cave, Putrajaya",warna:"#19457d,#0b2447"},
+ {img:"",judul:"Genting Highland",ket:"Free cable car untuk semua peserta",warna:"#2d6cb5,#19457d"},
+ {img:"",judul:"Singapore",ket:"Merlion Park, Sentosa, Gardens By The Bay",warna:"#0b2447,#2d6cb5"},
+ {img:"",judul:"Hat Yai, Thailand",ket:"Sleeping Buddha, Samila Beach, Floating Market",warna:"#19457d,#0f3a6b"},
+ {img:"",judul:"Bangkok dan Pattaya",ket:"Wat Arun, Nongnooch Village, Icon Siam",warna:"#2d6cb5,#0b2447"}];
