@@ -15,7 +15,7 @@ function schedule(p){
 }
 const NAV=[["index.html","Beranda"],["paket.html","Paket"],["jadwal.html","Jadwal"],["materi.html","Materi Jualan"],["agent.html","Daftar Agent"]];
 const here=location.pathname.split("/").pop()||"index.html";
-$("#head").innerHTML=`<div class="wrap nav"><a class="brand" href="index.html"><i>KN</i><span>Konsorsium Nasional<small>B2B Tour Operator</small></span></a><button id="mt" aria-label="Menu" aria-expanded="false">☰</button><nav id="mn">${NAV.map(([h,t])=>`<a href="${h}"${h==here?' class="on"':""}>${t}</a>`).join("")}</nav></div>`;
+$("#head").innerHTML=`<div class="wrap nav"><a class="brand" href="index.html" aria-label="Konsorsium Nasional, beranda"><img src="logo.png" alt="Konsorsium Nasional" width="120" height="45"></a><button id="mt" aria-label="Menu" aria-expanded="false">☰</button><nav id="mn">${NAV.map(([h,t])=>`<a href="${h}"${h==here?' class="on"':""}>${t}</a>`).join("")}</nav></div>`;
 $("#mt").onclick=e=>{const o=$("#mn").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
 $("#foot").innerHTML=`<div class="wrap"><p><strong>Konsorsium Nasional</strong><br>Tour operator 2 &amp; 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.</p><p>WhatsApp <a href="${wa("Halo Konsorsium Nasional")}">${SITE.waDisplay}</a><br>${SITE.domain}</p><p class="muted">Harga dan seat berlaku selama persediaan masih ada.</p></div>`;
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
