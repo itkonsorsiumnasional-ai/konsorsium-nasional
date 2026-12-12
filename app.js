@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s);
 const wa=m=>`https://wa.me/${SITE.wa}?text=${encodeURIComponent(m)}`;
 const rp=n=>"Rp "+n.toLocaleString("id-ID");
@@ -59,3 +60,14 @@ if($("#slider")){
   S.addEventListener("touchend",e=>{if(x0!==null){const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null}play()});
   go(0);play();
 }
+
+/* animasi: muncul saat discroll + hitung angka */
+(()=>{
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  document.querySelectorAll(".card").forEach((c,i)=>{c.classList.add("rv");c.style.setProperty("--d",i*.07+"s")});
+  const els=document.querySelectorAll(".rv");
+  const count=el=>{const to=+el.dataset.count,from=+(el.dataset.from||0);if(calm){el.textContent=to;return}
+    const t0=performance.now(),dur=1400;const f=t=>{const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(e=>io.observe(e));
+})();
