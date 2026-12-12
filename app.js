@@ -43,3 +43,19 @@ if($("#materi")){
 if($("#form"))$("#form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
   const url=wa("Halo Konsorsium Nasional, saya ingin daftar sebagai mitra agent.\n"+[...f].map(([k,v])=>`${k}: ${v||"-"}`).join("\n"));
   if(!window.open(url,"_blank"))location.href=url;};
+
+if($("#slider")){
+  const S=$("#slider");
+  S.innerHTML=`<div class="track">${GALERI.map((g,i)=>`<figure class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} dari ${GALERI.length}" style="${g.img?`background-image:url('${g.img}')`:`background:linear-gradient(135deg,${g.warna||"#19457d,#0b2447"})`}"><figcaption><strong>${g.judul}</strong>${g.ket?`<span>${g.ket}</span>`:""}</figcaption></figure>`).join("")}</div>
+  <button class="nv prev" aria-label="Sebelumnya">‹</button><button class="nv next" aria-label="Berikutnya">›</button>
+  <div class="dots">${GALERI.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join("")}</div>`;
+  const tr=S.querySelector(".track"),dots=[...S.querySelectorAll(".dots button")];let i=0,t;
+  const go=n=>{i=(n+GALERI.length)%GALERI.length;tr.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,k)=>d.classList.toggle("on",k==i))};
+  const play=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)t=setInterval(()=>go(i+1),4500)};
+  S.querySelector(".prev").onclick=()=>{go(i-1);play()};S.querySelector(".next").onclick=()=>{go(i+1);play()};
+  dots.forEach((d,k)=>d.onclick=()=>{go(k);play()});
+  S.onmouseenter=()=>clearInterval(t);S.onmouseleave=play;
+  let x0=null;S.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;clearInterval(t)},{passive:true});
+  S.addEventListener("touchend",e=>{if(x0!==null){const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null}play()});
+  go(0);play();
+}
