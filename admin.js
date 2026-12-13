@@ -159,6 +159,7 @@ function viewMateri(){
 }
 function viewSet(){
   return `<div class="card"><h2>Kontak</h2><div class="grid2">${field("Nomor WhatsApp (format 62...)","site.wa",{ph:"6281932825098"})}${field("Nomor tampilan","site.waDisplay",{ph:"0819 3282 5098"})}</div>${field("Alamat website","site.domain")}</div>
+  ${(get("site.kantor")||[]).map((_,i)=>`<div class="card"><h2>Kantor ${i+1}</h2><div class="grid2">${field("Jenis (Kantor Pusat / Cabang)",`site.kantor.${i}.jenis`)}${field("Nama kantor",`site.kantor.${i}.nama`)}</div>${field("Alamat (satu baris satu bagian)",`site.kantor.${i}.alamat`,{area:1,rows:3})}${field("Telepon",`site.kantor.${i}.telp`)}${field("Alamat untuk Google Maps (lengkap supaya titik tepat)",`site.kantor.${i}.peta`,{text:1})}</div>`).join("")}
   <div class="card"><h2>Teks beranda</h2>${field("Judul (bagian putih)","home.heroA")}${field("Judul (bagian emas)","home.heroB")}${field("Sub judul","home.heroSub",{text:1})}${field("Deskripsi footer","site.tagline",{text:1})}</div>
   <div class="card"><h2>Pita berjalan di atas website</h2>${field("Satu baris satu kalimat","site.ticker",{area:1,rows:5})}</div>
   <div class="card"><h2>Kota berangkat (kalkulator pesanan)</h2>${field("Satu baris satu kota","site.kota",{area:1,rows:7})}</div>
