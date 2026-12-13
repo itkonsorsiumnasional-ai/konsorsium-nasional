@@ -20,8 +20,8 @@ const NAV=[["index.html","Beranda"],["paket.html","Paket"],["jadwal.html","Jadwa
 const here=location.pathname.split("/").pop()||"index.html";
 $("#head").innerHTML=`<div class="wrap nav"><a class="brand" href="index.html" aria-label="Konsorsium Nasional, beranda"><img src="logo.png" alt="Konsorsium Nasional" width="120" height="45"></a><button id="mt" aria-label="Menu" aria-expanded="false">☰</button><nav id="mn">${NAV.map(([h,t])=>`<a href="${h}"${h==here?' class="on"':""}>${t}</a>`).join("")}</nav></div>`;
 $("#mt").onclick=e=>{const o=$("#mn").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
-$("#foot").innerHTML=`<div class="wrap fgrid2"><div><img class="flogo" src="logo.png" alt="Konsorsium Nasional" width="150" height="57"><p>Tour operator 2 &amp; 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.</p></div><div><h4>Paket</h4>${PACKAGES.map(p=>`<a href="detail.html?p=${p.slug}">${p.name}</a>`).join("")}</div><div><h4>Menu</h4>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div><div><h4>Kontak</h4><a href="${wa("Halo Konsorsium Nasional")}">WhatsApp ${SITE.waDisplay}</a><span>${SITE.domain}</span></div></div><div class="wrap copy"><span>Harga dan seat berlaku selama persediaan masih ada.</span><span>&copy; ${new Date().getFullYear()} Konsorsium Nasional</span></div>`;
-document.body.insertAdjacentHTML("afterbegin",`<div class="ticker" aria-hidden="true"><div class="mq">${[...Array(2)].map(()=>"<span>Berangkat reguler setiap Rabu</span><span>Daftar 1 orang bisa berangkat</span><span>Dari semua bandara di Indonesia</span><span>Komisi agent menarik</span>").join("")}</div></div>`);
+$("#foot").innerHTML=`<div class="wrap fgrid2"><div><img class="flogo" src="logo.png" alt="Konsorsium Nasional" width="150" height="57"><p>${SITE.tagline}</p></div><div><h4>Paket</h4>${PACKAGES.map(p=>`<a href="detail.html?p=${p.slug}">${p.name}</a>`).join("")}</div><div><h4>Menu</h4>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div><div><h4>Kontak</h4><a href="${wa("Halo Konsorsium Nasional")}">WhatsApp ${SITE.waDisplay}</a><span>${SITE.domain}</span></div></div><div class="wrap copy"><span>Harga dan seat berlaku selama persediaan masih ada.</span><span>&copy; ${new Date().getFullYear()} Konsorsium Nasional</span></div>`;
+document.body.insertAdjacentHTML("afterbegin",`<div class="ticker" aria-hidden="true"><div class="mq">${[0,1].map(()=>SITE.ticker.map(t=>`<span>${t}</span>`).join("")).join("")}</div></div>`);
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
 if($("#cards"))$("#cards").innerHTML=PACKAGES.map(card).join("");
@@ -30,7 +30,7 @@ if($("#detail")){
   document.title=`${p.name} | Konsorsium Nasional`;
   $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
   <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(([k,v])=>`<tr><td>Start ${k}</td><td><b>${rp(v)}</b></td></tr>`).join("")}</table>`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
-  <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="materi/itinerary-${p.slug}.pdf" download>Download itinerary PDF</a></p></div>
+  <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="${p.pdf||"materi/itinerary-"+p.slug+".pdf"}" download>Download itinerary PDF</a></p></div>
   <h2>Itinerary</h2>${p.it.map((d,i)=>`<details${i?"":" open"}><summary>Hari ${i+1}: ${d[0]} (${d[1]})</summary><p>${d[2]}</p>${d[3]?`<p class="muted">Hotel: ${d[3]}</p>`:""}</details>`).join("")}
   <div class="cols"><div class="box"><h2>Termasuk</h2><ul>${li(p.inc)}</ul></div><div class="box"><h2>Tidak termasuk</h2><ul>${li(p.exc)}</ul></div></div>
   <div class="box"><h2>DP dan biaya</h2><ul>${li(p.costs)}</ul></div>
@@ -42,7 +42,7 @@ if($("#jadwal")){
   const draw=()=>$("#jadwal").innerHTML=schedule(PACKAGES.find(p=>p.slug==sel.value));sel.onchange=draw;draw();
 }
 if($("#materi")){
-  $("#materi").innerHTML=PACKAGES.map(p=>`<div class="row"><div><strong>${p.name}</strong><br><span class="muted">Itinerary PDF tanpa harga, siap diteruskan ke pelanggan</span></div><a class="btn" download href="materi/itinerary-${p.slug}.pdf">Download</a></div>`).join("");
+  $("#materi").innerHTML=PACKAGES.map(p=>`<div class="row"><div><strong>${p.name}</strong><br><span class="muted">Itinerary PDF tanpa harga, siap diteruskan ke pelanggan</span></div><a class="btn" download href="${p.pdf||"materi/itinerary-"+p.slug+".pdf"}">Download</a></div>`).join("");
   $("#flyers").innerHTML=FLYERS.length?FLYERS.map(f=>`<div class="row"><strong>${f.judul}</strong><a class="btn" download href="${f.file}">Download</a></div>`).join(""):`<p>Flyer terbaru dikirim lewat WhatsApp.</p><a class="btn gold" target="_blank" rel="noopener" href="${wa("Halo Konsorsium Nasional, saya agent. Mohon kirim flyer terbaru.")}">Minta flyer</a>`;
 }
 if($("#form"))$("#form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
@@ -79,7 +79,7 @@ if($("#slider")){
 /* kalkulator pesanan */
 if($("#c-paket")){
   let cur=PACKAGES[0],pax=1;
-  const KOTA=["Jakarta","Medan","Surabaya","Padang","Banda Aceh","Yogyakarta","Kota lainnya"];
+  const KOTA=SITE.kota;
   $("#c-kota").innerHTML=KOTA.map(k=>`<option>${k}</option>`).join("");
   $("#c-paket").innerHTML=PACKAGES.map((p,i)=>`<button type="button" class="opt${i?"":" on"}" data-i="${i}"><b>${p.name}</b><span>${p.days}</span></button>`).join("");
   const tgl=()=>{const d=dates(cur).slice(0,40);$("#c-tgl").innerHTML=d.map(x=>`<option value="${label(x.d)}">${label(x.d)}${x.peak?" (high season)":""}</option>`).join("")||"<option>Tanyakan admin</option>"};
@@ -99,3 +99,6 @@ if($("#c-paket")){
   tgl();upd();
 }
 if($("#cta-wa")){$("#cta-wa").href=wa("Halo Konsorsium Nasional, saya ingin bertanya tentang harga agent dan jadwal.");$("#cta-wa").target="_blank";$("#cta-wa").rel="noopener"}
+
+/* teks hero dari pengaturan */
+if($("#h-title")&&SITE.hero.heroA){const h=$("#h-title");h.textContent=SITE.hero.heroA+" ";const em=document.createElement("em");em.textContent=SITE.hero.heroB||"";h.append(em);$("#h-sub").textContent=SITE.hero.heroSub||""}
