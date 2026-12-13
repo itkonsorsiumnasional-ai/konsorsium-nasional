@@ -27,14 +27,14 @@
  },
  "packages": [
   {
-   "slug": "3-negara-7d6n",
+   "slug": "3-negara-asia-7d6n",
    "aktif": true,
    "name": "Tour 3 Negara Asia 7D6N",
    "type": "3 Negara",
    "route": "Malaysia - Singapore - Thailand (Hat Yai)",
    "days": "7 hari 6 malam",
    "note": "Free cable car Genting Highland",
-   "img": "",
+   "img": "galeri/chatgpt-image-dec-12-2026-12-35-35-pm-mxlwjoj9.jpg",
    "pdf": "",
    "price": [
     {
@@ -43,7 +43,7 @@
     },
     {
      "kota": "Jakarta",
-     "harga": 6650000
+     "harga": 6690000
     },
     {
      "kota": "Surabaya",
