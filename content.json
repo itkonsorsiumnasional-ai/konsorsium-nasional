@@ -345,9 +345,22 @@
    "route": "Malaysia - Singapore",
    "days": "4 hari 3 malam",
    "note": "Free cable car Genting Highland",
-   "img": "",
+   "img": "galeri/tour-2-negara-asia-malaysia-singapore-1-mxmq4sns.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 6290000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 6490000
+    },
+    {
+     "kota": "Medan",
+     "harga": 5690000
+    }
+   ],
    "jadwal": [
     {
      "bulan": "2026-12",
