@@ -148,7 +148,6 @@ footer .copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .leg{transform-origin:60px 66px;animation:step .5s ease-in-out infinite alternate}.leg.l2{animation-direction:alternate-reverse}@keyframes step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 .arm .bag{transform-origin:84px 58px;animation:swing .5s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @media(max-width:860px){.ahero-grid{grid-template-columns:1fr}.scene-wrap{max-width:340px}.fg2{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.scene *,.walker,.bob,.leg,.bag{animation:none!important}}
 .grid.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.kbig{overflow-wrap:anywhere;font-size:18px}
 .fcard{margin-left:0}
 
