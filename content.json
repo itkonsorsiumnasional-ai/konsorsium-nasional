@@ -206,7 +206,20 @@
    "note": "Free cable car Genting Highland",
    "img": "galeri/asia-tour-malaysia-singapore-thailand-mxn17u0x.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 11950000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 12450000
+    },
+    {
+     "kota": "Medan",
+     "harga": 10290000
+    }
+   ],
    "jadwal": [
     {
      "bulan": "2026-12",
