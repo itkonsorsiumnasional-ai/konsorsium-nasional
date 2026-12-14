@@ -191,16 +191,29 @@
    ]
   },
   {
-   "slug": "3-negara-8d7n",
+   "slug": "3-negara-asia-8d7n",
    "aktif": true,
    "name": "Tour 3 Negara Asia 8D7N Bangkok Pattaya",
    "type": "3 Negara",
    "route": "Malaysia - Singapore - Bangkok - Pattaya",
    "days": "8 hari 7 malam",
    "note": "Free cable car Genting Highland",
-   "img": "",
+   "img": "galeri/asia-tour-malaysia-singapore-thailand-mxmq2v1g.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 11950000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 13950000
+    },
+    {
+     "kota": "Medan",
+     "harga": 10290000
+    }
+   ],
    "jadwal": [
     {
      "bulan": "2026-12",
