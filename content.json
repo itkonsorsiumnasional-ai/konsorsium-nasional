@@ -471,16 +471,29 @@
    ]
   },
   {
-   "slug": "2-negara-5d4n",
+   "slug": "2-negara-asia-5d4n",
    "aktif": true,
    "name": "Tour 2 Negara 5D4N",
    "type": "2 Negara",
    "route": "Malaysia - Singapore",
    "days": "5 hari 4 malam",
    "note": "Free cable car Genting Highland",
-   "img": "",
+   "img": "galeri/malaysia-singapore-asia-tour-poster-mxn1tprv.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 6490000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 6890000
+    },
+    {
+     "kota": "Medan",
+     "harga": 5890000
+    }
+   ],
    "jadwal": [
     {
      "bulan": "2026-12",
