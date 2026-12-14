@@ -1,25 +1,43 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Admin | Konsorsium Nasional</title><link rel="stylesheet" href="admin.css"></head>
-<body>
-<div id="login" class="login"><form id="lf" class="lcard">
-<img src="logo.png" alt="Konsorsium Nasional" height="52">
-<h1>Panel Admin</h1><p class="muted">Masuk dengan token GitHub. Token hanya tersimpan di perangkat ini dan dikirim ke GitHub saja.</p>
-<label>Repositori<input id="l-repo" required placeholder="pemilik/nama-repo"></label>
-<label>Cabang<input id="l-branch" required value="main"></label>
-<label>Token GitHub<input id="l-token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
-<label class="chk"><input type="checkbox" id="l-keep" checked> Ingat di perangkat ini</label>
-<button class="btn gold">Masuk</button><p id="l-err" class="err"></p>
-<details><summary>Cara membuat token</summary><ol>
-<li>Buka GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
-<li>Repository access: pilih hanya repositori website ini.</li>
-<li>Permissions, Repository permissions, Contents: <b>Read and write</b>.</li>
-<li>Salin token (awalan github_pat_) lalu tempel di atas.</li></ol></details>
-</form></div>
-<div id="app" hidden>
-<aside class="side"><div class="brand"><img src="logo.png" alt="" height="40"></div>
-<nav id="nav"></nav><a class="visit" href="index.html" target="_blank" rel="noopener">Lihat website</a><button id="logout" class="link">Keluar</button></aside>
-<div class="content"><header class="top"><h1 id="title"></h1><div class="topr"><span id="dirty" class="dirty" hidden>Belum disimpan</span><button id="save" class="btn gold">Simpan perubahan</button></div></header>
-<main id="main"></main></div></div>
-<div id="toast" class="toast" role="status"></div>
-<script src="admin.js"></script></body></html>
+<title>Daftar Agent | Konsorsium Nasional</title><meta name="description" content="Konsorsium B2B tour 2 dan 3 Negara Asia untuk travel agent se-Indonesia."><link rel="stylesheet" href="style.css"></head>
+<body><header id="head"></header>
+<section class="ahero"><div class="wrap ahero-grid"><div class="ahero-text"><span class="badge">Mitra agent</span><h1>Daftar jadi mitra agent</h1><p>Isi data travel kamu. Pesan pendaftaran langsung tersusun dan dikirim ke admin lewat WhatsApp.</p>
+<ul class="alist"><li>Komisi agent menarik</li><li>Daftar 1 orang sudah bisa berangkat</li><li>Berangkat dari semua bandara di Indonesia</li></ul></div>
+<div class="scene-wrap"><svg class="scene" viewBox="0 0 480 420" role="img" aria-label="Pesawat mengelilingi bumi">
+<defs>
+<radialGradient id="gl" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#6cc0ff"/><stop offset=".55" stop-color="#1f6fd1"/><stop offset="1" stop-color="#0a2a63"/></radialGradient>
+<radialGradient id="gh" cx="30%" cy="25%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gs" cx="70%" cy="75%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#001a45" stop-opacity=".55"/></radialGradient>
+<clipPath id="gc"><circle cx="240" cy="205" r="128"/></clipPath>
+<path id="orb" d="M440 205 A200 62 0 0 1 40 205 A200 62 0 0 1 440 205"/>
+<g id="plane"><path d="M18 0 L-4 -4 L-10 -16 L-15 -16 L-12 -3 L-20 -3 L-23 -9 L-27 -9 L-24 0 L-27 9 L-23 9 L-20 3 L-12 3 L-15 16 L-10 16 L-4 4 Z"/></g>
+<g id="land"><path d="M20 150 q30-45 85-25 t45 42 q-10 40-65 34 t-65-51z"/><path d="M175 110 q40-20 70 5 t10 55 q-30 25-60 5 t-20-65z"/><path d="M150 230 q30-18 60 4 t5 46 q-40 20-60-5 t-5-45z"/><path d="M60 245 q22-14 45 2 t0 32 q-30 12-45-4z"/><path d="M240 255 q28-8 40 12 t-18 24 q-30-2-22-36z"/></g>
+</defs>
+<g class="stars" fill="#fff"><circle cx="40" cy="60" r="2"/><circle cx="110" cy="30" r="1.5"/><circle cx="420" cy="50" r="2"/><circle cx="455" cy="150" r="1.5"/><circle cx="30" cy="300" r="1.6"/><circle cx="440" cy="330" r="2"/><circle cx="360" cy="25" r="1.4"/><circle cx="85" cy="370" r="1.5"/></g>
+<g class="cloud c1" fill="#fff" opacity=".85"><circle cx="70" cy="110" r="14"/><circle cx="88" cy="104" r="18"/><circle cx="108" cy="112" r="13"/><rect x="62" y="108" width="54" height="16" rx="8"/></g>
+<g class="cloud c2" fill="#fff" opacity=".7"><circle cx="370" cy="340" r="12"/><circle cx="388" cy="333" r="16"/><circle cx="408" cy="341" r="11"/><rect x="362" y="338" width="56" height="14" rx="7"/></g>
+<g class="cloud c3" fill="#fff" opacity=".6"><circle cx="395" cy="95" r="10"/><circle cx="410" cy="89" r="14"/><circle cx="426" cy="96" r="9"/><rect x="388" y="94" width="46" height="12" rx="6"/></g>
+<g transform="rotate(-16 240 205)">
+ <path d="M40 205 A200 62 0 0 1 440 205" fill="none" stroke="#9cc8ff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 7" class="dash"/>
+ <use href="#plane" fill="#9cc2f0"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orb"/></animateMotion><animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="14s" repeatCount="indefinite"/></use>
+</g>
+<circle cx="240" cy="205" r="128" fill="url(#gl)"/>
+<g clip-path="url(#gc)"><g fill="#3fb36d" opacity=".9"><g><use href="#land"/><use href="#land" x="300"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="22s" repeatCount="indefinite"/></g></g>
+ <g fill="none" stroke="#fff" stroke-opacity=".16"><ellipse cx="240" cy="205" rx="128" ry="42"/><ellipse cx="240" cy="205" rx="128" ry="90"/><ellipse cx="240" cy="205" rx="60" ry="128"/><ellipse cx="240" cy="205" rx="105" ry="128"/><line x1="112" y1="205" x2="368" y2="205"/></g>
+ <circle cx="240" cy="205" r="128" fill="url(#gh)"/><circle cx="240" cy="205" r="128" fill="url(#gs)"/>
+ <g class="pins"><g><circle class="pp" cx="212" cy="178" r="5"/><circle cx="212" cy="178" r="4" fill="#e8b339"/></g><g><circle class="pp p2" cx="262" cy="214" r="5"/><circle cx="262" cy="214" r="4" fill="#e8b339"/></g><g><circle class="pp p3" cx="226" cy="236" r="5"/><circle cx="226" cy="236" r="4" fill="#e8b339"/></g></g></g>
+<g transform="rotate(-16 240 205)">
+ <path d="M440 205 A200 62 0 0 1 40 205" fill="none" stroke="#cfe3ff" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 7" class="dash"/>
+ <use href="#plane" fill="#fff"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orb"/></animateMotion><animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="14s" repeatCount="indefinite"/></use>
+</g></svg></div></div><div class="walk" aria-hidden="true"><svg class="sky" viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="rgba(255,255,255,.08)" d="M0 60V44h60V30h30v14h40V20h22V8h6v12h22v24h50V36h40v24h60V40h30V24h14v16h30v20zm640 0V30h24V0h4v30h10V0h4v30h14v30zM700 60V30h24V0h4v30h10V0h4v30h14v30zM800 60V42h70V28h30v32h80V38h40v22h120V46h60v14zM1100 60V40h40v20z"/></svg><div class="road"></div>
+<div class="walker"><svg viewBox="0 0 120 110" width="120" height="110"><g class="bob">
+<g class="leg l1"><path d="M58 66 V100 H68" fill="none" stroke="#19457d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="leg l2"><path d="M62 66 V100 H72" fill="none" stroke="#0b2447" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="38" y="36" width="15" height="28" rx="6" fill="#2d6cb5"/>
+<rect x="49" y="34" width="24" height="34" rx="9" fill="#e8b339"/>
+<circle cx="62" cy="22" r="11" fill="#f1c9a0"/><path d="M50 21 q2-14 14-13 q10 1 11 11 q-8-5-25 2z" fill="#3b2a20"/><path d="M60 14 h20 q-3 6-20 3z" fill="#fff"/>
+<g class="arm"><path d="M66 42 L84 58" stroke="#e8b339" stroke-width="7" stroke-linecap="round"/><g class="bag"><rect x="76" y="60" width="26" height="30" rx="4" fill="#d9362b"/><rect x="82" y="55" width="14" height="6" rx="2" fill="none" stroke="#333" stroke-width="2.2"/><circle cx="84" cy="92" r="3" fill="#333"/><circle cx="96" cy="92" r="3" fill="#333"/><rect x="76" y="70" width="26" height="3" fill="#a52a22"/></g></g>
+</g></svg></div></div></section>
+<main class="wrap"><form id="form" class="fcard up"><h2>Data travel kamu</h2><div class="fg2"><label>Nama<input name="Nama" required></label><label>Nama travel<input name="Nama travel" required></label><label>Kota<input name="Kota" required></label><label>No WhatsApp<input name="No WhatsApp" type="tel" required></label></div><label>Instagram atau website<input name="Instagram atau website"></label><label>Catatan<textarea name="Catatan" rows="3"></textarea></label><button class="btn gold pulse">Kirim lewat WhatsApp</button></form></main>
+<footer id="foot"></footer><script src="boot.js"></script></body></html>
