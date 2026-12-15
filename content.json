@@ -1120,6 +1120,159 @@
     "✓ Keputusan mendapatkan Visa Group sepenuhnya ditentukan oleh Kedutaan China. Apabila Visa Group ditolak oleh kedutaan, biaya tour (ticket pesawat yang sudah issue) tidak dapat dikembalikan / ticket hangus",
     "✓ Lampiran scan passport dan softcopy pas foto harus dalam format JPG bukan PDF atau lainnya"
    ]
+  },
+  {
+   "slug": "09-hari-china-chengdu-chongqing-jiuzhaigou-dujiangyan-by-malaysia-airlines",
+   "aktif": true,
+   "name": " Chengdu Chongqing Jiuzhaigou Dujiangyan by Malaysia Airlines",
+   "type": "Lainnya",
+   "route": "china",
+   "days": "9hari 8malam",
+   "note": "",
+   "img": "",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 12490000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-04",
+     "tgl": "01"
+    }
+   ],
+   "it": [
+    {
+     "judul": "Jakarta - Kuala Lumpur - Chengdu",
+     "makan": "",
+     "isi": "Perjalanan dari Jakarta menuju Chengdu menggunakan Malaysia Airlines dengan transit di Kuala Lumpur.\n\nDETAIL PENERBANGAN:\n- MH716: Jakarta (CGK) - Kuala Lumpur (KUL), ETD 12:15, ETA 15:25.\n- MH526: Kuala Lumpur (KUL) - Chengdu (TFU), ETD 19:00, ETA 00:05 (+1), dini hari D2.\n\nSetibanya di Chengdu, transfer menuju hotel dan check-in.",
+     "hotel": "Holiday Inn Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Chengdu - Chongqing",
+     "makan": "B\nL\nD",
+     "isi": "Perjalanan menuju Chongqing menggunakan bus.\n\nKunjungan wisata:\n- Jiefangbei Street.\n- Liziba Light Rail.\n\nOPTIONAL TOUR:\nTwo Rivers Night Cruise with Hongyadong Night View dengan biaya tambahan RMB 300 per orang.",
+     "hotel": "Chongqing Jiangzhilan Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Chongqing - Dujiangyan",
+     "makan": "B\nL\nD",
+     "isi": "Kunjungan wisata:\n- Ciqikou Ancient Town.\n- Perjalanan menuju Dujiangyan menggunakan bus.\n- Visit the Sichuan Science and Technology Museum.\n\nOPTIONAL TOUR:\nDujiangyan Dream of Qingcheng Flying Show dengan biaya tambahan RMB 280 per orang.",
+     "hotel": "Holiday Inn Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Chengdu - Jiuzhaigou",
+     "makan": "B\nL\nD",
+     "isi": "Kunjungan wisata:\n- Visit Tibetan Village.\n- Perjalanan menuju Jiuzhaigou menggunakan bus.",
+     "hotel": "Courtyard By Marriott Jiuzhaigou Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Jiuzhaigou",
+     "makan": "B\nL\nD",
+     "isi": "Mengunjungi kawasan wisata Jiuzhaigou.\n\nKunjungan wisata:\n- Jiuzhaigou Scenic Area termasuk public bus.\n\nOPTIONAL TOUR:\nRomance Show dengan biaya tambahan RMB 380 per orang.",
+     "hotel": "Courtyard By Marriott Jiuzhaigou Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Jiuzhaigou - Dujiangyan",
+     "makan": "B\nL\nD",
+     "isi": "Perjalanan menuju Dujiangyan menggunakan bus.\n\nKunjungan wisata sepanjang perjalanan:\n- Ancient City of Songpan (viewing).\n- Diexi Lake along the way.\n- Nanqiao Old Street.\n- Blue Tears Bridge.",
+     "hotel": "Holiday Inn Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Dujiangyan - Chengdu",
+     "makan": "B\nL",
+     "isi": "Kunjungan wisata dan shopping:\n- Chinese Medicine Store.\n- Latex Store.\n- Visit Panda Base (not include electric car).\n- Zhongshuge Bookstore.\n- Yangtianwo Square.\n- Kembali ke Chengdu menggunakan bus.\n- Jinli Street.",
+     "hotel": "Holiday Inn Hotel atau similar 4 stars"
+    },
+    {
+     "judul": "Chengdu - Airport - Jakarta",
+     "makan": "B\nL",
+     "isi": "Kunjungan wisata dan shopping:\n- Jewelry/Silk Store.\n- Chunxi Road.\n- Taikoo Li.\n\nOPTIONAL TOUR:\nDaTang Thematic Dinner Banquet:\n- Area B: RMB 498 per orang.\n- Area C: RMB 398 per orang.\n\nTransfer menuju airport untuk penerbangan kembali ke Jakarta.\n\nDETAIL PENERBANGAN:\n- MH527: Chengdu (TFU) - Kuala Lumpur (KUL), ETD 01:05 (+1), ETA 06:10.\n- MH713: Kuala Lumpur (KUL) - Jakarta (CGK), ETD 07:20, ETA 08:25 pagi.\n\nTransit di Kuala Lumpur.\n\nEND OF SERVICE.",
+     "hotel": ""
+    }
+   ],
+   "inc": [
+    "Tiket pesawat internasional kelas ekonomi (non-refundable, non-endorsable, non-reroutable).",
+    "Airport Tax International (Subject to Change).",
+    "Makan sesuai acara perjalanan (B = Makan Pagi, L = Makan Siang, D = Makan Malam).",
+    "Akomodasi menginap di Hotel 4 stars dengan kondisi 1 kamar diisi oleh 2 orang dewasa (twin share).",
+    "Bagasi gratis 1 pc dengan berat maksimum 30 kg.",
+    "Hand carry gratis 1 pc dengan berat maksimum 7 kg.",
+    "Tour Leader yang berpengalaman.",
+    "Bus."
+   ],
+   "exc": [
+    "Group Visa to China sebesar IDR 900.000.",
+    "Pengeluaran pribadi seperti mini bar, room service, telepon, laundry dan lain-lain.",
+    "Tour atau show tambahan (optional) yang diadakan selama perjalanan sebesar RMB 300 sampai RMB 500 per show.",
+    "Biaya kelebihan berat bagasi (excess / extra baggage).",
+    "Tipping untuk Guide, Driver serta Tour Leader sebesar IDR 800.000, dibayar pada saat pelunasan tour.",
+    "Biaya Single Supplement bagi peserta yang menempati 1 kamar sendiri.",
+    "Tiket tidak bisa extend.",
+    "Karantina di China (hanya jika diperlukan).",
+    "Asuransi perjalanan."
+   ],
+   "costs": [],
+   "terms": [
+    "SYARAT DAN KETENTUAN",
+    "A. DOWN PAYMENT TOUR",
+    "Pembayaran Down Payment (DP) sebesar Rp. 6.000.000 per orang.",
+    "Down Payment (DP) harus dibayarkan maksimum 2 (dua) hari setelah melakukan reservasi.",
+    "Down Payment (DP) tidak dapat dikembalikan dengan alasan apa pun.",
+    "Pendaftaran kurang dari 30 hari, harus langsung melakukan Full Payment / Pelunasan.",
+    "B. FULL PAYMENT / PELUNASAN TOUR",
+    "Full Payment / Pelunasan harus dilakukan 30 hari sebelum keberangkatan.",
+    "Bila belum melakukan pelunasan dalam waktu yang ditentukan, maka pihak penyelenggara berhak menganggap peserta tour batal/cancel dan uang Down Payment (DP) hangus.",
+    "Full Payment TIDAK menunggu kepastian Visa diterima atau tidak.",
+    "C. PEMBATALAN OLEH PESERTA TOUR",
+    "Pembatalan lebih dari 30 hari sebelum tanggal keberangkatan = Deposit hangus.",
+    "Pembatalan kurang dari 30 hari sebelum tanggal keberangkatan = IDR 6.500.000 dan IDR 900.000 (jika daftar visa group) hangus.",
+    "Pembatalan kurang dari 14 hari sebelum tanggal keberangkatan = Seluruh biaya hangus.",
+    "Peserta tidak bisa ganti tanggal untuk alasan apa pun, HANYA BISA RESERVASI / DAFTAR ULANG.",
+    "Pihak Airlines (MH / Malaysia Airlines) tidak memperbolehkan ganti nama / ganti peserta. Hanya bisa daftar lagi bila seat masih ada, atau jika memang tidak bisa berangkat maka tiket hangus.",
+    "Jika terdapat kesalahan input data peserta (typo), terdapat biaya denda revisi typo data.",
+    "D. PEMBATALAN OLEH KONSORSIUM",
+    "Refund / Pengembalian 100%.",
+    "Deposit bisa dialihkan ke tanggal lain atau dikembalikan 100% apabila terjadi pembatalan reservasi dari Konsorsium.",
+    "E. KEBERANGKATAN",
+    "AGENT BLOCK GROUP",
+    "a. Group akan diberangkatkan apabila peserta mencapai minimum 22 peserta.",
+    "b. Konsorsium berhak membatalkan group apabila jumlah peserta dalam 1 (satu) group kurang dari jumlah yang sudah ditentukan.",
+    "c. Biaya tambahan jika group tetap ingin dijalankan meskipun jumlah peserta di bawah minimal 22 peserta:",
+    "Total berangkat 21 peserta: +IDR 7.000.000/group atau +IDR 333.000/pax.",
+    "Total berangkat 20 peserta: +IDR 14.000.000/group atau +IDR 700.000/pax.",
+    "Total berangkat 19 peserta: +IDR 21.000.000/group atau +IDR 1.105.000/pax.",
+    "Total berangkat 18 peserta: +IDR 28.000.000/group atau +IDR 1.555.000/pax.",
+    "CONSORTIUM",
+    "a. Group akan diberangkatkan apabila peserta mencapai minimum 19 peserta (tanpa perubahan harga).",
+    "b. Consortium berhak membatalkan group apabila jumlah peserta consortium kurang dari jumlah yang sudah ditentukan.",
+    "F. FORCE MAJEURE / KEHILANGAN / KERUSAKAN BAGASI",
+    "Apabila terjadi Force Majeure (kondisi di luar kendali seperti kehilangan, kerusakan, gangguan, keterlambatan sarana angkutan/transportasi, bencana alam dan lain-lain) yang dapat memengaruhi acara tour, acara akan diubah dan bersifat non-refundable (tidak dapat dikembalikan). Biaya Tour tidak termasuk segala pengeluaran tambahan yang disebabkan oleh Force Majeure.",
+    "Consortium tidak bertanggung jawab dan tidak dapat dituntut karena kecelakaan, kerusakan, kehilangan dan keterlambatan bagasi oleh maskapai penerbangan, hotel dan transportasi lainnya.",
+    "G. LAIN-LAIN",
+    "Wajib shopping stop di outlet / di pabrik pemerintahan di setiap kota yang ditentukan dan akan ada biaya denda jika tidak mengikuti shopping stop di outlet pemerintahan tersebut. Namun peserta TIDAK diwajibkan untuk membeli.",
+    "Demi kelancaran tour, urutan acara perjalanan dapat berubah sewaktu-waktu sesuai kondisi lapangan, namun tidak mengurangi isi tour yang ada.",
+    "Jika hotel-hotel yang ditetapkan dalam acara tour ternyata penuh, tour operator berhak mengganti dengan hotel lainnya yang setara.",
+    "H. Dengan membayar uang muka pendaftaran peserta dianggap telah memahami dan menerima syarat dan kondisi di atas.",
+    "I. Tidak berlaku untuk Warga Negara China (pemegang paspor China).",
+    "SYARAT VISA GROUP",
+    "A. Melampirkan SCAN PASSPORT berwarna halaman 2 dan 3 secara full, tidak boleh terkena pantulan cahaya, tidak boleh berbayang, tidak boleh tertutup benda apa pun atau jari.",
+    "Masa berlaku passport adalah minimal 6 bulan dari tanggal keberangkatan tour.",
+    "Harap diperhatikan passport yang didaftarkan adalah passport terbaru. Jika saat keberangkatan membawa passport baru lainnya tanpa pemberitahuan maka peserta tidak dapat berangkat karena kesalahan data.",
+    "B. Melampirkan SOFTCOPY PAS FOTO TERBARU / FOTO SELFIE RAPI.",
+    "Tidak boleh mengenakan aksesori apa pun (kacamata, softlens, perhiasan).",
+    "Dahi, mata dan telinga wajib terlihat jelas.",
+    "Tatapan mata wajib melihat kamera.",
+    "Tidak boleh menggunakan baju putih / abu-abu muda.",
+    "Boleh melampirkan foto berhijab JIKA pada saat keberangkatan nanti juga mengenakan hijab.",
+    "KETENTUAN VISA GROUP:",
+    "Biaya pengurusan Visa Group wajib dibayarkan sebelum proses pengurusan dimulai.",
+    "Setiap peserta wajib melengkapi seluruh dokumen yang dibutuhkan oleh tim tanpa kecuali.",
+    "Keputusan mendapatkan Visa Group sepenuhnya ditentukan oleh Kedutaan China. Apabila Visa Group ditolak oleh kedutaan, biaya tour (tiket pesawat yang sudah issue) tidak dapat dikembalikan / tiket hangus.",
+    "Lampiran scan passport dan softcopy pas foto harus dalam format JPG bukan PDF atau lainnya."
+   ]
   }
  ],
  "galeri": [
