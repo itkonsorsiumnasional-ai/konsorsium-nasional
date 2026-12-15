@@ -602,6 +602,30 @@
     "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
     "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
    ]
+  },
+  {
+   "slug": "bangkok-pattaya-4d3n",
+   "aktif": true,
+   "name": "Bangkok Pattaya 4D3N",
+   "type": "Thailand",
+   "route": "Bangkok Pattaya",
+   "days": "4hari 3malam",
+   "note": "",
+   "img": "galeri/thailand-escape-bangkok-to-pattaya-mxo6zwkn.jpg",
+   "pdf": "",
+   "price": [],
+   "jadwal": [],
+   "it": [
+    {
+     "judul": "",
+     "makan": "",
+     "isi": "",
+     "hotel": ""
+    }
+   ],
+   "inc": [],
+   "exc": [],
+   "costs": []
   }
  ],
  "galeri": [
