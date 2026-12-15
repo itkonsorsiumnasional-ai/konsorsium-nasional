@@ -45,7 +45,25 @@
  "home": {
   "heroA": "Jual Tour 2 & 3 Negara Asia",
   "heroB": "tanpa harus kumpulkan rombongan sendiri",
-  "heroSub": "Konsorsium B2B untuk travel agent se-Indonesia. Daftarkan 1 pelanggan pun bisa berangkat."
+  "heroSub": "Konsorsium B2B untuk travel agent se-Indonesia. Daftarkan 1 pelanggan pun bisa berangkat.",
+  "stats": [
+   {
+    "angka": "2017",
+    "label": "Berdiri sejak"
+   },
+   {
+    "angka": "3",
+    "label": "Negara tujuan"
+   },
+   {
+    "angka": "Rabu",
+    "label": "Berangkat reguler"
+   },
+   {
+    "angka": "1",
+    "label": "Orang cukup berangkat"
+   }
+  ]
  },
  "packages": [
   {
@@ -864,9 +882,33 @@
      "hotel": "-"
     }
    ],
-   "inc": [],
-   "exc": [],
-   "costs": []
+   "inc": [
+    "Tiket Pesawat PP",
+    "Akomodasi Hotel sesuai Pilihan",
+    "Transportasi",
+    "Driver/Guide (indonesia speaking)",
+    "Makan dan tour sesuai program",
+    "Air Mineral 1 botol per day (600ml)",
+    "Tiket Masuk Objek Wisata"
+   ],
+   "exc": [
+    "Bagasi Pesawat PP",
+    "Tips Driver & Guide Rp 480.000/pax",
+    "Asuransi Perjalanan jika masih perlu Biaya lain di luar paket",
+    "Biaya Pribadi (Obat-obatan, Laundry, Minibar, Telp, Layanan Kamar dll.)",
+    "Optional Tour"
+   ],
+   "costs": [
+    "Keberangkatan SIC minimal 2 orang.",
+    "Pemesanan disertai Copy Pasport dan pembayaran uang muka (Non Refundable)",
+    "Pelunasan paling lambat 14 hari sebelum tanggal keberangkatan.",
+    "Harga tidak berlaku untuk Periode High Season 2026",
+    "Tipping Supir/Guide dibayarkan saat pelunasan*",
+    "Biaya pembatalan oleh peserta dalam waktu:",
+    "A. Lebih dari 20 hari sebelum keberangkatan dikenakan biaya sebesar deposit tour",
+    "B. Kurang dari 20 hari sebelum keberangkatan dikenakan biaya 100% dari harga tour.",
+    "Dalam keadaan Force Majeure/terpaksa/tidak teratasi karena gelombang, cuaca bencana alam, kerusuhan, suasana mencekam dan lain-lain, atau meninggalnya peserta tour baik akibat dari penyakit yang diderita atau kecelakaan pada saat tour, kehilangan koper dan barang bawaan lainnya,termasuk keterlambatan atau pembatalan dari pihak maskapai, perubahan rencana perjalanan dapat dirubah baik susunan maupun jadwalnya tanpa pemberitahuan terlebih dahulu, hal ini demi kepentingan"
+   ]
   }
  ],
  "galeri": [
