@@ -16,7 +16,7 @@ function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
   return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
 }
-const NAV=[["./","Beranda"],["paket","Paket"],["kontak","Kontak Kami"],["materi","Materi Jualan"],["agent","Daftar Agent"]];
+const NAV=[["./","Beranda"],["paket","Paket"],["info-product","Info Product"],["dokumentasi","Dokumentasi"],["kontak","Kontak Kami"],["agent","Daftar Agent"]];
 const here0=location.pathname.split("/").pop().replace(/\.html$/,""),here=(here0==""||here0=="index")?"./":here0;
 $("#head").innerHTML=`<div class="wrap nav"><a class="brand" href="./" aria-label="Konsorsium Nasional, beranda"><img src="logo.png" alt="Konsorsium Nasional" width="120" height="45"></a><button id="mt" aria-label="Menu" aria-expanded="false">☰</button><nav id="mn">${NAV.map(([h,t])=>`<a href="${h}"${h==here?' class="on"':""}>${t}</a>`).join("")}</nav></div>`;
 $("#mt").onclick=e=>{const o=$("#mn").classList.toggle("open");e.target.setAttribute("aria-expanded",o)};
@@ -24,7 +24,24 @@ $("#foot").innerHTML=`<div class="wrap fgrid2"><div><img class="flogo" src="logo
 document.body.insertAdjacentHTML("afterbegin",`<div class="ticker" aria-hidden="true"><div class="mq">${[0,1].map(()=>SITE.ticker.map(t=>`<span>${t}</span>`).join("")).join("")}</div></div>`);
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
-if($("#cards"))$("#cards").innerHTML=PACKAGES.map(card).join("");
+if($("#cards")&&!$("#filter"))$("#cards").innerHTML=PACKAGES.map(card).join("");
+if($("#filter")){
+ const NEG={bangkok:"Thailand",pattaya:"Thailand",phuket:"Thailand","hat yai":"Thailand",krabi:"Thailand",thailand:"Thailand"};
+ const dest=p=>[...new Set(String(p.route||"").split(/\s*[-–,]\s*/).map(s=>s.replace(/\(.*?\)/g,"").trim()).filter(Boolean).map(s=>NEG[s.toLowerCase()]||s))];
+ const hari=p=>(String(p.days||"").match(/\d+/)||[0])[0]*1;
+ const uniq=(arr)=>[...new Set(arr)];
+ const T=uniq(PACKAGES.flatMap(dest)).sort(),R=uniq(PACKAGES.map(p=>p.route).filter(Boolean)),D=uniq(PACKAGES.map(p=>hari(p)).filter(Boolean)).sort((x,y)=>x-y);
+ const fill=(id,vals,fmt)=>{$(id).insertAdjacentHTML("beforeend",vals.map(v=>`<option value="${String(v).replace(/"/g,"&quot;")}">${fmt?fmt(v):v}</option>`).join(""))};
+ fill("#f-tujuan",T);fill("#f-rute",R);fill("#f-durasi",D,v=>v+" hari");
+ const run=()=>{const t=$("#f-tujuan").value,r=$("#f-rute").value,d=$("#f-durasi").value;
+  const L=PACKAGES.filter(p=>(!t||dest(p).includes(t))&&(!r||p.route==r)&&(!d||hari(p)==d));
+  $("#cards").innerHTML=L.map(card).join("");$("#f-kosong").hidden=L.length>0;
+  $("#f-info").textContent=(t||r||d)?`Menampilkan ${L.length} dari ${PACKAGES.length} paket`:"";
+  if(window.revealAll)window.revealAll()};
+ ["#f-tujuan","#f-rute","#f-durasi"].forEach(s=>$(s).onchange=run);
+ $("#f-reset").onclick=()=>{$("#f-tujuan").value=$("#f-rute").value=$("#f-durasi").value="";run()};
+ run();
+}
 if($("#detail")){
   const p=PACKAGES.find(x=>x.slug==new URLSearchParams(location.search).get("p"))||PACKAGES[0];
   document.title=`${p.name} | Konsorsium Nasional`;
@@ -123,3 +140,19 @@ document.body.appendChild(d);
 const fc=document.querySelector("#foot .fgrid2>div:last-child");
 if(fc&&list.length){const r=document.createElement("div");r.className="fsoc";r.innerHTML=list.map(([k,i,n])=>`<a href="${S[k]}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${svg(i)}</a>`).join("");fc.appendChild(r)}
 })();
+
+/* halaman dokumentasi */
+if($("#dok")){
+ const E=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+ const L=(window.DOKUM||[]).filter(d=>d.img);
+ $("#dok").innerHTML=L.length?L.map((d,i)=>`<button type="button" class="dk" data-i="${i}" aria-label="Perbesar foto ${E(d.judul)}"><img src="${E(d.img)}" alt="${E(d.judul)}" loading="lazy"><span><b>${E(d.judul)}</b>${d.ket?`<small>${E(d.ket)}</small>`:""}</span></button>`).join(""):`<p class="empty">Dokumentasi segera hadir.</p>`;
+ let cur=0;const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
+ lb.innerHTML=`<button class="lb-x" aria-label="Tutup">×</button><button class="lb-p" aria-label="Sebelumnya">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Berikutnya">›</button>`;
+ document.body.appendChild(lb);
+ const show=i=>{cur=(i+L.length)%L.length;const d=L[cur];lb.querySelector("img").src=d.img;lb.querySelector("img").alt=d.judul||"";lb.querySelector("figcaption").textContent=[d.judul,d.ket].filter(Boolean).join(" · ");lb.hidden=false;document.body.style.overflow="hidden"};
+ const close=()=>{lb.hidden=true;document.body.style.overflow=""};
+ $("#dok").onclick=e=>{const b=e.target.closest(".dk");if(b)show(+b.dataset.i)};
+ lb.querySelector(".lb-x").onclick=close;lb.querySelector(".lb-p").onclick=()=>show(cur-1);lb.querySelector(".lb-n").onclick=()=>show(cur+1);
+ lb.onclick=e=>{if(e.target===lb)close()};
+ addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
+}
