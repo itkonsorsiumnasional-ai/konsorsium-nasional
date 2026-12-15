@@ -617,15 +617,51 @@
    "jadwal": [],
    "it": [
     {
-     "judul": "",
-     "makan": "",
-     "isi": "",
+     "judul": "ARR - BANGKOK",
+     "makan": "NO MEALS",
+     "isi": "Penjemputan di Bandara, lalu check in hotel, bermalam at Bangkok.",
+     "hotel": ""
+    },
+    {
+     "judul": "BANGKOK - PATTAYA",
+     "makan": "B,L,D",
+     "isi": "Sarapan di Hotel, Check out from hotel, berkunjung ke Honey Bee farm, Great and Grand Sweet Destination, Bus tour to The Valley of Dinosaurs (Dinosaurs Park), Nongnooch Village (Include Thai Culture and Elephant Show) makan siang prasmanan di Nongnooch Village, Laser Buddha Hill, Erawadee Herb Shop, Pattaya Beach at Hard Rock Cafe, optional cabaret show, makan malam di Local restaurant, Check in hotel di Pattaya. ",
+     "hotel": ""
+    },
+    {
+     "judul": "PATTAYA - BANGKOK",
+     "makan": "B, L COUPON",
+     "isi": "Setelah sarapan di hotel, check out dari hotel, Kembali ke Bangkok, Gems Gallery Museum of The Stone with Train Ride, back Bangkok, Dried Food local Product Center, Platinum Fashion Mall, Lunch at Platinum Mall by Coupon THB150/pax, Wat Arun (Kuil Fajar), wisata Chaophraya River dengan perahu wisata ke Icon Siam Mall & Sook Siam Floating Market in The Mall, an malam dengan biaya sendiri di Asia Tique the Riverfront Night Market, lalu check in hotel di Bangkok. ",
+     "hotel": ""
+    },
+    {
+     "judul": "DEPARTURES",
+     "makan": "BREAKFAST",
+     "isi": "Setelah sarapa di Hotel, menunggu penjemputan ke Bandara. ",
      "hotel": ""
     }
    ],
-   "inc": [],
-   "exc": [],
-   "costs": []
+   "inc": [
+    "Tiket Pesawat PP - Akomodasi Hotel sesuai Pilihan - Transportasi - Driver/Guide (indonesia speaking) - Makan dan tour sesuai program - Air Mineral 1 botol per day (600ml) - Tiket Masuk Obj"
+   ],
+   "exc": [
+    "Bagasi Pesawat PP - Tips Driver & Guide Rp 380.000/pax - Asuransi Perjalanan jika masih perlu Biaya lain di luar paket - Biaya Pribadi (Obat-obatan, Laundry, Minibar, Telp, Layanan Kamar dll.) - Optional Tour"
+   ],
+   "costs": [
+    "1. Keberangkatan SIC minimal 2 orang.",
+    "2. Pemesanan disertai Copy Pasport dan pembayaran uang muka (Non Refundable)",
+    "3. Pelunasan paling lambat 14 hari sebelum tanggal keberangkatan.",
+    "4. Harga tidak berlaku untuk Periode High Season 2025",
+    "5. Tipping Supir/Guide dibayarkan saat pelunasan*",
+    "6. Biaya pembatalan oleh peserta dalam waktu:",
+    "7. A. Lebih dari 20 hari sebelum keberangkatan dikenakan biaya sebesar deposit tour",
+    "B. Kurang dari 20 hari sebelum keberangkatan dikenakan biaya 100% dari harga tour.",
+    "8. Dalam keadaan Force Majeure/terpaksa/tidak teratasi karena gelombang, cuaca bencana alam, kerusuhan, suasana mencekam dan lain-lain, atau meninggalnya peserta tour baik akibat dari penyakit yang diderita atau kecelakaan pada saat tour, kehilangan koper dan barang bawaan lainnya,termasuk keterlambatan atau pembatalan dari pihak maskapai, perubahan rencana perjalanan dapat dirubah baik susunan maupun jadwalnya tanpa pemberitahuan terlebih dahulu, hal ini demi kepentingan dan keamanan seluruh rombongan. Dalam hal ini , TRAVEL AGENT tidak bertanggung jawab menanggung ataupun mengembalikan biaya atau uang atas service yang sudah dibayarkan yang tidak digunakan, termasuk dan tidak terbatas pada biaya tambahan.",
+    "9. Wajib FULL VAKSIN",
+    "10. Demi kelancaran tour, acara perjalanan dapat berubah tanpa pemberitahuan",
+    "terlebih dahulu.",
+    "11. Dengan membayar biaya tour, Anda dianggap memahami dan menyetujui syarat dan kondisi yang tertera dalam brosur."
+   ]
   }
  ],
  "galeri": [
