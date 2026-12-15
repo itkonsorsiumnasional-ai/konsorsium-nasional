@@ -124,7 +124,7 @@ function viewHome(){
 }
 function viewPaketList(){
   return `<div style="margin-bottom:14px"><button class="btn" data-act="pkg-add">+ Tambah paket</button></div>`+
-  C.packages.map((p,i)=>`<div class="row"><img src="${esc(PREV[p.img]||p.img||"galeri/hero.jpg")}" alt=""><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${esc(p.days)} · ${esc(p.type)}</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span>
+  C.packages.map((p,i)=>`<div class="row"><img src="${esc(PREV[p.img]||p.img||"galeri/hero.jpg")}" alt=""><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${esc(p.days)} · ${esc(p.type)}${p.unggulan?" · <b>★ Unggulan</b>":""}</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span>
   <div class="acts"><button class="btn out sm" data-act="pkg-up" data-i="${i}" aria-label="Naik">↑</button><button class="btn out sm" data-act="pkg-down" data-i="${i}" aria-label="Turun">↓</button><button class="btn sm" data-act="pkg-edit" data-i="${i}">Edit</button><button class="btn red sm" data-act="pkg-del" data-i="${i}">Hapus</button></div></div>`).join("");
 }
 
@@ -151,7 +151,8 @@ function viewPaketEdit(){
   <div class="card"><h2>Informasi paket</h2><div class="grid2">${field("Nama paket",b+".name")}${field("Alamat paket (huruf kecil, pakai strip)",b+".slug")}
   <label>Jenis<select data-b="${b}.type">${["3 Negara","2 Negara","Thailand","Lainnya"].map(t=>`<option${p.type==t?" selected":""}>${t}</option>`).join("")}</select></label>
   ${field("Durasi",b+".days",{ph:"7 hari 6 malam"})}</div>${field("Rute",b+".route",{ph:"Malaysia - Singapore - Thailand"})}${field("Keunggulan singkat",b+".note",{ph:"Free cable car Genting Highland"})}
-  <label class="chk"><input type="checkbox" data-b="${b}.aktif" ${p.aktif!==false?"checked":""}> Tampilkan paket di website</label></div>
+  <label class="chk"><input type="checkbox" data-b="${b}.aktif" ${p.aktif!==false?"checked":""}> Tampilkan paket di website</label>
+  <label class="chk"><input type="checkbox" data-b="${b}.unggulan" ${p.unggulan?"checked":""}> Produk unggulan (tampil di halaman beranda)</label></div>
   <div class="card"><h2>Foto dan PDF</h2>${imgField("Foto paket",b+".img","galeri")}
   <label>PDF itinerary (kosong = materi/itinerary-${esc(p.slug)}.pdf)</label><p class="muted">${esc(p.pdf||"")}</p><input type="file" accept="application/pdf" data-up="${b}.pdf" data-folder="materi">${p.pdf?`<br><button class="btn out sm" data-act="clr" data-p="${b}.pdf">Pakai PDF bawaan</button>`:""}</div>
   <div class="card"><h2>Harga mulai dari</h2><p class="muted" style="margin-bottom:8px">Kosongkan baris untuk menampilkan "Hubungi admin". Harga terendah dipakai di kartu paket.</p>
@@ -255,7 +256,7 @@ document.addEventListener("click",e=>{
       const p=C.packages[pi],L=v=>Array.isArray(v)?v.map(String):typeof v=="string"?v.split("\n").map(s=>s.trim()).filter(Boolean):null;
       for(const k of ["name","type","route","days","note","img","pdf"])if(typeof o[k]=="string")p[k]=o[k];
       if(typeof o.slug=="string"&&o.slug.trim())p.slug=o.slug.trim();
-      if(typeof o.aktif=="boolean")p.aktif=o.aktif;
+      if(typeof o.aktif=="boolean")p.aktif=o.aktif;if(typeof o.unggulan=="boolean")p.unggulan=o.unggulan;
       if(Array.isArray(o.price))p.price=o.price.map(x=>Array.isArray(x)?{kota:STR(x[0]),harga:+x[1]||0}:{kota:STR(x.kota),harga:+x.harga||0});
       if(Array.isArray(o.jadwal))p.jadwal=o.jadwal.map(x=>({bulan:STR(x.bulan),tgl:STR(x.tgl)}));
       if(o.it)p.it=normIt(JSON.stringify(o.it));
