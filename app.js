@@ -24,7 +24,7 @@ $("#foot").innerHTML=`<div class="wrap fgrid2"><div><img class="flogo" src="logo
 document.body.insertAdjacentHTML("afterbegin",`<div class="ticker" aria-hidden="true"><div class="mq">${[0,1].map(()=>SITE.ticker.map(t=>`<span>${t}</span>`).join("")).join("")}</div></div>`);
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
-if($("#cards")&&!$("#filter"))$("#cards").innerHTML=PACKAGES.map(card).join("");
+if($("#cards")&&!$("#filter")){const F=PACKAGES.filter(p=>p.unggulan);$("#cards").innerHTML=(F.length?F:PACKAGES).map(card).join("")}
 if($("#filter")){
  const NEG={bangkok:"Thailand",pattaya:"Thailand",phuket:"Thailand","hat yai":"Thailand",krabi:"Thailand",thailand:"Thailand"};
  const dest=p=>[...new Set(String(p.route||"").split(/\s*[-–,]\s*/).map(s=>s.replace(/\(.*?\)/g,"").trim()).filter(Boolean).map(s=>NEG[s.toLowerCase()]||s))];
