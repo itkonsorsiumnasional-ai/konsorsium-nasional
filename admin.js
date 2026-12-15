@@ -3,8 +3,8 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let S={repo:"",branch:"main",token:""},C=null,sha=null,dirty=false,view="home",pi=null;
 const PREV={};
-const VIEWS=[["home","Ringkasan"],["paket","Paket"],["galeri","Galeri slide"],["dok","Dokumentasi"],["materi","Info product (materi)"],["set","Pengaturan"]];
-const TITLES={home:"Ringkasan",paket:"Paket",galeri:"Galeri slide",dok:"Dokumentasi",materi:"Info product (materi)",set:"Pengaturan"};
+const VIEWS=[["home","Ringkasan"],["paket","Paket"],["galeri","Galeri slide"],["dok","Dokumentasi"],["materi","Info product (materi)"],["json","Kode JSON"],["set","Pengaturan"]];
+const TITLES={home:"Ringkasan",paket:"Paket",galeri:"Galeri slide",dok:"Dokumentasi",materi:"Info product (materi)",json:"Kode JSON",set:"Pengaturan"};
 
 /* ---------- util ---------- */
 const enc=s=>{const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
@@ -54,7 +54,7 @@ function loadSaved(){
 }
 async function connect(){
   const j=await api("content.json");sha=j.sha;C=JSON.parse(dec(j.content));
-  C.packages=C.packages||[];C.galeri=C.galeri||[];C.dokumentasi=C.dokumentasi||[];C.flyers=C.flyers||[];C.terms=C.terms||[];
+  C.packages=C.packages||[];C.home=C.home||{};if(!Array.isArray(C.home.stats)||!C.home.stats.length)C.home.stats=[{angka:"2017",label:"Berdiri sejak"},{angka:"3",label:"Negara tujuan"},{angka:"Rabu",label:"Berangkat reguler"},{angka:"1",label:"Orang cukup berangkat"}];while(C.home.stats.length<4)C.home.stats.push({angka:"",label:""});C.galeri=C.galeri||[];C.dokumentasi=C.dokumentasi||[];C.flyers=C.flyers||[];C.terms=C.terms||[];
   $("#login").hidden=true;$("#app").hidden=false;dirty=false;$("#dirty").hidden=true;render();
 }
 $("#lf").onsubmit=async e=>{
@@ -122,8 +122,16 @@ function viewHome(){
   <div class="stats"><div class="stat"><b>${aktif}/${C.packages.length}</b>Paket tampil</div><div class="stat"><b>${C.galeri.length}</b>Slide galeri</div><div class="stat"><b>${C.flyers.length}</b>Flyer</div><div class="stat"><b>${C.terms.length}</b>Poin syarat</div></div>
   <div class="card"><h2>Paket</h2>${C.packages.map((p,i)=>`<div class="row"><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${p.price.length?"Mulai dari "+rp(Math.min(...p.price.map(x=>+x.harga||0))):"Harga: hubungi admin"} · ${p.jadwal.length} bulan jadwal</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span><button class="btn out sm" data-act="pkg-edit" data-i="${i}">Edit</button></div>`).join("")||"<p class='muted'>Belum ada paket.</p>"}</div>`;
 }
+function viewJson(){
+  const t=JSON.stringify(C,null,2);
+  return `<div class="hint">Ini seluruh isi website dalam bentuk kode JSON (file <b>content.json</b>), tersusun rapi dan bisa dibaca. Salin untuk cadangan, atau tempel JSON baru lalu klik Terapkan. Perubahan baru masuk ke website setelah klik <b>Simpan</b>.</div>
+  <div class="card"><p style="margin-bottom:10px"><button class="btn out sm" data-act="json-copy">Salin semua JSON</button> <button class="btn out sm" data-act="json-dl">Unduh content.json</button> <button class="btn out sm" data-act="json-fmt">Rapikan format</button> <button class="btn out sm" data-act="json-reset">Kembalikan ke data saat ini</button></p>
+  <textarea id="js-all" class="mono" rows="28" spellcheck="false">${esc(t)}</textarea><p class="muted" style="margin-top:6px">${t.split("\n").length} baris · ${C.packages.length} paket</p>
+  <p style="margin-top:10px"><button class="btn red sm" data-act="json-apply">Terapkan JSON ini (mengganti semua data)</button></p></div>`;
+}
 function viewPaketList(){
-  return `<div style="margin-bottom:14px"><button class="btn" data-act="pkg-add">+ Tambah paket</button></div>`+
+  return `<div class="card"><h2>Impor paket dari JSON</h2><p class="muted" style="margin-bottom:8px">Tempel satu paket atau banyak paket sekaligus. Nama kolom boleh Indonesia atau Inggris (nama, rute, durasi, harga, jadwal, itinerary, termasuk, tidak termasuk, biaya). Sebelum ditambahkan, kamu melihat ringkasan apa saja yang terbaca.</p><textarea id="js-new" class="mono" rows="5" spellcheck="false" placeholder='[{"nama":"Tour 2 Negara 6D5N","rute":"Malaysia - Singapore","durasi":"6 hari 5 malam","harga":[{"kota":"Jakarta","harga":"6.500.000"}],"itinerary":[{"judul":"Hari 1","makan":"D","isi":"Tiba di KLIA"}]}]'></textarea><p style="margin-top:8px"><button class="btn sm" data-act="js-import-new">Tambahkan sebagai paket baru</button></p></div>
+  <div style="margin-bottom:14px"><button class="btn" data-act="pkg-add">+ Tambah paket</button></div>`+
   C.packages.map((p,i)=>`<div class="row"><img src="${esc(PREV[p.img]||p.img||"galeri/hero.jpg")}" alt=""><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${esc(p.days)} · ${esc(p.type)}${p.unggulan?" · <b>★ Unggulan</b>":""}</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span>
   <div class="acts"><button class="btn out sm" data-act="pkg-up" data-i="${i}" aria-label="Naik">↑</button><button class="btn out sm" data-act="pkg-down" data-i="${i}" aria-label="Turun">↓</button><button class="btn sm" data-act="pkg-edit" data-i="${i}">Edit</button><button class="btn red sm" data-act="pkg-del" data-i="${i}">Hapus</button></div></div>`).join("");
 }
@@ -134,15 +142,44 @@ function copyText(t){
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();
 }
 const STR=v=>Array.isArray(v)?v.join("\n"):v==null?"":String(v);
-function normIt(raw){
-  let d=JSON.parse(raw);
-  if(d&&!Array.isArray(d))d=d.it||d.itinerary||d.itinerari;
-  if(!Array.isArray(d)||!d.length)throw new Error("Harus berupa daftar hari, diawali [ dan diakhiri ]");
+const NUM=v=>{if(typeof v=="number")return v;const d=String(v==null?"":v).replace(/[^\d]/g,"");return d?+d:0};
+const first=(o,names)=>{for(const n of names)if(o&&o[n]!==undefined&&o[n]!==null)return [n,o[n]];return [null,undefined]};
+const LST=v=>Array.isArray(v)?v.map(x=>STR(x).trim()).filter(Boolean):typeof v=="string"?v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):null;
+function itDays(d){
+  if(d&&!Array.isArray(d)&&typeof d=="object"){const [,v]=first(d,["it","itinerary","itinerari","hari","days","items"]);d=v||Object.values(d)}
+  if(!Array.isArray(d)||!d.length)throw new Error("Itinerary harus berupa daftar hari, diawali [ dan diakhiri ]");
   return d.map((x,n)=>{
     if(Array.isArray(x))x={judul:x[0],makan:x[1],isi:x[2],hotel:x[3]};
+    if(typeof x=="string")x={judul:"Hari "+(n+1),isi:x};
     if(!x||typeof x!="object")throw new Error("Hari ke-"+(n+1)+" bukan data yang benar");
-    return {judul:STR(x.judul||x.title||x.hari),makan:STR(x.makan||x.meals),isi:STR(x.isi||x.acara||x.detail),hotel:STR(x.hotel||"")};
+    const g=a=>STR(first(x,a)[1]);
+    return {judul:g(["judul","title","hari","day","nama","name"]),makan:g(["makan","meals","meal","konsumsi"]),isi:g(["isi","acara","detail","deskripsi","description","desc","kegiatan","activities","aktivitas","itinerary"]),hotel:g(["hotel","akomodasi","penginapan","stay"])};
   });
+}
+function normIt(raw){return itDays(JSON.parse(raw))}
+/* Baca satu paket dari JSON dengan banyak kemungkinan nama kolom. Mengembalikan {data, rep (yang terbaca), unk (tidak dikenali)} */
+const ALIAS={name:["name","nama","title","judul","paket","nama_paket","namaPaket"],slug:["slug","id","alamat","url"],type:["type","jenis","tipe","kategori"],route:["route","rute","tujuan","destinasi"],days:["days","durasi","lama","hari_malam","duration"],note:["note","catatan","keunggulan","highlight","ket","keterangan"],img:["img","foto","gambar","image","photo"],pdf:["pdf","file_pdf","itinerary_pdf"],price:["price","prices","harga","tarif"],jadwal:["jadwal","schedule","sched","keberangkatan","tanggal"],it:["it","itinerary","itinerari","hari","rundown"],inc:["inc","include","includes","termasuk","fasilitas"],exc:["exc","exclude","excludes","tidak_termasuk","tidakTermasuk","tidak termasuk"],costs:["costs","biaya","dp","biaya_lain","syarat_biaya"],aktif:["aktif","active","tampil"],unggulan:["unggulan","featured","favorit"]};
+function readPkg(o){
+  if(!o||typeof o!="object"||Array.isArray(o))throw new Error("Satu paket harus diawali { dan diakhiri }");
+  const d={},rep=[],used=new Set(),get=k=>{const [n,v]=first(o,ALIAS[k]);if(n)used.add(n);return v};
+  for(const k of ["name","type","route","days","note","img","pdf"]){const v=get(k);if(v!=null&&String(v).trim()!==""){d[k]=STR(v).trim();rep.push(({name:"nama",type:"jenis",route:"rute",days:"durasi",note:"keunggulan",img:"foto",pdf:"PDF"})[k])}}
+  let v=get("slug");if(v!=null&&String(v).trim()){d.slug=String(v).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");rep.push("alamat paket")}
+  for(const k of ["aktif","unggulan"]){v=get(k);if(typeof v=="boolean"){d[k]=v;rep.push(k)}}
+  v=get("price");if(v!=null){let arr=Array.isArray(v)?v:typeof v=="object"?Object.entries(v):[];
+    d.price=arr.map(x=>{if(Array.isArray(x))return{kota:STR(x[0]),harga:NUM(x[1])};const g=a=>first(x,a)[1];return{kota:STR(g(["kota","city","dari","asal","berangkat","nama","name"])),harga:NUM(g(["harga","price","nilai","tarif","amount"]))}}).filter(x=>x.kota||x.harga);rep.push(d.price.length+" harga")}
+  v=get("jadwal");if(v!=null){let arr=Array.isArray(v)?v:typeof v=="object"?Object.entries(v).map(([bulan,tgl])=>({bulan,tgl})):[];
+    d.jadwal=arr.map(x=>{if(Array.isArray(x))x={bulan:x[0],tgl:x[1]};const g=a=>first(x,a)[1];let b=STR(g(["bulan","month","periode"])).trim();const m=b.match(/^(\d{4})-(\d{1,2})/);if(m)b=m[1]+"-"+m[2].padStart(2,"0");return{bulan:b,tgl:STR(Array.isArray(g(["tgl","tanggal","dates","date"]))?g(["tgl","tanggal","dates","date"]).join(" "):g(["tgl","tanggal","dates","date"])).replace(/\s*,\s*/g," ").trim()}}).filter(x=>x.bulan);rep.push(d.jadwal.length+" bulan jadwal")}
+  v=get("it");if(v!=null){d.it=itDays(v);rep.push(d.it.length+" hari itinerary")}
+  for(const k of ["inc","exc","costs"]){v=get(k);const l=LST(v);if(l){d[k]=l;rep.push(({inc:"termasuk",exc:"tidak termasuk",costs:"biaya"})[k]+" ("+l.length+" baris)")}}
+  const unk=Object.keys(o).filter(k=>!used.has(k));
+  return {data:d,rep,unk};
+}
+/* Ambil daftar paket dari JSON apa pun bentuknya */
+function pkgList(raw){
+  let x=JSON.parse(raw);
+  if(x&&!Array.isArray(x)&&Array.isArray(x.packages))x=x.packages;
+  if(x&&!Array.isArray(x)&&typeof x=="object"&&!first(x,ALIAS.name)[0]&&Object.values(x).every(v=>v&&typeof v=="object"))x=Object.values(x);
+  return Array.isArray(x)?x:[x];
 }
 function viewPaketEdit(){
   const p=C.packages[pi],b=`packages.${pi}`;
@@ -192,8 +229,10 @@ function viewMateri(){
 }
 function viewSet(){
   return `<div class="card"><h2>Kontak</h2><div class="grid2">${field("Nomor WhatsApp (format 62...)","site.wa",{ph:"6281932825098"})}${field("Nomor tampilan","site.waDisplay",{ph:"0819 3282 5098"})}</div>${field("Alamat website","site.domain")}</div>
-  ${(get("site.kantor")||[]).map((_,i)=>`<div class="card"><h2>Kantor ${i+1}</h2><div class="grid2">${field("Jenis (Kantor Pusat / Cabang)",`site.kantor.${i}.jenis`)}${field("Nama kantor",`site.kantor.${i}.nama`)}</div>${field("Alamat (satu baris satu bagian)",`site.kantor.${i}.alamat`,{area:1,rows:3})}${field("Telepon",`site.kantor.${i}.telp`)}${field("Alamat untuk Google Maps (lengkap supaya titik tepat)",`site.kantor.${i}.peta`,{text:1})}</div>`).join("")}
+  ${(get("site.kantor")||[]).map((_,i)=>`<div class="card"><h2>Kantor ${i+1}</h2><div class="grid2">${field("Jenis (Kantor Pusat / Cabang)",`site.kantor.${i}.jenis`)}${field("Nama kantor",`site.kantor.${i}.nama`)}</div>${field("Alamat (satu baris satu bagian)",`site.kantor.${i}.alamat`,{text:1,rows:3})}${field("Telepon",`site.kantor.${i}.telp`)}${field("Alamat untuk Google Maps (lengkap supaya titik tepat)",`site.kantor.${i}.peta`,{text:1})}</div>`).join("")}
   <div class="card"><h2>Media sosial (tombol melayang)</h2><p class="muted">Tempel link profil lengkap. Kosongkan kalau belum ada, tombolnya tidak akan tampil.</p><div class="grid2">${field("Instagram","site.sosmed.instagram",{ph:"https://instagram.com/akunkamu"})}${field("TikTok","site.sosmed.tiktok",{ph:"https://tiktok.com/@akunkamu"})}${field("Threads","site.sosmed.threads",{ph:"https://threads.net/@akunkamu"})}${field("Facebook","site.sosmed.facebook",{ph:"https://facebook.com/halamankamu"})}</div></div>
+  <div class="card"><h2>Angka di bagian biru beranda</h2><p class="muted" style="margin-bottom:8px">Empat angka di bawah tombol "Daftar jadi agent". Angka (misalnya 2017) akan berhitung naik, tulisan (misalnya Rabu) tampil apa adanya. Kosongkan baris untuk menyembunyikannya.</p>
+  ${[0,1,2,3].map(i=>`<div class="grid2">${field("Angka atau kata "+(i+1),`home.stats.${i}.angka`)}${field("Keterangan",`home.stats.${i}.label`)}</div>`).join("")}</div>
   <div class="card"><h2>Teks beranda</h2>${field("Judul (bagian putih)","home.heroA")}${field("Judul (bagian emas)","home.heroB")}${field("Sub judul","home.heroSub",{text:1})}${field("Deskripsi footer","site.tagline",{text:1})}</div>
   <div class="card"><h2>Pita berjalan di atas website</h2>${field("Satu baris satu kalimat","site.ticker",{area:1,rows:5})}</div>
   <div class="card"><h2>Kota berangkat (kalkulator pesanan)</h2>${field("Satu baris satu kota","site.kota",{area:1,rows:7})}</div>
@@ -203,7 +242,7 @@ function render(keepScroll){
   const y=scrollY;
   $("#nav").innerHTML=VIEWS.map(([k,t])=>`<button data-act="nav" data-v="${k}" class="${k==view?"on":""}">${t}</button>`).join("");
   $("#title").textContent=view=="paket"&&pi!=null?"Edit paket":TITLES[view];
-  $("#main").innerHTML=view=="home"?viewHome():view=="paket"?(pi==null?viewPaketList():viewPaketEdit()):view=="galeri"?viewGaleri():view=="dok"?viewDok():view=="materi"?viewMateri():viewSet();
+  $("#main").innerHTML=view=="home"?viewHome():view=="paket"?(pi==null?viewPaketList():viewPaketEdit()):view=="galeri"?viewGaleri():view=="dok"?viewDok():view=="json"?viewJson():view=="materi"?viewMateri():viewSet();
   if(keepScroll)scrollTo(0,y);
 }
 
@@ -251,17 +290,24 @@ document.addEventListener("click",e=>{
     case"js-copy-pkg":{const {...o}=C.packages[pi];copyText(JSON.stringify(o,null,2))}return;
     case"js-copy-fmt":copyText(JSON.stringify([{judul:"Hari 1 Jakarta - Kuala Lumpur",makan:"D",isi:"Tiba di KLIA, city tour, makan malam",hotel:"Hotel bintang 4 Kuala Lumpur"},{judul:"Hari 2 Genting Highland",makan:"B, L, D",isi:"Naik cable car, free time",hotel:"Hotel Genting"}],null,2));return;
     case"js-apply-it":{try{const it=normIt($("#js-it").value);if(!ok("Ganti itinerary dengan "+it.length+" hari dari JSON ini?"))return;C.packages[pi].it=it;mark();render(1);toast("Itinerary diterapkan: "+it.length+" hari. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON itinerary tidak valid: "+e.message,1)}return}
-    case"js-apply-pkg":{try{const o=JSON.parse($("#js-pkg").value);if(!o||typeof o!="object"||Array.isArray(o))throw new Error("Harus berupa satu paket, diawali { dan diakhiri }");
-      if(!ok("Ganti isi paket ini dengan JSON yang ditempel?"))return;
-      const p=C.packages[pi],L=v=>Array.isArray(v)?v.map(String):typeof v=="string"?v.split("\n").map(s=>s.trim()).filter(Boolean):null;
-      for(const k of ["name","type","route","days","note","img","pdf"])if(typeof o[k]=="string")p[k]=o[k];
-      if(typeof o.slug=="string"&&o.slug.trim())p.slug=o.slug.trim();
-      if(typeof o.aktif=="boolean")p.aktif=o.aktif;if(typeof o.unggulan=="boolean")p.unggulan=o.unggulan;
-      if(Array.isArray(o.price))p.price=o.price.map(x=>Array.isArray(x)?{kota:STR(x[0]),harga:+x[1]||0}:{kota:STR(x.kota),harga:+x.harga||0});
-      if(Array.isArray(o.jadwal))p.jadwal=o.jadwal.map(x=>({bulan:STR(x.bulan),tgl:STR(x.tgl)}));
-      if(o.it)p.it=normIt(JSON.stringify(o.it));
-      for(const k of ["inc","exc","costs"]){const v=L(o[k]);if(v)p[k]=v}
-      mark();render(1);toast("JSON paket diterapkan. Cek hasilnya lalu klik Simpan.")}catch(e){toast("JSON paket tidak valid: "+e.message,1)}return}
+    case"js-apply-pkg":{try{const L=pkgList($("#js-pkg").value);if(L.length>1)throw new Error("Ada "+L.length+" paket di JSON ini. Pakai kotak 'Impor paket baru' di halaman daftar paket untuk memasukkan semuanya.");
+      const r=readPkg(L[0]);if(!r.rep.length)throw new Error("Tidak ada kolom yang dikenali. Kolom yang dibaca: nama, rute, durasi, harga, jadwal, itinerary, termasuk, tidak termasuk, biaya.");
+      if(!ok("Terbaca: "+r.rep.join(", ")+"."+(r.unk.length?"\n\nTidak dikenali (dilewati): "+r.unk.join(", ")+".":"")+"\n\nBagian yang terbaca akan menggantikan isi paket ini. Lanjutkan?"))return;
+      Object.assign(C.packages[pi],r.data);mark();render(1);toast("JSON paket diterapkan: "+r.rep.join(", ")+". Klik Simpan untuk menyimpan.")}catch(e){toast("JSON paket tidak valid: "+e.message,1)}return}
+    case"js-import-new":{try{const L=pkgList($("#js-new").value);const pk=L.map(x=>readPkg(x));
+      const bad=pk.findIndex(r=>!r.data.name);if(bad>=0)throw new Error("Paket ke-"+(bad+1)+" belum punya nama");
+      const sum=pk.map((r,n)=>(n+1)+". "+r.data.name+" ("+r.rep.slice(1).join(", ")+")"+(r.unk.length?" - dilewati: "+r.unk.join(", "):"")).join("\n");
+      if(!ok("Tambahkan "+pk.length+" paket baru?\n\n"+sum))return;
+      pk.forEach(r=>{const d=r.data;let s=d.slug||(d.name||"paket").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");while(C.packages.some(q=>q.slug==s))s+="-"+Math.random().toString(36).slice(2,5);
+        C.packages.push({slug:s,aktif:true,name:"",type:"3 Negara",route:"",days:"",note:"",img:"",pdf:"",price:[],jadwal:[],it:[],inc:[],exc:[],costs:[],...d,slug:s})});
+      mark();render(1);toast(pk.length+" paket ditambahkan. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON tidak valid: "+e.message,1)}return}
+    case"json-copy":copyText($("#js-all").value);return;
+    case"json-fmt":try{$("#js-all").value=JSON.stringify(JSON.parse($("#js-all").value),null,2);toast("JSON dirapikan")}catch(e){toast("JSON tidak valid: "+e.message,1)}return;
+    case"json-dl":{const bl=new Blob([$("#js-all").value],{type:"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="content.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}return;
+    case"json-reset":render(1);toast("Dikembalikan ke data saat ini");return;
+    case"json-apply":{try{const o=JSON.parse($("#js-all").value);if(!o||!o.site||!Array.isArray(o.packages))throw new Error("Harus punya bagian site dan packages");
+      if(!ok("Ganti SELURUH data website dengan JSON ini ("+o.packages.length+" paket)? Perubahan baru tersimpan setelah klik Simpan."))return;
+      for(const k of Object.keys(C))delete C[k];Object.assign(C,o);C.packages.forEach(p=>{p.price=p.price||[];p.jadwal=p.jadwal||[];p.it=p.it||[]});C.galeri=C.galeri||[];C.dokumentasi=C.dokumentasi||[];C.flyers=C.flyers||[];C.terms=C.terms||[];pi=null;mark();render(1);toast("JSON diterapkan. Klik Simpan untuk menyimpan ke website.")}catch(e){toast("JSON tidak valid: "+e.message,1)}return}
     case"dok-add":C.dokumentasi.unshift({img:"",judul:"Foto baru",ket:""});mark();render(1);return;
     case"dok-del":if(ok("Hapus foto ini?")){C.dokumentasi.splice(i,1);mark();render(1)}return;
     case"dok-up":mv(C.dokumentasi,i,-1);mark();render(1);return;
