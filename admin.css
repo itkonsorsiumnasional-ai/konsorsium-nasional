@@ -28,3 +28,5 @@ main{padding:24px;max-width:980px}.card{background:#fff;border:1px solid var(--l
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;z-index:20;max-width:92vw}.toast.show{opacity:1;transform:translateX(-50%)}.toast.bad{background:var(--red)}
 .hint{background:#eef3fb;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:16px}
 @media(max-width:820px){#app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand img{margin:0}.visit{margin:0}#nav{display:flex;flex-wrap:wrap;gap:4px;width:100%;order:3}#nav button{width:auto}.grid2,.grid3{grid-template-columns:1fr}.pr{grid-template-columns:1fr 1fr}.pr button{grid-column:span 2}.jr{grid-template-columns:1fr}main{padding:14px}.top{padding:12px 14px}.row{flex-wrap:wrap}}
+
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre;overflow:auto;tab-size:2}
