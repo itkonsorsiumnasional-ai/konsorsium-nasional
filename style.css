@@ -194,3 +194,5 @@ footer .copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .filter{width:100%;box-sizing:border-box;max-width:none}
 
 .more{text-align:center;margin-top:24px}.more .btn.out{border:2px solid #0b4bbd;color:#0b4bbd;background:#fff;border-radius:999px;padding:12px 26px;font-weight:700}.more .btn.out:hover{background:#0b4bbd;color:#fff}
+
+.fgrid2{grid-template-columns:1.3fr 1fr 1.5fr}@media(max-width:860px){.fgrid2{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fgrid2{grid-template-columns:1fr}}
