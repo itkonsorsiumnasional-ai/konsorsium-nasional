@@ -10,6 +10,6 @@ window.addEventListener("error",e=>{const d=document.createElement("div");d.styl
     sched:Object.fromEntries((p.jadwal||[]).filter(j=>j.bulan&&(j.tgl||"").trim()).map(j=>[j.bulan,j.tgl.trim()])),
     it:(p.it||[]).map(d=>[d.judul,d.makan,d.isi,d.hotel||""]),
     inc:p.inc||[],exc:p.exc||[],costs:p.costs||[]}));
-  window.GALERI=C.galeri||[];window.FLYERS=C.flyers||[];window.TERMS=C.terms||[];
+  window.GALERI=C.galeri||[];window.DOKUM=C.dokumentasi||[];window.FLYERS=C.flyers||[];window.TERMS=C.terms||[];
   const s=document.createElement("script");s.src="app.js";document.body.appendChild(s);
 })();
