@@ -3,8 +3,8 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let S={repo:"",branch:"main",token:""},C=null,sha=null,dirty=false,view="home",pi=null;
 const PREV={};
-const VIEWS=[["home","Ringkasan"],["paket","Paket"],["galeri","Galeri slide"],["materi","Materi dan flyer"],["set","Pengaturan"]];
-const TITLES={home:"Ringkasan",paket:"Paket",galeri:"Galeri slide",materi:"Materi dan flyer",set:"Pengaturan"};
+const VIEWS=[["home","Ringkasan"],["paket","Paket"],["galeri","Galeri slide"],["dok","Dokumentasi"],["materi","Info product (materi)"],["set","Pengaturan"]];
+const TITLES={home:"Ringkasan",paket:"Paket",galeri:"Galeri slide",dok:"Dokumentasi",materi:"Info product (materi)",set:"Pengaturan"};
 
 /* ---------- util ---------- */
 const enc=s=>{const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
@@ -54,7 +54,7 @@ function loadSaved(){
 }
 async function connect(){
   const j=await api("content.json");sha=j.sha;C=JSON.parse(dec(j.content));
-  C.packages=C.packages||[];C.galeri=C.galeri||[];C.flyers=C.flyers||[];C.terms=C.terms||[];
+  C.packages=C.packages||[];C.galeri=C.galeri||[];C.dokumentasi=C.dokumentasi||[];C.flyers=C.flyers||[];C.terms=C.terms||[];
   $("#login").hidden=true;$("#app").hidden=false;dirty=false;$("#dirty").hidden=true;render();
 }
 $("#lf").onsubmit=async e=>{
@@ -153,8 +153,13 @@ function viewGaleri(){
   C.galeri.map((g,i)=>`<div class="card"><div class="bar" style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Slide ${i+1}</b><span class="acts"><button class="btn out sm" data-act="gal-up" data-i="${i}">↑</button> <button class="btn out sm" data-act="gal-down" data-i="${i}">↓</button> <button class="btn red sm" data-act="gal-del" data-i="${i}">Hapus</button></span></div>
   <div class="grid2">${field("Judul",`galeri.${i}.judul`)}${field("Keterangan",`galeri.${i}.ket`)}</div>${imgField("Foto",`galeri.${i}.img`,"galeri")}</div>`).join("");
 }
+function viewDok(){
+  return `<div class="hint">Foto di sini tampil di halaman <b>Dokumentasi</b>. Bisa diperbesar saat diklik. Pakai foto landscape.</div><div style="margin-bottom:14px"><button class="btn" data-act="dok-add">+ Tambah foto</button></div>`+
+  C.dokumentasi.map((g,i)=>`<div class="card"><div class="bar" style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Foto ${i+1}</b><span class="acts"><button class="btn out sm" data-act="dok-up" data-i="${i}">↑</button> <button class="btn out sm" data-act="dok-down" data-i="${i}">↓</button> <button class="btn red sm" data-act="dok-del" data-i="${i}">Hapus</button></span></div>
+  <div class="grid2">${field("Judul",`dokumentasi.${i}.judul`)}${field("Keterangan (lokasi, tanggal)",`dokumentasi.${i}.ket`)}</div>${imgField("Foto",`dokumentasi.${i}.img`,"galeri")}</div>`).join("");
+}
 function viewMateri(){
-  return `<div class="hint">File di sini tampil di halaman <b>Materi Jualan</b> sebagai tombol download untuk agent. Boleh gambar (flyer) atau PDF.</div><div style="margin-bottom:14px"><button class="btn" data-act="fly-add">+ Tambah materi</button></div>`+
+  return `<div class="hint">File di sini tampil di halaman <b>Info Product</b> sebagai tombol download untuk agent. Boleh gambar (flyer) atau PDF.</div><div style="margin-bottom:14px"><button class="btn" data-act="fly-add">+ Tambah materi</button></div>`+
   C.flyers.map((f,i)=>`<div class="card"><div class="bar" style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Materi ${i+1}</b><button class="btn red sm" data-act="fly-del" data-i="${i}">Hapus</button></div>
   ${field("Nama materi",`flyers.${i}.judul`)}<p class="muted">${esc(f.file||"Belum ada file")}</p><input type="file" accept="image/*,application/pdf" data-up="flyers.${i}.file" data-folder="materi"></div>`).join("")||"<p class='muted'>Belum ada materi.</p>";
 }
@@ -171,7 +176,7 @@ function render(keepScroll){
   const y=scrollY;
   $("#nav").innerHTML=VIEWS.map(([k,t])=>`<button data-act="nav" data-v="${k}" class="${k==view?"on":""}">${t}</button>`).join("");
   $("#title").textContent=view=="paket"&&pi!=null?"Edit paket":TITLES[view];
-  $("#main").innerHTML=view=="home"?viewHome():view=="paket"?(pi==null?viewPaketList():viewPaketEdit()):view=="galeri"?viewGaleri():view=="materi"?viewMateri():viewSet();
+  $("#main").innerHTML=view=="home"?viewHome():view=="paket"?(pi==null?viewPaketList():viewPaketEdit()):view=="galeri"?viewGaleri():view=="dok"?viewDok():view=="materi"?viewMateri():viewSet();
   if(keepScroll)scrollTo(0,y);
 }
 
@@ -215,6 +220,10 @@ document.addEventListener("click",e=>{
       const[y,m]=r.bulan.split("-").map(Number);const ex=new Map((r.tgl||"").split(/\s+/).filter(Boolean).map(t=>[parseInt(t),t.endsWith("*")]));
       for(let d=1;d<=new Date(y,m,0).getDate();d++)if(new Date(y,m-1,d).getDay()==3&&!ex.has(d))ex.set(d,false);
       r.tgl=[...ex.entries()].sort((x,z)=>x[0]-z[0]).map(([d,s])=>d+(s?"*":"")).join(" ");mark();render(1);return}
+    case"dok-add":C.dokumentasi.unshift({img:"",judul:"Foto baru",ket:""});mark();render(1);return;
+    case"dok-del":if(ok("Hapus foto ini?")){C.dokumentasi.splice(i,1);mark();render(1)}return;
+    case"dok-up":mv(C.dokumentasi,i,-1);mark();render(1);return;
+    case"dok-down":mv(C.dokumentasi,i,1);mark();render(1);return;
     case"gal-add":C.galeri.push({img:"",judul:"Slide baru",ket:"",warna:"#19457d,#0b2447"});mark();render(1);return;
     case"gal-del":if(ok("Hapus slide ini?")){C.galeri.splice(i,1);mark();render(1)}return;
     case"gal-up":mv(C.galeri,i,-1);mark();render(1);return;
