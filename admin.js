@@ -127,6 +127,23 @@ function viewPaketList(){
   C.packages.map((p,i)=>`<div class="row"><img src="${esc(PREV[p.img]||p.img||"galeri/hero.jpg")}" alt=""><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${esc(p.days)} · ${esc(p.type)}</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span>
   <div class="acts"><button class="btn out sm" data-act="pkg-up" data-i="${i}" aria-label="Naik">↑</button><button class="btn out sm" data-act="pkg-down" data-i="${i}" aria-label="Turun">↓</button><button class="btn sm" data-act="pkg-edit" data-i="${i}">Edit</button><button class="btn red sm" data-act="pkg-del" data-i="${i}">Hapus</button></div></div>`).join("");
 }
+
+function copyText(t){
+  const done=()=>toast("Tersalin ke clipboard");
+  const fb=()=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();r?done():toast("Gagal menyalin. Blok dan salin manual dari kotak di bawah.",1)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();
+}
+const STR=v=>Array.isArray(v)?v.join("\n"):v==null?"":String(v);
+function normIt(raw){
+  let d=JSON.parse(raw);
+  if(d&&!Array.isArray(d))d=d.it||d.itinerary||d.itinerari;
+  if(!Array.isArray(d)||!d.length)throw new Error("Harus berupa daftar hari, diawali [ dan diakhiri ]");
+  return d.map((x,n)=>{
+    if(Array.isArray(x))x={judul:x[0],makan:x[1],isi:x[2],hotel:x[3]};
+    if(!x||typeof x!="object")throw new Error("Hari ke-"+(n+1)+" bukan data yang benar");
+    return {judul:STR(x.judul||x.title||x.hari),makan:STR(x.makan||x.meals),isi:STR(x.isi||x.acara||x.detail),hotel:STR(x.hotel||"")};
+  });
+}
 function viewPaketEdit(){
   const p=C.packages[pi],b=`packages.${pi}`;
   const others=C.packages.map((q,k)=>k==pi?"":`<option value="${k}">${esc(q.name)}</option>`).join("");
@@ -143,6 +160,15 @@ function viewPaketEdit(){
   <div class="card"><h2>Itinerary</h2>${p.it.map((d,j)=>`<div class="sub"><div class="bar"><span>Hari ${j+1}</span><span class="acts"><button class="btn out sm" data-act="day-up" data-j="${j}">↑</button> <button class="btn out sm" data-act="day-down" data-j="${j}">↓</button> <button class="btn red sm" data-act="day-del" data-j="${j}">Hapus</button></span></div>
   <div class="grid2">${field("Judul hari",`${b}.it.${j}.judul`)}${field("Makan (contoh: B, L, D)",`${b}.it.${j}.makan`)}</div>${field("Isi acara",`${b}.it.${j}.isi`,{text:1,rows:4})}${field("Hotel",`${b}.it.${j}.hotel`)}</div>`).join("")}
   <button class="btn out sm" data-act="day-add">+ Tambah hari</button>${others?` &nbsp; <select id="cp-it" style="display:inline-block;width:auto"><option value="">Salin itinerary dari...</option>${others}</select>`:""}</div>
+  <div class="card"><h2>Salin dan tempel JSON</h2><p class="muted" style="margin-bottom:10px">Biar tidak mengetik itinerary satu per satu: salin JSON dari paket lain, atau tempel JSON hasil susunan sendiri. Setelah diterapkan, cek hasilnya di bawah lalu klik Simpan.</p>
+  <h3 style="margin:6px 0">Itinerary</h3>
+  <p><button class="btn out sm" data-act="js-copy-it">Salin JSON itinerary ini</button> <button class="btn out sm" data-act="js-copy-fmt">Salin contoh format</button></p>
+  <textarea id="js-it" rows="5" placeholder='Tempel JSON itinerary di sini, contoh: [{"judul":"Hari 1 Jakarta - Kuala Lumpur","makan":"D","isi":"Tiba di KLIA...","hotel":"Hotel bintang 4"}]'></textarea>
+  <p><button class="btn sm" data-act="js-apply-it">Terapkan ke itinerary (mengganti yang ada)</button></p>
+  <h3 style="margin:14px 0 6px">Seluruh paket (harga, jadwal, itinerary, dan lainnya)</h3>
+  <p><button class="btn out sm" data-act="js-copy-pkg">Salin JSON seluruh paket</button></p>
+  <textarea id="js-pkg" rows="5" placeholder="Tempel JSON paket di sini"></textarea>
+  <p><button class="btn sm" data-act="js-apply-pkg">Terapkan ke paket ini</button></p></div>
   <div class="card"><h2>Termasuk, tidak termasuk, biaya</h2>${field("Termasuk (satu baris satu poin)",b+".inc",{area:1})}${field("Tidak termasuk",b+".exc",{area:1})}${field("DP dan biaya lain",b+".costs",{area:1,rows:6})}</div>
   <div class="card"><h2>Jadwal keberangkatan</h2><p class="muted" style="margin-bottom:8px">Tulis tanggal dipisah spasi. Tanda * di belakang tanggal = high season (merah). Tanggal yang sudah lewat disembunyikan otomatis.</p>
   ${p.jadwal.map((j,k)=>`<div class="jr"><label>Bulan<input type="month" data-b="${b}.jadwal.${k}.bulan" value="${esc(j.bulan)}"></label><label>Tanggal<input data-b="${b}.jadwal.${k}.tgl" value="${esc(j.tgl)}" placeholder="7 14 21* 28"></label><span class="acts"><button class="btn out sm" data-act="jad-rabu" data-j="${k}">Isi semua Rabu</button> <button class="btn red sm" data-act="jad-del" data-j="${k}">Hapus</button></span></div>`).join("")}
@@ -220,6 +246,21 @@ document.addEventListener("click",e=>{
       const[y,m]=r.bulan.split("-").map(Number);const ex=new Map((r.tgl||"").split(/\s+/).filter(Boolean).map(t=>[parseInt(t),t.endsWith("*")]));
       for(let d=1;d<=new Date(y,m,0).getDate();d++)if(new Date(y,m-1,d).getDay()==3&&!ex.has(d))ex.set(d,false);
       r.tgl=[...ex.entries()].sort((x,z)=>x[0]-z[0]).map(([d,s])=>d+(s?"*":"")).join(" ");mark();render(1);return}
+    case"js-copy-it":copyText(JSON.stringify(C.packages[pi].it,null,2));return;
+    case"js-copy-pkg":{const {...o}=C.packages[pi];copyText(JSON.stringify(o,null,2))}return;
+    case"js-copy-fmt":copyText(JSON.stringify([{judul:"Hari 1 Jakarta - Kuala Lumpur",makan:"D",isi:"Tiba di KLIA, city tour, makan malam",hotel:"Hotel bintang 4 Kuala Lumpur"},{judul:"Hari 2 Genting Highland",makan:"B, L, D",isi:"Naik cable car, free time",hotel:"Hotel Genting"}],null,2));return;
+    case"js-apply-it":{try{const it=normIt($("#js-it").value);if(!ok("Ganti itinerary dengan "+it.length+" hari dari JSON ini?"))return;C.packages[pi].it=it;mark();render(1);toast("Itinerary diterapkan: "+it.length+" hari. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON itinerary tidak valid: "+e.message,1)}return}
+    case"js-apply-pkg":{try{const o=JSON.parse($("#js-pkg").value);if(!o||typeof o!="object"||Array.isArray(o))throw new Error("Harus berupa satu paket, diawali { dan diakhiri }");
+      if(!ok("Ganti isi paket ini dengan JSON yang ditempel?"))return;
+      const p=C.packages[pi],L=v=>Array.isArray(v)?v.map(String):typeof v=="string"?v.split("\n").map(s=>s.trim()).filter(Boolean):null;
+      for(const k of ["name","type","route","days","note","img","pdf"])if(typeof o[k]=="string")p[k]=o[k];
+      if(typeof o.slug=="string"&&o.slug.trim())p.slug=o.slug.trim();
+      if(typeof o.aktif=="boolean")p.aktif=o.aktif;
+      if(Array.isArray(o.price))p.price=o.price.map(x=>Array.isArray(x)?{kota:STR(x[0]),harga:+x[1]||0}:{kota:STR(x.kota),harga:+x.harga||0});
+      if(Array.isArray(o.jadwal))p.jadwal=o.jadwal.map(x=>({bulan:STR(x.bulan),tgl:STR(x.tgl)}));
+      if(o.it)p.it=normIt(JSON.stringify(o.it));
+      for(const k of ["inc","exc","costs"]){const v=L(o[k]);if(v)p[k]=v}
+      mark();render(1);toast("JSON paket diterapkan. Cek hasilnya lalu klik Simpan.")}catch(e){toast("JSON paket tidak valid: "+e.message,1)}return}
     case"dok-add":C.dokumentasi.unshift({img:"",judul:"Foto baru",ket:""});mark();render(1);return;
     case"dok-del":if(ok("Hapus foto ini?")){C.dokumentasi.splice(i,1);mark();render(1)}return;
     case"dok-up":mv(C.dokumentasi,i,-1);mark();render(1);return;
