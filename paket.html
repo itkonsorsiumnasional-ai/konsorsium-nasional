@@ -2,5 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paket | Konsorsium Nasional</title><meta name="description" content="Konsorsium B2B tour 2 dan 3 Negara Asia untuk travel agent se-Indonesia."><link rel="stylesheet" href="style.css"></head>
 <body><header id="head"></header>
-<main class="wrap"><h1>Paket tour</h1><p>Harga yang tampil adalah harga mulai dari. Harga agent dan komisi lewat WhatsApp.</p><br><div class="grid" id="cards"></div></main>
+<main class="wrap"><h1>Paket tour</h1><p>Harga yang tampil adalah harga mulai dari. Harga agent dan komisi lewat WhatsApp.</p>
+<form id="filter" class="filter" autocomplete="off"><label>Tujuan<select id="f-tujuan"><option value="">Semua tujuan</option></select></label><label>Rute<select id="f-rute"><option value="">Semua rute</option></select></label><label>Durasi<select id="f-durasi"><option value="">Berapa hari saja</option></select></label><button type="button" class="btn out" id="f-reset">Atur ulang</button></form>
+<p id="f-info" class="muted"></p><div class="grid" id="cards"></div><p id="f-kosong" class="empty" hidden>Belum ada paket yang cocok. Coba ubah filter atau hubungi admin.</p></main>
 <footer id="foot"></footer><script src="boot.js"></script></body></html>
