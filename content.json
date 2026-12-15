@@ -686,7 +686,20 @@
    "note": "",
    "img": "galeri/thailand-adventure-temples-markets-cruise-mxo7m71s.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 6750000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 9190000
+    },
+    {
+     "kota": "Medan",
+     "harga": 5450000
+    }
+   ],
    "jadwal": [],
    "it": [
     {
