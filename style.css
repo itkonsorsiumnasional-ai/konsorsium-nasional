@@ -192,3 +192,5 @@ footer .copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:600px){.lb-p{left:6px}.lb-n{right:6px}.lb button{width:40px;height:40px;font-size:32px}}
 
 .filter{width:100%;box-sizing:border-box;max-width:none}
+
+.more{text-align:center;margin-top:24px}.more .btn.out{border:2px solid #0b4bbd;color:#0b4bbd;background:#fff;border-radius:999px;padding:12px 26px;font-weight:700}.more .btn.out:hover{background:#0b4bbd;color:#fff}
