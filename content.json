@@ -659,10 +659,19 @@
     }
    ],
    "inc": [
-    "Tiket Pesawat PP - Akomodasi Hotel sesuai Pilihan - Transportasi - Driver/Guide (indonesia speaking) - Makan dan tour sesuai program - Air Mineral 1 botol per day (600ml) - Tiket Masuk Obj"
+    "Tiket Pesawat PP",
+    "Akomodasi Hotel sesuai Pilihan",
+    "Transportasi - Driver/Guide (indonesia speaking)",
+    "Makan dan tour sesuai program",
+    "Air Mineral 1 botol per day (600ml)",
+    "Tiket Masuk Objek Wisata"
    ],
    "exc": [
-    "Bagasi Pesawat PP - Tips Driver & Guide Rp 380.000/pax - Asuransi Perjalanan jika masih perlu Biaya lain di luar paket - Biaya Pribadi (Obat-obatan, Laundry, Minibar, Telp, Layanan Kamar dll.) - Optional Tour"
+    "Bagasi Pesawat PP",
+    "Tips Driver & Guide Rp 380.000/pax",
+    "Asuransi Perjalanan jika masih perlu Biaya lain di luar paket",
+    "Biaya Pribadi (Obat-obatan, Laundry, Minibar, Telp, Layanan Kamar dll.)",
+    "Optional Tour"
    ],
    "costs": [
     "1. Keberangkatan SIC minimal 2 orang.",
