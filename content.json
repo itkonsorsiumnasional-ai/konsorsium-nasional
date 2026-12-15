@@ -613,7 +613,20 @@
    "note": "",
    "img": "galeri/thailand-escape-bangkok-to-pattaya-mxo6zwkn.jpg",
    "pdf": "",
-   "price": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 6450000
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 8790000
+    },
+    {
+     "kota": "Medan",
+     "harga": 5250000
+    }
+   ],
    "jadwal": [],
    "it": [
     {
