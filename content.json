@@ -617,28 +617,28 @@
    "jadwal": [],
    "it": [
     {
-     "judul": "ARR - BANGKOK",
+     "judul": "Hari 1 ARR - BANGKOK",
      "makan": "NO MEALS",
      "isi": "Penjemputan di Bandara, lalu check in hotel, bermalam at Bangkok.",
-     "hotel": ""
+     "hotel": "Hotel di Bangkok"
     },
     {
-     "judul": "BANGKOK - PATTAYA",
-     "makan": "B,L,D",
-     "isi": "Sarapan di Hotel, Check out from hotel, berkunjung ke Honey Bee farm, Great and Grand Sweet Destination, Bus tour to The Valley of Dinosaurs (Dinosaurs Park), Nongnooch Village (Include Thai Culture and Elephant Show) makan siang prasmanan di Nongnooch Village, Laser Buddha Hill, Erawadee Herb Shop, Pattaya Beach at Hard Rock Cafe, optional cabaret show, makan malam di Local restaurant, Check in hotel di Pattaya. ",
-     "hotel": ""
+     "judul": "Hari 2 BANGKOK - PATTAYA",
+     "makan": "BREAKFAST, LUNCH, DINNER",
+     "isi": "Sarapan di Hotel, Check out from hotel, berkunjung ke Honey Bee farm, Great and Grand Sweet Destination, Bus tour to The Valley of Dinosaurs (Dinosaurs Park), Nongnooch Village (Include Thai Culture and Elephant Show) makan siang prasmanan di Nongnooch Village, Laser Buddha Hill, Erawadee Herb Shop, Pattaya Beach at Hard Rock Cafe, optional cabaret show, makan malam di Local restaurant, Check in hotel di Pattaya.",
+     "hotel": "Hotel di Pattaya"
     },
     {
-     "judul": "PATTAYA - BANGKOK",
-     "makan": "B, L COUPON",
-     "isi": "Setelah sarapan di hotel, check out dari hotel, Kembali ke Bangkok, Gems Gallery Museum of The Stone with Train Ride, back Bangkok, Dried Food local Product Center, Platinum Fashion Mall, Lunch at Platinum Mall by Coupon THB150/pax, Wat Arun (Kuil Fajar), wisata Chaophraya River dengan perahu wisata ke Icon Siam Mall & Sook Siam Floating Market in The Mall, an malam dengan biaya sendiri di Asia Tique the Riverfront Night Market, lalu check in hotel di Bangkok. ",
-     "hotel": ""
+     "judul": "Hari 3 PATTAYA - BANGKOK",
+     "makan": "BREAKFAST, LUNCH COUPON",
+     "isi": "Setelah sarapan di hotel, check out dari hotel, Kembali ke Bangkok, Gems Gallery Museum of The Stone with Train Ride, back Bangkok, Dried Food local Product Center, Platinum Fashion Mall, Lunch at Platinum Mall by Coupon THB150/pax, Wat Arun (Kuil Fajar), wisata Chaophraya River dengan perahu wisata ke Icon Siam Mall & Sook Siam Floating Market in The Mall, an malam dengan biaya sendiri di Asia Tique the Riverfront Night Market, lalu check in hotel di Bangkok.",
+     "hotel": "Hotel di Bangkok"
     },
     {
-     "judul": "DEPARTURES",
+     "judul": "Hari 4 DEPARTURES",
      "makan": "BREAKFAST",
-     "isi": "Setelah sarapa di Hotel, menunggu penjemputan ke Bandara. ",
-     "hotel": ""
+     "isi": "Setelah sarapa di Hotel, menunggu penjemputan ke Bandara.",
+     "hotel": "-"
     }
    ],
    "inc": [
