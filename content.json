@@ -1,664 +1,627 @@
 {
- "site": {
-  "wa": "6281932825098",
-  "waDisplay": "0819 3282 5098",
-  "domain": "www.konsorsiumnasional.com",
-  "tagline": "Tour operator 2 & 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.",
-  "ticker": [
-   "Berangkat reguler setiap Rabu",
-   "Daftar 1 orang bisa berangkat",
-   "Dari semua bandara di Indonesia",
-   "Komisi agent menarik"
+  "site": {
+    "wa": "6281932825098",
+    "waDisplay": "0819 3282 5098",
+    "domain": "www.konsorsiumnasional.com",
+    "tagline": "Tour operator 2 & 3 Negara Asia untuk travel agent se-Indonesia, sejak 2017.",
+    "ticker": [
+      "Berangkat reguler setiap Rabu",
+      "Daftar 1 orang bisa berangkat",
+      "Dari semua bandara di Indonesia",
+      "Komisi agent menarik"
+    ],
+    "kota": [
+      "Jakarta",
+      "Medan",
+      "Surabaya",
+      "Padang",
+      "Banda Aceh",
+      "Yogyakarta",
+      "Kota lainnya"
+    ],
+    "kantor": [
+      {
+        "jenis": "Kantor Pusat",
+        "nama": "Kantor Bekasi",
+        "alamat": "Ruko Kalimas Blok A 12\nJl. Chairil Anwar Bekasi Timur - Bekasi",
+        "telp": "(021) 8834 1177",
+        "peta": "Ruko Kalimas Blok A 12, Jl. Chairil Anwar, Bekasi Timur, Bekasi"
+      },
+      {
+        "jenis": "Kantor Cabang",
+        "nama": "Kantor Graha Raya Bintaro",
+        "alamat": "Ruko Venice Blok JE No.8\nJl. Boulevard Graha Raya Bintaro - Tangerang Selatan",
+        "telp": "(021) 5314 0007",
+        "peta": "Ruko Venice Blok JE No.8, Jl. Boulevard Graha Raya Bintaro, Tangerang Selatan"
+      }
+    ],
+    "sosmed": {
+      "instagram": "https://www.instagram.com/konsorsiumnasional_official/",
+      "tiktok": "https://www.tiktok.com/@konsorsiumnasionall?lang=id-ID",
+      "threads": "https://www.threads.com/@konsorsiumnasional_official",
+      "facebook": "https://web.facebook.com/profile.php?id=100088644983474&_rdc=1&_rdr#"
+    }
+  },
+  "home": {
+    "heroA": "Jual Tour 2 & 3 Negara Asia",
+    "heroB": "tanpa harus kumpulkan rombongan sendiri",
+    "heroSub": "Konsorsium B2B untuk travel agent se-Indonesia. Daftarkan 1 pelanggan pun bisa berangkat."
+  },
+  "packages": [
+    {
+      "slug": "3-negara-7d6n",
+      "aktif": true,
+      "name": "Tour 3 Negara Asia 7D6N",
+      "type": "3 Negara",
+      "route": "Malaysia - Singapore - Thailand (Hat Yai)",
+      "days": "7 hari 6 malam",
+      "note": "Free cable car Genting Highland",
+      "img": "",
+      "pdf": "",
+      "price": [
+        {
+          "kota": "Medan",
+          "harga": 5950000
+        },
+        {
+          "kota": "Jakarta",
+          "harga": 6650000
+        },
+        {
+          "kota": "Surabaya",
+          "harga": 6990000
+        }
+      ],
+      "jadwal": [
+        {
+          "bulan": "2026-12",
+          "tgl": "2 9 16* 23* 24* 27* 28* 29* 30*"
+        },
+        {
+          "bulan": "2027-01",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-02",
+          "tgl": "1"
+        },
+        {
+          "bulan": "2027-03",
+          "tgl": "6* 7* 8* 9* 10* 11* 12* 17* 24 31"
+        },
+        {
+          "bulan": "2027-04",
+          "tgl": "7 14 21 28"
+        },
+        {
+          "bulan": "2027-05",
+          "tgl": "5 12 19 26"
+        },
+        {
+          "bulan": "2027-06",
+          "tgl": "2 9 16 23* 24* 25* 30*"
+        },
+        {
+          "bulan": "2027-07",
+          "tgl": "1* 2* 3* 7 14 21 28"
+        },
+        {
+          "bulan": "2027-08",
+          "tgl": "4 11 18 25"
+        },
+        {
+          "bulan": "2027-09",
+          "tgl": "1 8 15 22 29"
+        },
+        {
+          "bulan": "2027-10",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-11",
+          "tgl": "3 10 17 24"
+        },
+        {
+          "bulan": "2027-12",
+          "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
+        }
+      ],
+      "it": [
+        {
+          "judul": "Kuala Lumpur",
+          "makan": "No Meal",
+          "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
+          "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
+          "makan": "B, L, D",
+          "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
+        },
+        {
+          "judul": "Johor Bahru - Singapore City Tour - Melaka",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
+        },
+        {
+          "judul": "Melaka - Dannok (Thailand)",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Dannok (Thailand), makan siang dan makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "M Hotel / setaraf *3 Dannok"
+        },
+        {
+          "judul": "Hatyai City Tour (Thailand)",
+          "makan": "B, L",
+          "isi": "Erawadee Thai Herbal Shop, belanja oleh-oleh di Toko Kaos Kaysorn, produk lokal di Nora Plaza (barang kulit khas Thailand), makan siang di restoran lokal, Sleeping Buddha (Wat Phranon Laem Pho), Samila Beach, Mermaid Statue, Hatyai Floating Market (buka khusus weekend) untuk makan malam masing-masing, lalu check in hotel.",
+          "hotel": "ATK Garden Hotel / setaraf *3 Hatyai"
+        },
+        {
+          "judul": "Hatyai - Kuala Lumpur",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi menuju Kuala Lumpur, makan siang dan makan malam di restoran lokal, check in hotel, acara bebas.",
+          "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Transfer Out",
+          "makan": "B",
+          "isi": "Waktu bebas sambil menunggu jadwal penerbangan ke kota masing-masing, lalu diantar ke KLIA. Acara tour selesai.",
+          "hotel": ""
+        }
+      ],
+      "inc": [
+        "Tiket pesawat pulang pergi",
+        "Bus pariwisata AC",
+        "6 malam hotel bintang 3/4 setaraf, twin/triple",
+        "Makan sesuai jadwal itinerary",
+        "Tiket masuk wisata yang tercantum",
+        "Pemandu wisata berpengalaman"
+      ],
+      "exc": [
+        "Bagasi pesawat pulang pergi",
+        "Optional tour",
+        "Single supplement",
+        "Tipping guide dan driver Rp 650.000/orang",
+        "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
+        "Makan dan minum di luar program",
+        "Pengeluaran pribadi"
+      ],
+      "costs": [
+        "Single supplement: Rp 1.950.000 (low) / Rp 2.750.000 (peak)",
+        "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
+        "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
+        "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
+        "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
+        "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
+      ]
+    },
+    {
+      "slug": "3-negara-8d7n",
+      "aktif": true,
+      "name": "Tour 3 Negara Asia 8D7N Bangkok Pattaya",
+      "type": "3 Negara",
+      "route": "Malaysia - Singapore - Bangkok - Pattaya",
+      "days": "8 hari 7 malam",
+      "note": "Free cable car Genting Highland",
+      "img": "",
+      "pdf": "",
+      "price": [],
+      "jadwal": [
+        {
+          "bulan": "2026-12",
+          "tgl": "2 9 16* 23* 24* 27* 31*"
+        },
+        {
+          "bulan": "2027-01",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-03",
+          "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
+        },
+        {
+          "bulan": "2027-04",
+          "tgl": "7 14 21 28"
+        },
+        {
+          "bulan": "2027-05",
+          "tgl": "5 19 26"
+        },
+        {
+          "bulan": "2027-06",
+          "tgl": "9 16 23* 24* 25* 30*"
+        },
+        {
+          "bulan": "2027-07",
+          "tgl": "1* 2* 3* 7 14 21 28"
+        },
+        {
+          "bulan": "2027-08",
+          "tgl": "4 11 18 25"
+        },
+        {
+          "bulan": "2027-09",
+          "tgl": "1 8 15 22 29"
+        },
+        {
+          "bulan": "2027-10",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-11",
+          "tgl": "3 10 17 24"
+        },
+        {
+          "bulan": "2027-12",
+          "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
+        }
+      ],
+      "it": [
+        {
+          "judul": "Kuala Lumpur",
+          "makan": "No Meal",
+          "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
+          "hotel": "Kingston 20 Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
+          "makan": "B, L, D",
+          "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
+        },
+        {
+          "judul": "Johor Bahru - Singapore City Tour - Melaka",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Kingston 17 Hotel / setaraf *3 Melaka"
+        },
+        {
+          "judul": "Melaka - Kuala Lumpur",
+          "makan": "B, L",
+          "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Kingston 05 Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Kuala Lumpur - Bangkok (Thailand)",
+          "makan": "B",
+          "isi": "Selesai makan pagi, diantar ke bandara untuk penerbangan ke Bangkok. Tiba di Bangkok dijemput guide, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Thomson Hotel / setaraf *3 Bangkok"
+        },
+        {
+          "judul": "Bangkok - Pattaya",
+          "makan": "B, L, D",
+          "isi": "Sarapan dan check out hotel. Honey Bee Farm, Great and Grand Sweet Destination, The Valley of Dinosaurs, Nongnooch Village (termasuk Thai Culture dan Elephant Show), makan siang prasmanan di Nongnooch Village, Laser Buddha Hill, Erawadee Herb Shop, Pattaya Beach at Hard Rock Cafe, optional cabaret show, makan malam di restoran lokal, check in hotel di Pattaya.",
+          "hotel": "The Season Hotel / setaraf *3 Pattaya"
+        },
+        {
+          "judul": "Pattaya - Bangkok",
+          "makan": "B, Lunch Coupon",
+          "isi": "Sarapan dan check out, kembali ke Bangkok. Gems Gallery Museum, Dried Food Center, Platinum Fashion Mall (makan siang kupon THB150/pax), Wat Arun, perahu wisata Chaophraya River ke Icon Siam dan Sook Siam Floating Market, makan malam biaya sendiri di Asiatique the Riverfront, check in hotel.",
+          "hotel": "Thomson Hotel / setaraf *3 Bangkok"
+        },
+        {
+          "judul": "Departure",
+          "makan": "B",
+          "isi": "Setelah sarapan di hotel, menunggu penjemputan ke bandara.",
+          "hotel": ""
+        }
+      ],
+      "inc": [
+        "Tiket pesawat pulang pergi",
+        "Bus pariwisata AC",
+        "7 malam hotel bintang 3 setaraf, twin/triple",
+        "Makan sesuai jadwal itinerary",
+        "Tiket masuk wisata yang tercantum",
+        "Pemandu wisata berpengalaman"
+      ],
+      "exc": [
+        "Bagasi pesawat pulang pergi",
+        "Optional tour",
+        "Single supplement",
+        "Tipping guide dan driver Rp 700.000/orang",
+        "Asuransi perjalanan",
+        "Makan dan minum di luar program",
+        "Pengeluaran pribadi"
+      ],
+      "costs": [
+        "Single supplement: Rp 3.000.000 (low) / Rp 4.000.000 (peak)",
+        "DP low season: dari Jakarta Rp 6.500.000, dari Surabaya Rp 8.500.000, Land Tour Only Rp 3.500.000",
+        "Pelunasan 20 hari sebelum berangkat"
+      ]
+    },
+    {
+      "slug": "2-negara-4d3n",
+      "aktif": true,
+      "name": "Tour 2 Negara 4D3N",
+      "type": "2 Negara",
+      "route": "Malaysia - Singapore",
+      "days": "4 hari 3 malam",
+      "note": "Free cable car Genting Highland",
+      "img": "",
+      "pdf": "",
+      "price": [],
+      "jadwal": [
+        {
+          "bulan": "2026-12",
+          "tgl": "2 9 16* 23* 24* 27* 31*"
+        },
+        {
+          "bulan": "2027-01",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-03",
+          "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
+        },
+        {
+          "bulan": "2027-04",
+          "tgl": "7 14 21 28"
+        },
+        {
+          "bulan": "2027-05",
+          "tgl": "5 19 26"
+        },
+        {
+          "bulan": "2027-06",
+          "tgl": "9 16 23* 24* 25* 30*"
+        },
+        {
+          "bulan": "2027-07",
+          "tgl": "1* 2* 3* 7 14 21 28"
+        },
+        {
+          "bulan": "2027-08",
+          "tgl": "4 11 18 25"
+        },
+        {
+          "bulan": "2027-09",
+          "tgl": "1 8 15 22 29"
+        },
+        {
+          "bulan": "2027-10",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-11",
+          "tgl": "3 10 17 24"
+        },
+        {
+          "bulan": "2027-12",
+          "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
+        }
+      ],
+      "it": [
+        {
+          "judul": "Kuala Lumpur",
+          "makan": "No Meal",
+          "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
+          "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
+          "makan": "B, L, D",
+          "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
+        },
+        {
+          "judul": "Johor Bahru - Singapore City Tour - Melaka",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
+        },
+        {
+          "judul": "Melaka - Transfer Out",
+          "makan": "B, L",
+          "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, lalu diantar ke KLIA. Acara tour selesai.",
+          "hotel": ""
+        }
+      ],
+      "inc": [
+        "Bagasi kabin 7 kg",
+        "Tiket pesawat pulang pergi",
+        "Bus pariwisata AC",
+        "3 malam hotel bintang 3 setaraf, twin/triple",
+        "Makan sesuai jadwal itinerary",
+        "Tiket masuk wisata yang tercantum",
+        "Pemandu wisata berpengalaman"
+      ],
+      "exc": [
+        "Bagasi pesawat pulang pergi",
+        "Optional tour",
+        "Single supplement",
+        "Tipping guide dan driver Rp 550.000/orang",
+        "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
+        "Makan dan minum di luar program",
+        "Pengeluaran pribadi"
+      ],
+      "costs": [
+        "Single supplement: Rp 1.450.000 (low) / Rp 2.200.000 (peak)",
+        "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
+        "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
+        "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
+        "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
+        "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
+      ]
+    },
+    {
+      "slug": "2-negara-5d4n",
+      "aktif": true,
+      "name": "Tour 2 Negara 5D4N",
+      "type": "2 Negara",
+      "route": "Malaysia - Singapore",
+      "days": "5 hari 4 malam",
+      "note": "Free cable car Genting Highland",
+      "img": "",
+      "pdf": "",
+      "price": [],
+      "jadwal": [
+        {
+          "bulan": "2026-12",
+          "tgl": "2 9 16* 23* 24* 27* 31*"
+        },
+        {
+          "bulan": "2027-01",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-03",
+          "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
+        },
+        {
+          "bulan": "2027-04",
+          "tgl": "7 14 21 28"
+        },
+        {
+          "bulan": "2027-05",
+          "tgl": "5 19 26"
+        },
+        {
+          "bulan": "2027-06",
+          "tgl": "9 16 23* 24* 25* 30*"
+        },
+        {
+          "bulan": "2027-07",
+          "tgl": "1* 2* 3* 7 14 21 28"
+        },
+        {
+          "bulan": "2027-08",
+          "tgl": "4 11 18 25"
+        },
+        {
+          "bulan": "2027-09",
+          "tgl": "1 8 15 22 29"
+        },
+        {
+          "bulan": "2027-10",
+          "tgl": "6 13 20 27"
+        },
+        {
+          "bulan": "2027-11",
+          "tgl": "3 10 17 24"
+        },
+        {
+          "bulan": "2027-12",
+          "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
+        }
+      ],
+      "it": [
+        {
+          "judul": "Kuala Lumpur",
+          "makan": "No Meal",
+          "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
+          "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
+          "makan": "B, L, D",
+          "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
+        },
+        {
+          "judul": "Johor Bahru - Singapore City Tour - Melaka",
+          "makan": "B, L, D",
+          "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
+        },
+        {
+          "judul": "Melaka - Kuala Lumpur",
+          "makan": "B, L",
+          "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, check in hotel, istirahat dan acara bebas.",
+          "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
+        },
+        {
+          "judul": "Transfer Out",
+          "makan": "B",
+          "isi": "Waktu bebas sambil menunggu jadwal penerbangan ke kota masing-masing. Acara tour selesai.",
+          "hotel": ""
+        }
+      ],
+      "inc": [
+        "Bagasi kabin 7 kg",
+        "Tiket pesawat pulang pergi",
+        "Bus pariwisata AC",
+        "4 malam hotel bintang 3 setaraf, twin/triple",
+        "Makan sesuai jadwal itinerary",
+        "Tiket masuk wisata yang tercantum",
+        "Pemandu wisata berpengalaman"
+      ],
+      "exc": [
+        "Bagasi pesawat pulang pergi",
+        "Optional tour",
+        "Single supplement",
+        "Tipping guide dan driver Rp 550.000/orang",
+        "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
+        "Makan dan minum di luar program",
+        "Pengeluaran pribadi"
+      ],
+      "costs": [
+        "Single supplement: Rp 1.700.000 (low) / Rp 2.450.000 (peak)",
+        "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
+        "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
+        "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
+        "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
+        "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
+      ]
+    }
   ],
-  "kota": [
-   "Jakarta",
-   "Medan",
-   "Surabaya",
-   "Padang",
-   "Banda Aceh",
-   "Yogyakarta",
-   "Kota lainnya"
+  "galeri": [
+    {
+      "img": "",
+      "judul": "Kuala Lumpur",
+      "ket": "Petronas Twin Tower, Batu Cave, Putrajaya",
+      "warna": "#19457d,#0b2447"
+    },
+    {
+      "img": "",
+      "judul": "Genting Highland",
+      "ket": "Free cable car untuk semua peserta",
+      "warna": "#2d6cb5,#19457d"
+    },
+    {
+      "img": "",
+      "judul": "Singapore",
+      "ket": "Merlion Park, Sentosa, Gardens By The Bay",
+      "warna": "#0b2447,#2d6cb5"
+    },
+    {
+      "img": "",
+      "judul": "Hat Yai, Thailand",
+      "ket": "Sleeping Buddha, Samila Beach, Floating Market",
+      "warna": "#19457d,#0f3a6b"
+    },
+    {
+      "img": "",
+      "judul": "Bangkok dan Pattaya",
+      "ket": "Wat Arun, Nongnooch Village, Icon Siam",
+      "warna": "#2d6cb5,#0b2447"
+    }
   ],
-  "kantor": [
-   {
-    "jenis": "Kantor Pusat",
-    "nama": "Kantor Bekasi",
-    "alamat": "Ruko Kalimas Blok A 12\nJl. Chairil Anwar Bekasi Timur - Bekasi",
-    "telp": "(021) 8834 1177",
-    "peta": "Ruko Kalimas Blok A 12, Jl. Chairil Anwar, Bekasi Timur, Bekasi"
-   },
-   {
-    "jenis": "Kantor Cabang",
-    "nama": "Kantor Graha Raya Bintaro",
-    "alamat": "Ruko Venice Blok JE No.8\nJl. Boulevard Graha Raya Bintaro - Tangerang Selatan",
-    "telp": "(021) 5314 0007",
-    "peta": "Ruko Venice Blok JE No.8, Jl. Boulevard Graha Raya Bintaro, Tangerang Selatan"
-   }
+  "flyers": [],
+  "terms": [
+    "Tour gabungan. Peserta berangkat dan check in mandiri, bertemu tim di Bandara KLIA (paket 8D7N juga di Bandara BKK).",
+    "Pendaftar 1 orang bersedia digabung dengan tamu berjenis kelamin sama, maksimal 3 orang sekamar.",
+    "Nama sesuai paspor. Paspor berlaku minimal 7 bulan saat berangkat, salinan dikirim saat daftar.",
+    "Wajib vaksin booster.",
+    "Pesawat AirAsia atau setaraf. Bagasi kabin 7 kg, koper maksimal 20 inci.",
+    "Jadwal ditentukan Konsorsium Nasional. Grup WhatsApp keberangkatan dibuat H-4, tim handling tersedia untuk keberangkatan dari Jakarta.",
+    "Wajib mengunjungi dan masuk toko program pemerintah.",
+    "Peserta sehat jasmani dan rohani. Peserta hamil wajib membawa surat dokter.",
+    "Imigrasi berhak menolak peserta; seluruh biaya akibatnya ditanggung peserta. Jika visa ditolak, biaya visa, asuransi, DP, dan biaya yang sudah dibayarkan tidak kembali.",
+    "Perubahan dan pembatalan maskapai mengikuti kebijakan maskapai. Biaya reschedule akibat force majeure, bandara tutup, atau penyakit ditanggung peserta.",
+    "Transportasi penghubung dari dan ke bandara bukan tanggung jawab Konsorsium. Disarankan tiket yang bisa refund atau pindah tanggal.",
+    "Batal sebelum 30 hari keberangkatan: DP hangus. Sudah masuk 30 hari: wajib pelunasan.",
+    "DP dan pelunasan tidak dapat dikembalikan dengan alasan apa pun (termasuk meninggal dunia dan kecelakaan medis), tidak dapat dipindahtangankan atau dipindah jadwal. Harga promo tidak bisa cancel atau refund.",
+    "Pengaturan kamar mempertimbangkan jenis kelamin dan keluarga. Jumlah ganjil: triple room.",
+    "Itinerary dapat berubah mengikuti kondisi lapangan, cuaca, atau force majeure. Harga dapat berubah sebelum ada transaksi.",
+    "Tour leader berhak mengeluarkan peserta yang membuat kerusuhan atau merugikan negara yang dikunjungi, tanpa pengembalian biaya.",
+    "Dengan membayar DP atau pelunasan, peserta dianggap sudah membaca dan menyetujui syarat dan ketentuan."
   ],
-  "sosmed": {
-   "instagram": "https://www.instagram.com/konsorsiumnasional_official/",
-   "tiktok": "https://www.tiktok.com/@konsorsiumnasionall?lang=id-ID",
-   "threads": "https://www.threads.com/@konsorsiumnasional_official",
-   "facebook": "https://www.facebook.com/profile.php?id=100088644983474"
-  }
- },
- "home": {
-  "heroA": "Jual Tour 2 & 3 Negara Asia",
-  "heroB": "tanpa harus kumpulkan rombongan sendiri",
-  "heroSub": "Konsorsium B2B untuk travel agent se-Indonesia. Daftarkan 1 pelanggan pun bisa berangkat."
- },
- "packages": [
-  {
-   "slug": "3-negara-asia-7d6n",
-   "aktif": true,
-   "name": "Tour 3 Negara Asia 7D6N",
-   "type": "3 Negara",
-   "route": "Malaysia - Singapore - Thailand (Hat Yai)",
-   "days": "7 hari 6 malam",
-   "note": "Free cable car Genting Highland",
-   "img": "galeri/chatgpt-image-dec-12-2026-12-35-35-pm-mxn174c2.jpg",
-   "pdf": "",
-   "price": [
+  "dokumentasi": [
     {
-     "kota": "Medan",
-     "harga": 5950000
-    },
-    {
-     "kota": "Jakarta",
-     "harga": 6690000
-    },
-    {
-     "kota": "Surabaya",
-     "harga": 6990000
+      "img": "galeri/hero.jpg",
+      "judul": "Rombongan Tour 2 dan 3 Negara Asia",
+      "ket": "Batu Cave, Kuala Lumpur"
     }
-   ],
-   "jadwal": [
-    {
-     "bulan": "2026-12",
-     "tgl": "2 9 16* 23* 24* 27* 28* 29* 30*"
-    },
-    {
-     "bulan": "2027-01",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-02",
-     "tgl": "1"
-    },
-    {
-     "bulan": "2027-03",
-     "tgl": "6* 7* 8* 9* 10* 11* 12* 17* 24 31"
-    },
-    {
-     "bulan": "2027-04",
-     "tgl": "7 14 21 28"
-    },
-    {
-     "bulan": "2027-05",
-     "tgl": "5 12 19 26"
-    },
-    {
-     "bulan": "2027-06",
-     "tgl": "2 9 16 23* 24* 25* 30*"
-    },
-    {
-     "bulan": "2027-07",
-     "tgl": "1* 2* 3* 7 14 21 28"
-    },
-    {
-     "bulan": "2027-08",
-     "tgl": "4 11 18 25"
-    },
-    {
-     "bulan": "2027-09",
-     "tgl": "1 8 15 22 29"
-    },
-    {
-     "bulan": "2027-10",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-11",
-     "tgl": "3 10 17 24"
-    },
-    {
-     "bulan": "2027-12",
-     "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
-    }
-   ],
-   "it": [
-    {
-     "judul": "Kuala Lumpur",
-     "makan": "No Meal",
-     "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
-     "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
-     "makan": "B, L, D",
-     "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
-    },
-    {
-     "judul": "Johor Bahru - Singapore City Tour - Melaka",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
-    },
-    {
-     "judul": "Melaka - Dannok (Thailand)",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Dannok (Thailand), makan siang dan makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "M Hotel / setaraf *3 Dannok"
-    },
-    {
-     "judul": "Hatyai City Tour (Thailand)",
-     "makan": "B, L",
-     "isi": "Erawadee Thai Herbal Shop, belanja oleh-oleh di Toko Kaos Kaysorn, produk lokal di Nora Plaza (barang kulit khas Thailand), makan siang di restoran lokal, Sleeping Buddha (Wat Phranon Laem Pho), Samila Beach, Mermaid Statue, Hatyai Floating Market (buka khusus weekend) untuk makan malam masing-masing, lalu check in hotel.",
-     "hotel": "ATK Garden Hotel / setaraf *3 Hatyai"
-    },
-    {
-     "judul": "Hatyai - Kuala Lumpur",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi menuju Kuala Lumpur, makan siang dan makan malam di restoran lokal, check in hotel, acara bebas.",
-     "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Transfer Out",
-     "makan": "B",
-     "isi": "Waktu bebas sambil menunggu jadwal penerbangan ke kota masing-masing, lalu diantar ke KLIA. Acara tour selesai.",
-     "hotel": ""
-    }
-   ],
-   "inc": [
-    "Tiket pesawat pulang pergi",
-    "Bus pariwisata AC",
-    "6 malam hotel bintang 3/4 setaraf, twin/triple",
-    "Makan sesuai jadwal itinerary",
-    "Tiket masuk wisata yang tercantum",
-    "Pemandu wisata berpengalaman"
-   ],
-   "exc": [
-    "Bagasi pesawat pulang pergi",
-    "Optional tour",
-    "Single supplement",
-    "Tipping guide dan driver Rp 650.000/orang",
-    "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
-    "Makan dan minum di luar program",
-    "Pengeluaran pribadi"
-   ],
-   "costs": [
-    "Single supplement: Rp 1.950.000 (low) / Rp 2.750.000 (peak)",
-    "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
-    "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
-    "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
-    "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
-    "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
-   ]
-  },
-  {
-   "slug": "3-negara-asia-8d7n",
-   "aktif": true,
-   "name": "Tour 3 Negara Asia 8D7N Bangkok Pattaya",
-   "type": "3 Negara",
-   "route": "Malaysia - Singapore - Bangkok - Pattaya",
-   "days": "8 hari 7 malam",
-   "note": "Free cable car Genting Highland",
-   "img": "galeri/asia-tour-malaysia-singapore-thailand-mxn17u0x.jpg",
-   "pdf": "",
-   "price": [
-    {
-     "kota": "Jakarta",
-     "harga": 11950000
-    },
-    {
-     "kota": "Surabaya",
-     "harga": 12450000
-    },
-    {
-     "kota": "Medan",
-     "harga": 10290000
-    }
-   ],
-   "jadwal": [
-    {
-     "bulan": "2026-12",
-     "tgl": "2 9 16* 23* 24* 27* 31*"
-    },
-    {
-     "bulan": "2027-01",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-03",
-     "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
-    },
-    {
-     "bulan": "2027-04",
-     "tgl": "7 14 21 28"
-    },
-    {
-     "bulan": "2027-05",
-     "tgl": "5 19 26"
-    },
-    {
-     "bulan": "2027-06",
-     "tgl": "9 16 23* 24* 25* 30*"
-    },
-    {
-     "bulan": "2027-07",
-     "tgl": "1* 2* 3* 7 14 21 28"
-    },
-    {
-     "bulan": "2027-08",
-     "tgl": "4 11 18 25"
-    },
-    {
-     "bulan": "2027-09",
-     "tgl": "1 8 15 22 29"
-    },
-    {
-     "bulan": "2027-10",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-11",
-     "tgl": "3 10 17 24"
-    },
-    {
-     "bulan": "2027-12",
-     "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
-    }
-   ],
-   "it": [
-    {
-     "judul": "Kuala Lumpur",
-     "makan": "No Meal",
-     "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
-     "hotel": "Kingston 20 Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
-     "makan": "B, L, D",
-     "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
-    },
-    {
-     "judul": "Johor Bahru - Singapore City Tour - Melaka",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Kingston 17 Hotel / setaraf *3 Melaka"
-    },
-    {
-     "judul": "Melaka - Kuala Lumpur",
-     "makan": "B, L",
-     "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Kingston 05 Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Kuala Lumpur - Bangkok (Thailand)",
-     "makan": "B",
-     "isi": "Selesai makan pagi, diantar ke bandara untuk penerbangan ke Bangkok. Tiba di Bangkok dijemput guide, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Thomson Hotel / setaraf *3 Bangkok"
-    },
-    {
-     "judul": "Bangkok - Pattaya",
-     "makan": "B, L, D",
-     "isi": "Sarapan dan check out hotel. Honey Bee Farm, Great and Grand Sweet Destination, The Valley of Dinosaurs, Nongnooch Village (termasuk Thai Culture dan Elephant Show), makan siang prasmanan di Nongnooch Village, Laser Buddha Hill, Erawadee Herb Shop, Pattaya Beach at Hard Rock Cafe, optional cabaret show, makan malam di restoran lokal, check in hotel di Pattaya.",
-     "hotel": "The Season Hotel / setaraf *3 Pattaya"
-    },
-    {
-     "judul": "Pattaya - Bangkok",
-     "makan": "B, Lunch Coupon",
-     "isi": "Sarapan dan check out, kembali ke Bangkok. Gems Gallery Museum, Dried Food Center, Platinum Fashion Mall (makan siang kupon THB150/pax), Wat Arun, perahu wisata Chaophraya River ke Icon Siam dan Sook Siam Floating Market, makan malam biaya sendiri di Asiatique the Riverfront, check in hotel.",
-     "hotel": "Thomson Hotel / setaraf *3 Bangkok"
-    },
-    {
-     "judul": "Departure",
-     "makan": "B",
-     "isi": "Setelah sarapan di hotel, menunggu penjemputan ke bandara.",
-     "hotel": ""
-    }
-   ],
-   "inc": [
-    "Tiket pesawat pulang pergi",
-    "Bus pariwisata AC",
-    "7 malam hotel bintang 3 setaraf, twin/triple",
-    "Makan sesuai jadwal itinerary",
-    "Tiket masuk wisata yang tercantum",
-    "Pemandu wisata berpengalaman"
-   ],
-   "exc": [
-    "Bagasi pesawat pulang pergi",
-    "Optional tour",
-    "Single supplement",
-    "Tipping guide dan driver Rp 700.000/orang",
-    "Asuransi perjalanan",
-    "Makan dan minum di luar program",
-    "Pengeluaran pribadi"
-   ],
-   "costs": [
-    "Single supplement: Rp 3.000.000 (low) / Rp 4.000.000 (peak)",
-    "DP low season: dari Jakarta Rp 6.500.000, dari Surabaya Rp 8.500.000, Land Tour Only Rp 3.500.000",
-    "Pelunasan 20 hari sebelum berangkat"
-   ]
-  },
-  {
-   "slug": "2-negara-asia-4d3n",
-   "aktif": true,
-   "name": "Tour 2 Negara 4D3N",
-   "type": "2 Negara",
-   "route": "Malaysia - Singapore",
-   "days": "4 hari 3 malam",
-   "note": "Free cable car Genting Highland",
-   "img": "galeri/tour-2-negara-asia-malaysia-singapore-1-mxn1siht.jpg",
-   "pdf": "",
-   "price": [
-    {
-     "kota": "Jakarta",
-     "harga": 6290000
-    },
-    {
-     "kota": "Surabaya",
-     "harga": 6490000
-    },
-    {
-     "kota": "Medan",
-     "harga": 5690000
-    }
-   ],
-   "jadwal": [
-    {
-     "bulan": "2026-12",
-     "tgl": "2 9 16* 23* 24* 27* 31*"
-    },
-    {
-     "bulan": "2027-01",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-03",
-     "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
-    },
-    {
-     "bulan": "2027-04",
-     "tgl": "7 14 21 28"
-    },
-    {
-     "bulan": "2027-05",
-     "tgl": "5 19 26"
-    },
-    {
-     "bulan": "2027-06",
-     "tgl": "9 16 23* 24* 25* 30*"
-    },
-    {
-     "bulan": "2027-07",
-     "tgl": "1* 2* 3* 7 14 21 28"
-    },
-    {
-     "bulan": "2027-08",
-     "tgl": "4 11 18 25"
-    },
-    {
-     "bulan": "2027-09",
-     "tgl": "1 8 15 22 29"
-    },
-    {
-     "bulan": "2027-10",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-11",
-     "tgl": "3 10 17 24"
-    },
-    {
-     "bulan": "2027-12",
-     "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
-    }
-   ],
-   "it": [
-    {
-     "judul": "Kuala Lumpur",
-     "makan": "No Meal",
-     "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
-     "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
-     "makan": "B, L, D",
-     "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
-    },
-    {
-     "judul": "Johor Bahru - Singapore City Tour - Melaka",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
-    },
-    {
-     "judul": "Melaka - Transfer Out",
-     "makan": "B, L",
-     "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, lalu diantar ke KLIA. Acara tour selesai.",
-     "hotel": ""
-    }
-   ],
-   "inc": [
-    "Bagasi kabin 7 kg",
-    "Tiket pesawat pulang pergi",
-    "Bus pariwisata AC",
-    "3 malam hotel bintang 3 setaraf, twin/triple",
-    "Makan sesuai jadwal itinerary",
-    "Tiket masuk wisata yang tercantum",
-    "Pemandu wisata berpengalaman"
-   ],
-   "exc": [
-    "Bagasi pesawat pulang pergi",
-    "Optional tour",
-    "Single supplement",
-    "Tipping guide dan driver Rp 550.000/orang",
-    "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
-    "Makan dan minum di luar program",
-    "Pengeluaran pribadi"
-   ],
-   "costs": [
-    "Single supplement: Rp 1.450.000 (low) / Rp 2.200.000 (peak)",
-    "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
-    "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
-    "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
-    "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
-    "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
-   ]
-  },
-  {
-   "slug": "2-negara-asia-5d4n",
-   "aktif": true,
-   "name": "Tour 2 Negara 5D4N",
-   "type": "2 Negara",
-   "route": "Malaysia - Singapore",
-   "days": "5 hari 4 malam",
-   "note": "Free cable car Genting Highland",
-   "img": "galeri/malaysia-singapore-asia-tour-poster-mxn1tprv.jpg",
-   "pdf": "",
-   "price": [
-    {
-     "kota": "Jakarta",
-     "harga": 6490000
-    },
-    {
-     "kota": "Surabaya",
-     "harga": 6890000
-    },
-    {
-     "kota": "Medan",
-     "harga": 5890000
-    }
-   ],
-   "jadwal": [
-    {
-     "bulan": "2026-12",
-     "tgl": "2 9 16* 23* 24* 27* 31*"
-    },
-    {
-     "bulan": "2027-01",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-03",
-     "tgl": "6* 7* 8* 9* 10* 11* 12* 17 24 31"
-    },
-    {
-     "bulan": "2027-04",
-     "tgl": "7 14 21 28"
-    },
-    {
-     "bulan": "2027-05",
-     "tgl": "5 19 26"
-    },
-    {
-     "bulan": "2027-06",
-     "tgl": "9 16 23* 24* 25* 30*"
-    },
-    {
-     "bulan": "2027-07",
-     "tgl": "1* 2* 3* 7 14 21 28"
-    },
-    {
-     "bulan": "2027-08",
-     "tgl": "4 11 18 25"
-    },
-    {
-     "bulan": "2027-09",
-     "tgl": "1 8 15 22 29"
-    },
-    {
-     "bulan": "2027-10",
-     "tgl": "6 13 20 27"
-    },
-    {
-     "bulan": "2027-11",
-     "tgl": "3 10 17 24"
-    },
-    {
-     "bulan": "2027-12",
-     "tgl": "1 8 15 22* 23* 24* 27* 28* 29* 30* 31*"
-    }
-   ],
-   "it": [
-    {
-     "judul": "Kuala Lumpur",
-     "makan": "No Meal",
-     "isi": "Meeting point Bandara KLIA. Peserta berangkat dari kota masing-masing sesuai jadwal penerbangan. Tiba di Kuala Lumpur, dijemput local guide Malaysia dan diantar ke hotel untuk beristirahat (makan siang dan makan malam dilakukan sendiri di sekitar hotel). Acara bebas.",
-     "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Kuala Lumpur - Genting Highland - Putrajaya - Johor Bahru",
-     "makan": "B, L, D",
-     "isi": "Selesai makan pagi menuju Genting Highland (photo stop), pusat hiburan keluarga dan arena bermain kasino, dengan Cable Car (free). Makan siang di restoran lokal, Batu Cave Temple (photo stop), berbelanja makanan lokal Malaysia, Istana Negara (photo stop), KLCC Petronas Twin Tower (photo stop), Chocolate Factory, Putrajaya (photo stop) pusat pemerintahan Malaysia, makan malam di restoran lokal, lanjut ke Johor Bahru, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Millesime Hotel / setaraf *3 Johor Bahru"
-    },
-    {
-     "judul": "Johor Bahru - Singapore City Tour - Melaka",
-     "makan": "B, L, D",
-     "isi": "Setelah makan pagi menyeberang perbatasan ke Singapore. Jewel Changi Airport (photo stop), Merlion Park (photo stop), makan siang di restoran lokal, Sentosa Island, Universal Studio (photo stop), belanja di Singapore souvenir center, Gardens By The Bay (photo stop), Orchard Road, lalu keluar Singapore menuju Melaka. Makan malam di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Balik Pulau Hotel / setaraf *3 Melaka"
-    },
-    {
-     "judul": "Melaka - Kuala Lumpur",
-     "makan": "B, L",
-     "isi": "Setelah makan pagi, tour Melaka (photo stop): Gedung Merah, Benteng Portugis, Jonker Street, dll. Lanjut ke Kuala Lumpur, makan siang di restoran lokal, check in hotel, istirahat dan acara bebas.",
-     "hotel": "Alamis Hotel / setaraf *3 Kuala Lumpur"
-    },
-    {
-     "judul": "Transfer Out",
-     "makan": "B",
-     "isi": "Waktu bebas sambil menunggu jadwal penerbangan ke kota masing-masing. Acara tour selesai.",
-     "hotel": ""
-    }
-   ],
-   "inc": [
-    "Bagasi kabin 7 kg",
-    "Tiket pesawat pulang pergi",
-    "Bus pariwisata AC",
-    "4 malam hotel bintang 3 setaraf, twin/triple",
-    "Makan sesuai jadwal itinerary",
-    "Tiket masuk wisata yang tercantum",
-    "Pemandu wisata berpengalaman"
-   ],
-   "exc": [
-    "Bagasi pesawat pulang pergi",
-    "Optional tour",
-    "Single supplement",
-    "Tipping guide dan driver Rp 550.000/orang",
-    "Asuransi perjalanan cover Covid-19 Rp 170.000/orang (opsional)",
-    "Makan dan minum di luar program",
-    "Pengeluaran pribadi"
-   ],
-   "costs": [
-    "Single supplement: Rp 1.700.000 (low) / Rp 2.450.000 (peak)",
-    "DP (low / peak) dari Jakarta, Medan, Padang, Banda Aceh: Rp 3.500.000 / Rp 5.500.000",
-    "DP dari Surabaya, Yogyakarta: Rp 4.500.000 / Rp 6.500.000",
-    "DP dari kota lain: Rp 5.500.000 / Rp 7.500.000",
-    "DP Land Tour Only: Rp 2.500.000 / Rp 3.500.000",
-    "Pelunasan 20 hari (low) atau 25 hari (peak) sebelum berangkat"
-   ]
-  }
- ],
- "galeri": [
-  {
-   "img": "",
-   "judul": "Kuala Lumpur",
-   "ket": "Petronas Twin Tower, Batu Cave, Putrajaya",
-   "warna": "#19457d,#0b2447"
-  },
-  {
-   "img": "",
-   "judul": "Genting Highland",
-   "ket": "Free cable car untuk semua peserta",
-   "warna": "#2d6cb5,#19457d"
-  },
-  {
-   "img": "",
-   "judul": "Singapore",
-   "ket": "Merlion Park, Sentosa, Gardens By The Bay",
-   "warna": "#0b2447,#2d6cb5"
-  },
-  {
-   "img": "",
-   "judul": "Hat Yai, Thailand",
-   "ket": "Sleeping Buddha, Samila Beach, Floating Market",
-   "warna": "#19457d,#0f3a6b"
-  },
-  {
-   "img": "",
-   "judul": "Bangkok dan Pattaya",
-   "ket": "Wat Arun, Nongnooch Village, Icon Siam",
-   "warna": "#2d6cb5,#0b2447"
-  }
- ],
- "flyers": [
-  {
-   "judul": "Materi baru",
-   "file": ""
-  }
- ],
- "terms": [
-  "Tour gabungan. Peserta berangkat dan check in mandiri, bertemu tim di Bandara KLIA (paket 8D7N juga di Bandara BKK).",
-  "Pendaftar 1 orang bersedia digabung dengan tamu berjenis kelamin sama, maksimal 3 orang sekamar.",
-  "Nama sesuai paspor. Paspor berlaku minimal 7 bulan saat berangkat, salinan dikirim saat daftar.",
-  "Wajib vaksin booster.",
-  "Pesawat AirAsia atau setaraf. Bagasi kabin 7 kg, koper maksimal 20 inci.",
-  "Jadwal ditentukan Konsorsium Nasional. Grup WhatsApp keberangkatan dibuat H-4, tim handling tersedia untuk keberangkatan dari Jakarta.",
-  "Wajib mengunjungi dan masuk toko program pemerintah.",
-  "Peserta sehat jasmani dan rohani. Peserta hamil wajib membawa surat dokter.",
-  "Imigrasi berhak menolak peserta; seluruh biaya akibatnya ditanggung peserta. Jika visa ditolak, biaya visa, asuransi, DP, dan biaya yang sudah dibayarkan tidak kembali.",
-  "Perubahan dan pembatalan maskapai mengikuti kebijakan maskapai. Biaya reschedule akibat force majeure, bandara tutup, atau penyakit ditanggung peserta.",
-  "Transportasi penghubung dari dan ke bandara bukan tanggung jawab Konsorsium. Disarankan tiket yang bisa refund atau pindah tanggal.",
-  "Batal sebelum 30 hari keberangkatan: DP hangus. Sudah masuk 30 hari: wajib pelunasan.",
-  "DP dan pelunasan tidak dapat dikembalikan dengan alasan apa pun (termasuk meninggal dunia dan kecelakaan medis), tidak dapat dipindahtangankan atau dipindah jadwal. Harga promo tidak bisa cancel atau refund.",
-  "Pengaturan kamar mempertimbangkan jenis kelamin dan keluarga. Jumlah ganjil: triple room.",
-  "Itinerary dapat berubah mengikuti kondisi lapangan, cuaca, atau force majeure. Harga dapat berubah sebelum ada transaksi.",
-  "Tour leader berhak mengeluarkan peserta yang membuat kerusuhan atau merugikan negara yang dikunjungi, tanpa pengembalian biaya.",
-  "Dengan membayar DP atau pelunasan, peserta dianggap sudah membaca dan menyetujui syarat dan ketentuan."
- ]
+  ]
 }
