@@ -1398,6 +1398,204 @@
     "Pelunasan paling lambat 30 hari sebelum keberangkatan."
    ],
    "unggulan": false
+  },
+  {
+   "slug": "6d-hanoi-sapa-halongbay",
+   "aktif": true,
+   "name": "HANOI SAPA HALONGBAY",
+   "type": "Vietnam",
+   "route": "Vietnam",
+   "days": "6D5N",
+   "note": "",
+   "img": "galeri/tour-vietnam-hanoi-to-ha-long-bay-mxptu3f2.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 10990000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-02",
+     "tgl": "5 6 7 8 9"
+    }
+   ],
+   "it": [
+    {
+     "judul": "Hari 1 • JAKARTA – HANOI",
+     "makan": "",
+     "isi": "Hari ini berkumpul di bandara Soekarno Hatta, untuk memulai perjalanan menuju ke Hanoi. Setibanya di Hanoi, Anda akan diantar untuk makan malam. Kemudian menuju hotel untuk beristirahat.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 2 • HANOI – SAPA",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, perjalanan Anda akan dilanjutkan menuju Sapa, sebuah kota di wilayah pegunungan Vietnam bagian utara yang terkenal dengan panorama alamnya, udara sejuk, serta hamparan persawahan terasering. Setibanya di Sapa, Anda akan diajak mengunjungi Cat Cat Village, sebuah desa tradisional yang dihuni oleh masyarakat etnis H'Mong. Desa ini dikenal dengan rumah-rumah tradisional, bangunan bernuansa budaya lokal, serta pemandangan alam berupa lembah dan pegunungan yang menjadi ciri khas kawasan Sapa. Kemudian, perjalanan Anda dilanjutkan menuju Moana Sapa, salah satu destinasi wisata populer di Sapa yang dikenal dengan berbagai spot foto berlatar panorama pegunungan Hoang Lien Son. Kawasan ini memiliki sejumlah instalasi artistik dan dekorasi unik yang dirancang dengan konsep wisata fotografi, menjadikannya salah satu tempat wisata yang cukup terkenal di Sapa. Kemudian, Anda akan kembali menuju hotel untuk check in dan diberikan waktu bebas untuk jalan-jalan sekitar kota Sapa.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 3 • SAPA – HANOI",
+     "makan": "B, D",
+     "isi": "Setelah sarapan pagi, perjalanan Anda dilanjutkan menuju Sapa Station untuk memulai perjalanan menuju Fansipan Summit, puncak tertinggi di Vietnam yang dikenal dengan julukan The Roof of Indochina. Perjalanan menuju puncak menggunakan kereta gantung yang melintasi kawasan pegunungan Hoang Lien Son. Setelah itu, perjalanan dilanjutkan kembali menuju Hanoi.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 4 • HANOI – HA LONG BAY – HANOI",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, Anda melanjutkan perjalanan menuju Ha Long Bay, salah satu destinasi wisata alam terkenal di Vietnam yang telah ditetapkan sebagai Warisan Dunia UNESCO. Setibanya di Ha Long Bay, Anda akan menaiki Cruise dengan latar pemandangan gugusan pulau kapur yang menjadi ciri khas kawasan ini. Selanjutnya, perjalanan dilanjutkan dengan berbagai aktivitas wisata, termasuk mengunjungi Ti Top Island, pulau yang terkenal dengan pantai dan panorama Teluk Ha Long. Sung Sot Cave, salah satu gua terbesar dan paling terkenal di kawasan Ha Long Bay dengan formasi stalaktit dan stalagmite. Serta dapat mengikuti opsional tour seperti kayaking, aktivitas rekreasi air menggunakan perahu kecil bernama kayak, yang digerakkan dengan dayung bermata dua di sekitar gugusan batu kapur. Dan bamboo boat atau lazy boat yang menyusuri perairan Ha Long Bay menggunakan perahu tradisional berbahan bambu yang dikayuh oleh pendayung lokal. Kemudian, perjalanan Anda dilanjutkan kembali Hanoi dan menuju hotel untuk beristirahat.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 5 • HANOI",
+     "makan": "B, L",
+     "isi": "Setelah sarapan pagi, perjalanan hari ini dimulai dengan mengunjungi Hanoi Train Street, kawasan unik di Hanoi yang terkenal dengan jalur kereta api yang melintasi area permukiman dan deretan kafe di sepanjang rel. Selanjutnya, Anda diajak untuk mengunjungi St. Joseph's Cathedral, gereja bergaya arsitektur Neo-Gotik yang menjadi salah satu bangunan bersejarah dan landmark Kota Hanoi. Selanjutnya, Anda akan melanjutkan perjalanan menuju Hoan Kiem Lake, danau ini memiliki nilai sejarah dan legenda lokal, dengan ikon utama berupa Turtle Tower yang terletak di tengah danau serta jembatan merah The Huc yang menghubungkan ke Ngoc Son Temple. Perjalanan Anda dilanjutkan menuju Dong Xuan Market, salah satu pasar tradisional di Hanoi yang menawarkan berbagai produk lokal, pakaian, aksesori, serta kebutuhan sehari-hari. Selanjutnya, Anda akan diajak untuk mengunjungi Lotte Mall Hanoi, pusat perbelanjaan modern yang memiliki beragam toko, restoran, dan fasilitas hiburan.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 6 • HANOI – JAKARTA",
+     "makan": "",
+     "isi": "Hari ini Anda akan diantar menuju bandara untuk penerbangan kembali ke Jakarta. Dengan demikian, berakhirlah rangkaian perjalanan wisata di Vietnam. Terima kasih telah mempercayakan perjalanan Anda kepada kami, sampai jumpa di perjalanan berikutnya.",
+     "hotel": ""
+    }
+   ],
+   "inc": [
+    "Tour Guide berbahasa Inggris.",
+    "Tour Leader berpengalaman dari Indonesia.",
+    "Tiket Jakarta-Hanoi-Jakarta by Vietjet Airlines",
+    "Asuransi Perjalanan",
+    "Makan sesuai jadwal perjalanan",
+    "Hotel Local Bintang 4",
+    "Transportasi",
+    "1 botol air mineral/hari/orang",
+    "Airport Tax/Fuel Surcharge"
+   ],
+   "exc": [
+    "PPN 1,1 %",
+    "Funicular (IDR 250.000/pax)",
+    "Tipping (IDR 1.100.000/pax)"
+   ],
+   "costs": [],
+   "terms": [
+    "SYARAT DAN KETENTUAN",
+    "Uang muka / Deposit sebesar IDR. 6.000.000 (enam juta rupiah) yang sudah dibayarkan tidak dapat dikembalikan.",
+    "Pelunasan biaya tour dilakukan 21 (dua puluh satu) hari sebelum tanggal keberangkatan.",
+    "Jika terjadi pembatalan oleh peserta sebelum tanggal keberangkatan maka biaya pembatalan adalah sebagai berikut:",
+    "Setelah pendaftaran: uang muka pendaftaran hangus (non-refundable)",
+    "21 -15 hari kalender sebelum tanggal keberangkatan: 60% dari biaya tour",
+    "14-08 hari kalender sebelum tanggal keberangkatan: 90% dari biaya tour",
+    "07-00 hari kalender sebelum tanggal keberangkatan: 100% dari biaya tour",
+    "Pembatalan yang dilakukan oleh salah satu pihak karena bencana alam, perang, wabah penyakit, aksi teroris atau keadaan \"Force Majeure\" lainnya, maka ketentuan di atas dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu, tergantung dari kebijakan pihak airlines, hotel, dan tour operator di Vietnam.",
+    "Bagi pendaftar yang berusia di atas 70 tahun atau memiliki keterbatasan fungsi anggota tubuh atau Indera atau keterbatasan secara mental, wajib didampingi oleh anggota keluarga, teman atau saudara yang akan bertanggung jawab selama perjalanan tour.",
+    "Jadwal tour dapat berubah sewaktu-waktu jika terjadi keadaan darurat atau alasan lain yang tidak terduga tanpa mengurangi isi dalam acara tour tersebut.",
+    "Apabila terjadi kenaikan harga tour, airport tax atau kenaikan kurs mata uang asing, maka kami berhak menagih selisih harga tour dan lain-lainnya.",
+    "CATATAN: Rute perjalanan dapat berubah tanpa mengurangi objek wisata yang tertera di itinerary.",
+    "*** Dengan membayar Deposit Tour, maka dianggap telah memahami dan menerima kondisi di atas ***"
+   ]
+  },
+  {
+   "slug": "ho-chi-minh-da-nang-hoi-an-hanoi-sapa-ha-long-bay",
+   "aktif": true,
+   "name": "HO CHI MINH – DA NANG – HOI AN HANOI – SAPA – HA LONG BAY",
+   "type": "Vietnam",
+   "route": "",
+   "days": "8hari 7malam",
+   "note": "",
+   "img": "galeri/vietnam-highlights-8-day-scenic-journey-mxpu10l9.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 17990000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-02",
+     "tgl": "6 7"
+    }
+   ],
+   "it": [
+    {
+     "judul": "Hari 1 • JAKARTA – HO CHI MINH",
+     "makan": "",
+     "isi": "Hari ini berkumpul di bandara Soekarno hatta, untuk memulai perjalanan menuju Ho Chi Minh, yang sebelumnya dikenal sebagai Saigon, merupakan kota terbesar dan terpadat di Vietnam. Setibanya di Ho Chi Minh, Anda akan diantar untuk makan malam, kemudian diantar ke hotel untuk beristirahat.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 2 • HO CHI MINH - DA NANG",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, Anda akan diajak mengunjungi Saigon Central Post Office, bangunan bersejarah peninggalan kolonial Prancis yang memiliki arsitektur klasik dengan interior khas Eropa dan perjalanan dilanjutkan mengunjungi Notre-Dame Cathedral Basilica of Saigon, gereja Katolik bersejarah yang terkenal dengan arsitektur bergaya Neo-Romanesque dan menara kembarnya yang menjadi salah satu landmark kota Ho Chi Minh. Kemudian Anda akan diantar ke Bandara untuk penerbangan menuju Da nang, salah satu kota pesisir populer di Vietnam yang menawarkan perpaduan antara keindah pantai, pegunungan, budaya dan kehidupan kota yang modern. Setibanya di Da nang, Anda akan menikmati makan malam, kemudian anda diajak mengunjungi Dragon Bridge, salah satu ikon Kota Da nang yang memiliki desain menyerupai naga emas membentang di atas Sungai Han. Jembatan ini menjadi salah satu landmark modern yang terkenal di kota tersebut.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 3 • DA NANG - HOI AN - DA NANG",
+     "makan": "B, D",
+     "isi": "Setelah sarapan pagi, Anda akan melakukan perjalanan menuju Ba Na Hills, merupakan kawasan wisata pegunungan yang terkenal dengan udara sejuk pegunungan, serta Golden Bridge yang ikonik dengan desain jembatan yang seolah ditopang oleh dua tangan raksasa. Kemudian Anda akan diajak untuk menuju Coconut Forest (Cam Thanh Coconut Village) kawasan hutan kelapa air yang terletak di sekitar Hoi An dan dikenal dengan pohon-pohon kelapa nipa serta suasana pedesaan khas Vietnam. Dan dapat mengikuti opsional seperti coconut boat, perahu bambu tradisional berbentuk bundar, Anda bisa menikmati atraksi perahu berputar dan pemandangan alam yang unik. Setelah itu, Anda akan diajak untuk mengunjungi Hoi An, kota tua bersejarah yang telah ditetapkan sebagai Warisan Dunia UNESCO. Kawasan ini terkenal dengan bangunan kuno berwarna kuning, rumah tradisional, jalan-jalan sempit, serta deretan lampion warna-warni yang menjadi ciri khasnya.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 4 • DA NANG - HANOI",
+     "makan": "B, D",
+     "isi": "Setelah sarapan pagi, Anda akan diantar ke bandara untuk penerbangan menuju Hanoi, yang merupakan ibu kota dan kota terbesar ke dua di Vietnam. Setibanya di Hanoi, Anda akan diajak untuk mengunjungi St. Joseph's Cathedral, gereja bergaya arsitektur Neo-Gotik yang menjadi salah satu bangunan bersejarah dan landmark Kota Hanoi. Selanjutnya, Anda akan melanjutkan perjalanan menuju Hoan Kiem Lake, danau ini memiliki nilai sejarah dan legenda lokal, dengan ikon utama berupa Turtle Tower yang terletak di tengah danau serta jembatan merah The Huc yang menghubungkan ke Ngoc Son Temple. Perjalanan dilanjutkan menuju Dong Xuan Market, salah satu pasar tradisional di Hanoi yang menawarkan berbagai produk lokal, pakaian, aksesori, serta kebutuhan sehari-hari. Kemudian, Anda akan diajak untuk mengunjungi Hanoi Train Street, kawasan unik di Hanoi yang terkenal dengan jalur kereta api yang melintasi area permukiman dan deretan kafe di sepanjang rel.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 5 • HANOI - SAPA",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, perjalanan Anda akan dilanjutkan menuju Sapa, sebuah kota di wilayah pegunungan Vietnam bagian utara yang terkenal dengan panorama alamnya, udara sejuk, serta hamparan persawahan terasering. Setibanya di Sapa, Anda akan diajak mengunjungi Cat Cat Village, sebuah desa tradisional yang dihuni oleh masyarakat etnis H'Mong. Desa ini dikenal dengan rumah-rumah tradisional, bangunan bernuansa budaya lokal, serta pemandangan alam berupa lembah dan pegunungan yang menjadi ciri khas kawasan Sapa. Kemudian, perjalanan Anda dilanjutkan menuju Moana Sapa, salah satu destinasi wisata populer di Sapa yang dikenal dengan berbagai spot foto berlatar panorama pegunungan Hoang Lien Son. Kawasan ini memiliki sejumlah instalasi artistik dan dekorasi unik yang dirancang dengan konsep wisata fotografi, menjadikannya salah satu tempat wisata yang cukup terkenal di Sapa.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 6 • SAPA – HANOI",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, perjalanan Anda dilanjutkan menuju Sapa Station untuk memulai perjalanan menuju Fansipan Summit, puncak tertinggi di Vietnam yang dikenal dengan julukan The Roof of Indochina. Perjalanan menuju puncak menggunakan kereta gantung yang melintasi kawasan pegunungan Hoang Lien Son. Setelah itu, perjalanan dilanjutkan kembali menuju Hanoi.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 7 • HANOI – HA LONG BAY - HANOI",
+     "makan": "B, L, D",
+     "isi": "Setelah sarapan pagi, Anda melanjutkan perjalanan menuju Ha Long Bay, salah satu destinasi wisata alam terkenal di Vietnam yang telah ditetapkan sebagai Warisan Dunia UNESCO. Setibanya di Ha Long Bay, Anda akan menaiki Cruise dengan latar pemandangan gugusan pulau kapur yang menjadi ciri khas kawasan ini. Selanjutnya, perjalanan dilanjutkan dengan berbagai aktivitas wisata, termasuk mengunjungi Ti Top Island, pulau yang terkenal dengan pantai dan panorama Teluk Ha Long. Sung Sot Cave, salah satu gua terbesar dan paling terkenal di kawasan Ha Long Bay dengan formasi stalaktit dan stalagmite. Serta dapat mengikuti opsional tour seperti kayaking, aktivitas rekreasi air menggunakan perahu kecil bernama kayak, yang digerakkan dengan dayung bermata dua di sekitar gugusan batu kapur. Dan bamboo boat atau lazy boat yang menyusuri perairan Ha Long Bay menggunakan perahu tradisional berbahan bambu yang dikayuh oleh pendayung lokal. Kemudian, perjalanan Anda dilanjutkan kembali Hanoi dan menuju hotel untuk beristirahat.",
+     "hotel": ""
+    },
+    {
+     "judul": "Hari 8 • HANOI - JAKARTA",
+     "makan": "",
+     "isi": "Hari ini Anda akan diantar menuju bandara untuk penerbangan kembali ke Jakarta. Dengan demikian, berakhirlah rangkaian perjalanan wisata di Vietnam. Terima kasih telah mempercayakan perjalanan Anda kepada kami, sampai jumpa di perjalanan berikutnya.",
+     "hotel": ""
+    }
+   ],
+   "inc": [
+    "Tiket Jakarta-Ho Chi Minh-Da Nang-HanoiJakarta by Vietjet Airlines",
+    "Asuransi Perjalanan",
+    "Makan sesuai jadwal perjalanan",
+    "Hotel Local Bintang 4",
+    "Transportasi",
+    "1 botol air mineral/hari/orang",
+    "Airport Tax/Fuel Surcharge"
+   ],
+   "exc": [
+    "PPN 1,1%",
+    "Funicular (IDR 250.000/pax)",
+    "Tipping (IDR 1.460.000/pax)"
+   ],
+   "costs": [],
+   "terms": [
+    "SYARAT DAN KETENTUAN",
+    "Uang muka / Deposit sebesar IDR. 6.000.000 (enam juta rupiah) yang sudah dibayarkan tidak dapat dikembalikan.",
+    "Pelunasan biaya tour dilakukan 21 (dua puluh satu) hari sebelum tanggal keberangkatan.",
+    "Jika terjadi pembatalan oleh peserta sebelum tanggal keberangkatan maka biaya pembatalan adalah sebagai berikut:",
+    "Setelah pendaftaran: uang muka pendaftaran hangus (non-refundable)",
+    "21-15 hari kalender sebelum tanggal keberangkatan: 60% dari biaya tour",
+    "14-08 hari kalender sebelum tanggal keberangkatan: 90% dari biaya tour",
+    "07-00 hari kalender sebelum tanggal keberangkatan: 100% dari biaya tour",
+    "Pembatalan yang dilakukan oleh salah satu pihak karena bencana alam, perang, wabah penyakit, aksi teroris atau keadaan \"Force Majeure\" lainnya, maka ketentuan ketentuan di atas dapat berubah sewaktuwaktu tanpa pemberitahuan terlebih dahulu, tergantung dari kebijakan pihak airlines, hotel, dan tour operator di Vietnam.",
+    "Bagi pendaftar yang berusia di atas 70 tahun atau memiliki keterbatasan fungsi anggota tubuh atau Indera atau keterbatasan secara mental, wajib didampingi oleh anggota keluarga, teman atau saudara yang akan bertanggaung jawab selama perjalanan tour.",
+    "Jadwal tour dapat berubah sewaktu waktu jika terjadi keadaan darurat atau alasan lain yang tidak terduga tanpa mengurangsi isi dalam acara tour tersebut.",
+    "Apabila terjadi kenaikan harga tour, airport tax atau kenaikan kurs mata uang asing, maka kami berhak menagih selisih harga tour dan lain lain nya.",
+    "CATATAN: Rute perjalanan dapat berubah tanpa mengurangi objek wisata yang tertera di itinerary",
+    "*** Dengan membayar Deposit Tour, maka dianggap telah memahami dan menerima kondisi di atas ***"
+   ]
   }
  ],
  "galeri": [
