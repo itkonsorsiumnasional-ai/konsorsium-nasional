@@ -26,8 +26,7 @@ document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.tar
 
 if($("#cards")&&!$("#filter")){const F=PACKAGES.filter(p=>p.unggulan);$("#cards").innerHTML=(F.length?F:PACKAGES).map(card).join("")}
 if($("#filter")){
- const NEG={bangkok:"Thailand",pattaya:"Thailand",phuket:"Thailand","hat yai":"Thailand",krabi:"Thailand",thailand:"Thailand"};
- const dest=p=>[...new Set(String(p.route||"").split(/\s*[-–,]\s*/).map(s=>s.replace(/\(.*?\)/g,"").trim()).filter(Boolean).map(s=>NEG[s.toLowerCase()]||s))];
+ const dest=destOf;
  const hari=p=>(String(p.days||"").match(/\d+/)||[0])[0]*1;
  const uniq=(arr)=>[...new Set(arr)];
  const T=uniq(PACKAGES.flatMap(dest)).sort(),R=uniq(PACKAGES.map(p=>p.route).filter(Boolean)),D=uniq(PACKAGES.map(p=>hari(p)).filter(Boolean)).sort((x,y)=>x-y);
@@ -52,7 +51,7 @@ if($("#detail")){
   <div class="cols"><div class="box"><h2>Termasuk</h2><ul>${li(p.inc)}</ul></div><div class="box"><h2>Tidak termasuk</h2><ul>${li(p.exc)}</ul></div></div>
   <div class="box"><h2>DP dan biaya</h2><ul>${li(p.costs)}</ul></div>
   <h2>Jadwal keberangkatan</h2><p class="muted">Tanggal merah = high season. Ketuk tanggal untuk cek seat.</p>${schedule(p)}
-  <h2>Syarat dan ketentuan</h2><details><summary>Baca selengkapnya</summary><ol>${li(TERMS)}</ol></details>`;
+  ${p.terms&&p.terms.length?`<h2>Syarat dan ketentuan</h2><details><summary>Baca selengkapnya</summary><ol>${li(p.terms)}</ol></details>`:""}`;
 }
 if($("#jadwal")){
   const sel=$("#pick");sel.innerHTML=PACKAGES.map(p=>`<option value="${p.slug}">${p.name}</option>`).join("");
@@ -95,10 +94,14 @@ if($("#slider")){
 
 /* kalkulator pesanan */
 if($("#c-paket")){
-  let cur=PACKAGES[0],pax=1;
+  let cur=PACKAGES[0],list=PACKAGES,pax=1;
   const KOTA=SITE.kota;
   $("#c-kota").innerHTML=KOTA.map(k=>`<option>${k}</option>`).join("");
-  $("#c-paket").innerHTML=PACKAGES.map((p,i)=>`<button type="button" class="opt${i?"":" on"}" data-i="${i}"><b>${p.name}</b><span>${p.days}</span></button>`).join("");
+  const TUJ=[...new Set(PACKAGES.flatMap(destOf))];
+  $("#c-tujuan").innerHTML=TUJ.map(t=>`<option>${t}</option>`).join("")+'<option value="*">Semua tujuan</option>';
+  const draw=()=>{const t=$("#c-tujuan").value;list=t=="*"?PACKAGES:PACKAGES.filter(p=>destOf(p).includes(t));if(!list.length)list=PACKAGES;cur=list[0];
+    $("#c-paket").innerHTML=list.map((p,i)=>`<button type="button" class="opt${i?"":" on"}" data-i="${i}"><b>${p.name}</b><span>${p.days}</span></button>`).join("");
+    $("#c-jml").textContent=list.length+" paket";};
   const tgl=()=>{const d=dates(cur).slice(0,40);$("#c-tgl").innerHTML=d.map(x=>`<option value="${label(x.d)}">${label(x.d)}${x.peak?" (high season)":""}</option>`).join("")||"<option>Tanyakan admin</option>"};
   const upd=()=>{
     const kota=$("#c-kota").value,tg=$("#c-tgl").value,single=$("#c-single").checked,note=$("#c-note").value.trim();
@@ -110,14 +113,17 @@ if($("#c-paket")){
     $("#c-send").href=wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat dan harga:\nPaket: ${cur.name}\nBerangkat dari: ${kota}\nTanggal: ${tg}\nPeserta: ${pax} orang${single?"\nKamar sendiri (single supplement)":""}${note?"\nCatatan: "+note:""}`);
     $("#c-send").target="_blank";$("#c-send").rel="noopener";
   };
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=PACKAGES[+b.dataset.i];tgl();upd()});
+  $("#c-paket").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=list[+b.dataset.i];tgl();upd()};
+  $("#c-tujuan").onchange=()=>{draw();tgl();upd()};
   $("#c-min").onclick=()=>{pax=Math.max(1,pax-1);upd()};$("#c-plus").onclick=()=>{pax=Math.min(50,pax+1);upd()};
   ["c-kota","c-tgl","c-single","c-note"].forEach(id=>$("#"+id).addEventListener("input",upd));
-  tgl();upd();
+  draw();tgl();upd();
 }
 if($("#cta-wa")){$("#cta-wa").href=wa("Halo Konsorsium Nasional, saya ingin bertanya tentang harga agent dan jadwal.");$("#cta-wa").target="_blank";$("#cta-wa").rel="noopener"}
 
 /* teks hero dari pengaturan */
+if($("#hstats")&&(SITE.hero.stats||[]).length){const E=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+  $("#hstats").innerHTML=SITE.hero.stats.filter(x=>x.angka||x.label).map(x=>{const n=/^\d+$/.test(String(x.angka).trim());const big=n&&+x.angka>=1000;return `<div><b${n?` data-count="${E(x.angka)}"${big?` data-from="${Math.round(x.angka*.985)}"`:""}`:""}>${E(x.angka)}</b><span>${E(x.label)}</span></div>`}).join("")}
 if($("#h-title")&&SITE.hero.heroA){const h=$("#h-title");h.textContent=SITE.hero.heroA+" ";const em=document.createElement("em");em.textContent=SITE.hero.heroB||"";h.append(em);$("#h-sub").textContent=SITE.hero.heroSub||""}
 
 if($("#qform"))$("#qform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
@@ -156,3 +162,6 @@ if($("#dok")){
  lb.onclick=e=>{if(e.target===lb)close()};
  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
 }
+
+function destOf(p){const NEG={bangkok:"Thailand",pattaya:"Thailand",phuket:"Thailand","hat yai":"Thailand",krabi:"Thailand",khaoyai:"Thailand",kanchanaburi:"Thailand",thailand:"Thailand"};
+ return [...new Set(String(p.route||"").split(/\s*[-–,]\s*/).map(s=>s.replace(/\(.*?\)/g,"").trim()).filter(Boolean).map(s=>NEG[s.toLowerCase()]||s))]}
