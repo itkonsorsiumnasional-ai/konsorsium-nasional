@@ -220,7 +220,7 @@ function viewPaketEdit(){
   <textarea id="js-pkg" rows="5" placeholder="Tempel JSON paket di sini"></textarea>
   <p><button class="btn sm" data-act="js-apply-pkg">Terapkan ke paket ini</button></p></div>
   <div class="card"><h2>Termasuk, tidak termasuk, biaya</h2>${field("Termasuk (satu baris satu poin)",b+".inc",{area:1})}${field("Tidak termasuk",b+".exc",{area:1})}${field("DP dan biaya lain",b+".costs",{area:1,rows:6})}</div>
-  <div class="card"><h2>Syarat dan ketentuan paket ini</h2><p class="muted" style="margin-bottom:8px">Setiap program bisa punya syarat sendiri. Satu baris satu poin (nomor otomatis). <b>Kalau dikosongkan, website memakai syarat umum</b> dari Pengaturan.</p>${field("Syarat dan ketentuan",b+".terms",{area:1,rows:12})}<p><button class="btn out sm" data-act="terms-fill">Isi dari syarat umum (lalu ubah seperlunya)</button></p></div>
+  <div class="card"><h2>Syarat dan ketentuan paket ini</h2><p class="muted" style="margin-bottom:8px">Setiap program bisa punya syarat sendiri. Satu baris satu poin (nomor otomatis). <b>Kalau dikosongkan, bagian syarat dan ketentuan tidak tampil</b> di halaman detail paket.</p>${field("Syarat dan ketentuan",b+".terms",{area:1,rows:12})}</div>
   <div class="card"><h2>Jadwal keberangkatan</h2><p class="muted" style="margin-bottom:8px">Tulis tanggal dipisah spasi. Tanda * di belakang tanggal = high season (merah). Tanggal yang sudah lewat disembunyikan otomatis.</p>
   ${p.jadwal.map((j,k)=>`<div class="jr"><label>Bulan<input type="month" data-b="${b}.jadwal.${k}.bulan" value="${esc(j.bulan)}"></label><label>Tanggal<input data-b="${b}.jadwal.${k}.tgl" value="${esc(j.tgl)}" placeholder="7 14 21* 28"></label><span class="acts"><button class="btn out sm" data-act="jad-rabu" data-j="${k}">Isi semua Rabu</button> <button class="btn red sm" data-act="jad-del" data-j="${k}">Hapus</button></span></div>`).join("")}
   <button class="btn out sm" data-act="jad-add">+ Tambah bulan</button>${others?` &nbsp; <select id="cp-jad" style="display:inline-block;width:auto"><option value="">Salin jadwal dari...</option>${others}</select>`:""}</div>`;
@@ -248,8 +248,7 @@ function viewSet(){
   ${[0,1,2,3].map(i=>`<div class="grid2">${field("Angka atau kata "+(i+1),`home.stats.${i}.angka`)}${field("Keterangan",`home.stats.${i}.label`)}</div>`).join("")}</div>
   <div class="card"><h2>Teks beranda</h2>${field("Judul (bagian putih)","home.heroA")}${field("Judul (bagian emas)","home.heroB")}${field("Sub judul","home.heroSub",{text:1})}${field("Deskripsi footer","site.tagline",{text:1})}</div>
   <div class="card"><h2>Pita berjalan di atas website</h2>${field("Satu baris satu kalimat","site.ticker",{area:1,rows:5})}</div>
-  <div class="card"><h2>Kota berangkat (kalkulator pesanan)</h2>${field("Satu baris satu kota","site.kota",{area:1,rows:7})}</div>
-  <div class="card"><h2>Syarat dan ketentuan</h2>${field("Satu baris satu poin","terms",{area:1,rows:14})}</div>`;
+  <div class="card"><h2>Kota berangkat (kalkulator pesanan)</h2>${field("Satu baris satu kota","site.kota",{area:1,rows:7})}</div>`;
 }
 function render(keepScroll){
   const y=scrollY;
