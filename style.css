@@ -196,3 +196,7 @@ footer .copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .more{text-align:center;margin-top:24px}.more .btn.out{border:2px solid #0b4bbd;color:#0b4bbd;background:#fff;border-radius:999px;padding:12px 26px;font-weight:700}.more .btn.out:hover{background:#0b4bbd;color:#fff}
 
 .fgrid2{grid-template-columns:1.3fr 1fr 1.5fr}@media(max-width:860px){.fgrid2{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fgrid2{grid-template-columns:1fr}}
+
+.tsel{display:flex;align-items:flex-end;gap:14px;margin:4px 0 14px;flex-wrap:wrap}.tsel label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#5b6577;flex:1;min-width:200px;max-width:340px}
+.tsel select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;font-size:16px;color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b2447' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:2px solid #cfdcf3;border-radius:14px;padding:12px 38px 12px 16px;cursor:pointer}
+.tsel select:focus{outline:none;border-color:#19457d}.tsel .muted{padding-bottom:12px;font-size:14px}
