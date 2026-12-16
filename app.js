@@ -29,7 +29,7 @@ if($("#filter")){
  const dest=destOf;
  const hari=p=>(String(p.days||"").match(/\d+/)||[0])[0]*1;
  const uniq=(arr)=>[...new Set(arr)];
- const T=uniq(PACKAGES.flatMap(dest)).sort(),R=uniq(PACKAGES.map(p=>p.route).filter(Boolean)),D=uniq(PACKAGES.map(p=>hari(p)).filter(Boolean)).sort((x,y)=>x-y);
+ const T=uniq(PACKAGES.flatMap(dest)),R=uniq(PACKAGES.map(p=>p.route).filter(Boolean)),D=uniq(PACKAGES.map(p=>hari(p)).filter(Boolean)).sort((x,y)=>x-y);
  const fill=(id,vals,fmt)=>{$(id).insertAdjacentHTML("beforeend",vals.map(v=>`<option value="${String(v).replace(/"/g,"&quot;")}">${fmt?fmt(v):v}</option>`).join(""))};
  fill("#f-tujuan",T);fill("#f-rute",R);fill("#f-durasi",D,v=>v+" hari");
  const run=()=>{const t=$("#f-tujuan").value,r=$("#f-rute").value,d=$("#f-durasi").value;
@@ -163,5 +163,4 @@ if($("#dok")){
  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
 }
 
-function destOf(p){const NEG={bangkok:"Thailand",pattaya:"Thailand",phuket:"Thailand","hat yai":"Thailand",krabi:"Thailand",khaoyai:"Thailand",kanchanaburi:"Thailand",thailand:"Thailand"};
- return [...new Set(String(p.route||"").split(/\s*[-–,]\s*/).map(s=>s.replace(/\(.*?\)/g,"").trim()).filter(Boolean).map(s=>NEG[s.toLowerCase()]||s))]}
+function destOf(p){const t=String(p.type||"").trim();return t?[t]:[]}
