@@ -1607,8 +1607,22 @@
    "note": "",
    "img": "galeri/9d-china-adventure-guilin-yangshuo-mxpuo9ht.jpg",
    "pdf": "",
-   "price": [],
-   "jadwal": [],
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 5890000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-02",
+     "tgl": "16 23"
+    },
+    {
+     "bulan": "2027-03",
+     "tgl": "02 09 16 23"
+    }
+   ],
    "it": [
     {
      "judul": "Hari 1 | JAKARTA – NANNING",
