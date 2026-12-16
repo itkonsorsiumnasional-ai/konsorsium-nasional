@@ -192,12 +192,13 @@ function applyPkgJson(raw){
     if(!ok("Terbaca: "+r.rep.join(", ")+"."+(r.unk.length?"\n\nTidak dikenali (dilewati): "+r.unk.join(", ")+".":"")+"\n\nBagian yang terbaca akan menggantikan isi paket ini. Lanjutkan?"))return;
     Object.assign(C.packages[pi],r.data);mark();render(1);toast("JSON diterapkan: "+r.rep.join(", ")+". Klik Simpan untuk menyimpan.")}catch(e){toast("JSON tidak valid: "+e.message,1)}
 }
+function jenisList(){return [...new Set(["3 Negara","2 Negara","Thailand",...C.packages.map(x=>(x.type||"").trim()).filter(Boolean)])]}
 function viewPaketEdit(){
   const p=C.packages[pi],b=`packages.${pi}`;
   const others=C.packages.map((q,k)=>k==pi?"":`<option value="${k}">${esc(q.name)}</option>`).join("");
   return `<p><button class="btn out sm" data-act="pkg-back">← Kembali ke daftar paket</button></p><br>
   <div class="card"><h2>Informasi paket</h2><div class="grid2">${field("Nama paket",b+".name")}${field("Alamat paket (huruf kecil, pakai strip)",b+".slug")}
-  <label>Jenis<select data-b="${b}.type">${["3 Negara","2 Negara","Thailand","Lainnya"].map(t=>`<option${p.type==t?" selected":""}>${t}</option>`).join("")}</select></label>
+  <label>Jenis<input data-b="${b}.type" value="${esc(p.type||"")}" placeholder="Ketik jenis paket, misalnya Korea atau Umroh" list="jenis-list" autocomplete="off"><datalist id="jenis-list">${jenisList().map(t=>`<option value="${esc(t)}">`).join("")}</datalist><span class="chips">${jenisList().map(t=>`<button type="button" class="chip${p.type==t?" on":""}" data-act="type-set" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</span></label>
   ${field("Durasi",b+".days",{ph:"7 hari 6 malam"})}</div>${field("Rute",b+".route",{ph:"Malaysia - Singapore - Thailand"})}${field("Keunggulan singkat",b+".note",{ph:"Free cable car Genting Highland"})}
   <label class="chk"><input type="checkbox" data-b="${b}.aktif" ${p.aktif!==false?"checked":""}> Tampilkan paket di website</label>
   <label class="chk"><input type="checkbox" data-b="${b}.unggulan" ${p.unggulan?"checked":""}> Produk unggulan (tampil di halaman beranda)</label></div>
@@ -311,6 +312,7 @@ document.addEventListener("click",e=>{
       pk.forEach(r=>{const d=r.data;let s=d.slug||(d.name||"paket").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");while(C.packages.some(q=>q.slug==s))s+="-"+Math.random().toString(36).slice(2,5);
         C.packages.push({slug:s,aktif:true,name:"",type:"3 Negara",route:"",days:"",note:"",img:"",pdf:"",price:[],jadwal:[],it:[],inc:[],exc:[],costs:[],...d,slug:s})});
       mark();render(1);toast(pk.length+" paket ditambahkan. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON tidak valid: "+e.message,1)}return}
+    case"type-set":C.packages[pi].type=b.dataset.t;mark();render(1);return;
     case"terms-fill":if(!(C.packages[pi].terms||[]).length||ok("Ganti syarat paket ini dengan syarat umum?")){C.packages[pi].terms=[...(C.terms||[])];mark();render(1);toast("Syarat umum disalin. Ubah sesuai program ini lalu Simpan.")}return;
     case"json-copy":copyText($("#js-all").value);return;
     case"json-fmt":try{$("#js-all").value=JSON.stringify(JSON.parse($("#js-all").value),null,2);toast("JSON dirapikan")}catch(e){toast("JSON tidak valid: "+e.message,1)}return;
