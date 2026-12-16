@@ -1273,6 +1273,131 @@
     "Keputusan mendapatkan Visa Group sepenuhnya ditentukan oleh Kedutaan China. Apabila Visa Group ditolak oleh kedutaan, biaya tour (tiket pesawat yang sudah issue) tidak dapat dikembalikan / tiket hangus.",
     "Lampiran scan passport dan softcopy pas foto harus dalam format JPG bukan PDF atau lainnya."
    ]
+  },
+  {
+   "slug": "8d7n-best-offer-shanghai-huadong-xiamen-airlines",
+   "aktif": true,
+   "name": "8D7N BEST OFFER SHANGHAI HUADONG",
+   "type": "China",
+   "route": "China",
+   "days": "8D7N",
+   "note": "",
+   "img": "galeri/8d7n-china-city-highlights-mxplspd9.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 7980000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-01",
+     "tgl": "21"
+    },
+    {
+     "bulan": "2027-02",
+     "tgl": "18 23"
+    }
+   ],
+   "it": [
+    {
+     "judul": "DAY 1 : JAKARTA – NANJING – WUXI",
+     "makan": "",
+     "isi": "Setibanya di Nanjing, Anda akan disambut dengan hangat di bandara dan langsung diantar ke Wuxi Selanjutnya, kita akan menuju Nanchang Street yang terkenal, sebuah Kawasan bersejarah yang hidup di sepanjang Grand Canal kuno, yang memadukan arsitektur Dinasti Ming dan Qing dengan toko-toko kreatif modern. Setelah itu, kita akan melihat Jembatan Qingming yang terletak di dekatnya, sebuah jembatan batu lengkung tunggal yang megah dari zaman Dinasti Ming dan merupakan permata sejati di Grand Canal. Berdiri di landmark ikonik ini, Anda akan menikmati pemandangan menakjubkan dari rumah-rumah bercat putih dan perahu yang melintas, menciptakan pemandangan yang indah seperti lukisan tinta klasik Tiongkok.",
+     "hotel": "Wuxi Days Inn atau setara"
+    },
+    {
+     "judul": "DAY 2 : WUXI – SUZHOU (B,L)",
+     "makan": "B\nL",
+     "isi": "Setelah santap pagi Anda diantar mengunjungi pearl shop, lalu diantar ke Huishan Ancient Town, sebuah Kawasan bersejarah yang terawat dengan baik di kaki Gunung Huishan. Saat berjalan menyusuri gang-gang batu yang berliku, Anda akan menemukan lebih dari selusin balai leluhur yang didedikasikan untuk tokohtokoh penting dalam sejarah Tiongkok. Dilanjutkan menuju Suzhou, sesampainya di Suzhou Anda akan diantar untuk photo stop di Jinji Lake, sebuah oase perkotaan yang berkilau, dikelilingi oleh hijau pepohonan dan landmark kontemporer. Di sini, Anda akan berhenti sejenak untuk mengagumi dari luar ‘Gate of the Orient’ sebuah pencakar langit ikonik setinggi 301,8 meter dengan desain lengkung unik yang menyerupai gerbang megah menuju masa depan. ",
+     "hotel": "Feili Select Hotel atau setara"
+    },
+    {
+     "judul": "DAY 3 : SUZHOU – SHANGHAI (B,L)",
+     "makan": "B\nL",
+     "isi": "Acara hari ini Anda akan diantar menuju kota metropolitan Shanghai, menjelajahi Nanjing Road Pedestrian Street, salah satu jalan perbelanjaan tersibuk di dunia. Lalu kita akan menuju kawasan komersial Chenghuangmiao / City God Temple yang ramai, sebuah labirin hidup berisi toko-toko tradisional, rumah teh, dan kios makanan jalanan yang berada di dalam taman-taman kuno. Selanjutnya, perjalanan dilanjutkan photo stop di The Bund, berfoto dengan latar belakang Oriental Pearl Tower, Jin Mao Tower, dan Peace Hotel. ",
+     "hotel": "Vienna Hotel atau setara"
+    },
+    {
+     "judul": "DAY 4 : SHANGHAI FREE TIME (B)",
+     "makan": "B",
+     "isi": "Hari ini diberikan sebagai waktu bebas bagi Anda untuk menjelajahi Shanghai sesuai keinginan. Anda dapat memilih untuk mengunjungi kembali tempat favorit, berbelanja lagi di Nanjing Road, ekspolore Wukang Road atau bermain di Disneyland/Legoland (optional) atau sekadar bersantai di hotel. Guide, bus dan meals tidak tersedia selama waktu bebas ini. ",
+     "hotel": "Vienna Hotel atau setara"
+    },
+    {
+     "judul": "DAY 5 : SHANGHAI – HANGZHOU (B/L)",
+     "makan": "B.L",
+     "isi": "Acara hari ini Anda akan diantar mengunjungi Tongrentang. Kemudian kita akan menuju kota Hangzhou yang terkenal dengan West Lake ( tidak termasuk kapal ) yang masuk dalam daftar UNESCO, yang bisa dibilang merupakan pemandangan paling romantis di Tiongkok. Melihat dari luar Leifeng Pagoda, setelah itu menjelajahi Hefang Street.",
+     "hotel": "Manju Hotel atau setara"
+    },
+    {
+     "judul": "DAY 6 : HANGZHOU FREE TIME (B)",
+     "makan": "B",
+     "isi": "Hari ini diberikan sebagai waktu bebas bagi Anda untuk menjelajahi Hangzhou sesuai keinginan. Anda dapat memilih untuk mengunjungi kembali tempat favorit, berbelanja lagi atau sekadar bersantai di hotel. Guide, bus dan meals tidak tersedia selama waktu bebas ini, sehingga Anda dapat menikmati kuliner lokal sesuai pilihan Anda. ",
+     "hotel": "Manju Hotel atau setara"
+    },
+    {
+     "judul": "DAY 7 : HANGZHOU – NANJING (B/L)",
+     "makan": "B,L",
+     "isi": "Hari ini kita akan mengunjungi Nanjing Deji Plaza, bukan hanya sebagai tujuan belanja mewah, tetapi juga terkenal karena memiliki beberapa toilet umum paling mewah di dunia — dihiasi perlengkapan emas, lampu gantung kristal dan bahkan musik piano. ",
+     "hotel": "Kaiyuan Hotel atau setara"
+    },
+    {
+     "judul": "DAY 8 : NANJING (B/L)",
+     "makan": "B,L",
+     "isi": "Di hari terakhir ini kita akan mengunjungi toko silk, dilanjutkan menuju Xuanwu Lake. Setelah itu, perjalanan dilanjutkan ke Bandara Internasional Lukou untuk penerbangan kembali ke Jakarta.",
+     "hotel": ""
+    }
+   ],
+   "inc": [
+    "Ticket pesawat udara p.p. kelas ekonomi (non-endorsable, non-refundable & non-reroutable berdasarkan harga group / promosi).",
+    "Penginapan di hotel berdasarkan 2 (dua) orang dalam 1 kamar (twin sharing).",
+    "Acara tour, transportasi dan makan sesuai yang tercantum dalam acara perjalanan. (B–Makan Pagi; L–Makan Siang; D–Makan Malam).",
+    "Berat maksimum sebesar 20 kg untuk 1 bagasi atau sesuai dengan peraturan maskapai penerbangan yang digunakan; dan berat maksimum 7 kg untuk 1 handbag kecil untuk dibawa ke kabin pesawat atau sesuai dengan peraturan maskapai penerbangan yang digunakan.",
+    "Asuransi perjalanan Group ( usia tertanggung maksimal 69 tahun ). Usia 70-74 tahun ada biaya tambahan IDR 50.000 /pax ; 75-82 tahun biaya tambahan 100.000/pax. Umur 83 tahun ke atas tidak dapat ditanggung oleh asuransi.",
+    "Shopping stop tour 5x : Pearl, Herb, Jewelry, Silk, Tea dan local guide tetap akan menjual beberapa souvenir khas dan optional tour di bus",
+    "Tour Leader dari Indonesia."
+   ],
+   "exc": [
+    "Biaya dokumen perjalanan seperti : paspor, China Visa, entry permit, dll. CHINA VISA on ARRIVAL group IDR 980.000 /pax Cukup scan passport dan file pas foto **harus pakai visa group, jika tidak ada surcharge IDR 480.000 /pax**",
+    "Airport tax International, fuel surcharge, dan tax lainnya Rp 2.800.000 ++ / orang (dapat berubah sewaktuwaktu)",
+    "Pengeluaran pribadi seperti : telepon, room service, laundry, mini bar, tambahan makanan dan minuman serta pengeluaran lainnya.",
+    "Excess baggage (biaya kelebihan barang bawaan di atas 20 kg), Biaya bea masuk yang dikenakan oleh duane di Jakarta maupun di negara yang dikunjungi.",
+    "Biaya Single Supplement bagi peserta yang menempati 1 kamar sendiri.",
+    "Travelling bag.",
+    "Tour tambahan (Optional Tour) yang mungkin diadakan selama perjalanan (harga perkiraan):",
+    "Hangzhou Songcheng Eternal Love Show RMB 350 /orang",
+    "Hangzhou Xixi National Wetland Park (include boat ride _ in77 pedestrian street) RMB 300 /orang",
+    "Shanghai Huangpu River Cruise RMB 220 /orang; Shanghai Asia Pacific Grand Plaza + Qipu Road RMB 300 /orang",
+    "Suzhou Qili Shantang Street + Shantang Gusu Cruise + Dinner RMB 300 / orang",
+    "Nanjing Laomendong Food Street RMB 150 / orang",
+    "Shanghai Disneyland one-day trip RMB 800 – RMB 1.000 / orang.",
+    "Tips untuk Tour Leader, Lokal Guide & Driver IDR 950.000/pax",
+    "PPN 1.1%."
+   ],
+   "costs": [],
+   "terms": [
+    "Ketentuan mengenai Biaya & Pelaksanaan Tour :",
+    "Harga berdasarkan 25 Peserta Dewasa + 1 Tour Leader.",
+    "Airport Tax Internasional, Fuel Surcharge, biaya visa dan asuransi perjalanan pribadi dapat berubah sewaktu-waktu, dan akan disesuaikan kepada peserta sebelum keberangkatan.",
+    "Dalam hal aplikasi visa (jika ada), Peserta bersedia memenuhi kelengkapan persyaratan dokumen sesuai jadwal dan ketentuan dari pihak Kedutaan, dan biaya visa tetap harus dilunasi walaupun visa tidak disetujui oleh pihak Kedutaan.",
+    "Pelunasan tidak dapat menunggu kepastian visa diterima atau tidak.",
+    "Group akan diberangkatkan apabila mencapai jumlah minimum peserta sesuai yang tercantum dibagian harga tersebut di atas.",
+    "Acara perjalanan dapat berubah / diputar berdasarkan kondisi tiap-tiap penerbangan dan hotel di masing-masing kota / negara. Apabila dalam periode tour di kota-kota yang dikunjungi sedang berlangsung pameran / konferensi, atau hotel yang ditawarkan sedang penuh, maka akan diganti dengan hotel-hotel lain yang setaraf di kota terdekat.",
+    "Apabila terjadi Force Majeur (kondisi di luar kendali seperti : kehilangan, kerusakan, gangguan, keterlambatan sarana angkutan/transportasi, bencana alam dll) yang dapat memengaruhi acara tour akan dirubah dan bersifat nonrefundable (tidak dapat dikembalikan). Dan Biaya Tour tidak termasuk segala pengeluaran tambahan yang disebabkan oleh Force Majeur.",
+    "Pengunduran diri / pindah tanggal / pindah acara tour sebelum tanggal keberangkatan akan dikenakan biaya pembatalan, sbb :",
+    "Setelah pendaftaran: Uang Muka Pendaftaran (non-refundable)",
+    "30 - 15 hari kalender sebelum tanggal keberangkatan: 50% dari biaya tour",
+    "14 - 08 hari kalender sebelum tanggal keberangkatan: 75% dari biaya tour",
+    "07 hari kalender sebelum tanggal keberangkatan : 100% dari biaya tour",
+    "Dengan membayar uang tanda jadi / uang muka pendaftaran Biaya Tour, Anda dianggap telah memahami dan menerima syarat & kondisi di atas. Syarat & Kondisi Tour selengkapnya berlaku sesuai dengan yang tertera di dalam brosur program tour / website.",
+    "Pembayaran Tour :",
+    "Tanda Jadi sebesar IDR 8.000.000/orang & 10.000.000/orang (high season) pada saat booking",
+    "Tanda Jadi tidak dapat dikembalikan (down payment non-refundable), kecuali pembatalan dari pihak travel.",
+    "Pelunasan paling lambat 30 hari sebelum keberangkatan."
+   ],
+   "unggulan": false
   }
  ],
  "galeri": [
