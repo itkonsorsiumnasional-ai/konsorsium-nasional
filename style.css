@@ -245,3 +245,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  radial-gradient(800px 520px at 4% 55%,rgba(232,179,57,.20),transparent 60%),
  radial-gradient(900px 600px at 96% 100%,rgba(25,69,125,.16),transparent 60%),
  linear-gradient(180deg,#e9f0fb 0%,#f6f3ea 48%,#e7eefa 100%)}
+
+.stb{display:inline-block;font-size:12px;font-weight:700;color:#0b5a3a;background:#e2f5ea;border-radius:999px;padding:4px 10px;margin:2px 0 6px}
+.stb.jkt{color:#8a5a00;background:#fdf0cf}
