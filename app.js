@@ -10,8 +10,10 @@ const MONTH=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
 const today=new Date();today.setHours(0,0,0,0);
 const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{const[y,m]=ym.split("-").map(Number);return{d:new Date(y,m-1,parseInt(t)),peak:t.endsWith("*")}})).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
 const label=d=>`${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
+const kotaOf=p=>p.start=='jakarta'?[(SITE.kota.find(k=>/jakarta/i.test(k))||'Jakarta')]:SITE.kota;
+const startTag=p=>p.start=='jakarta'?'<span class="stb jkt">✈ Berangkat hanya dari Jakarta</span>':'<span class="stb">✈ Berangkat dari seluruh kota di Indonesia</span>';
 const minPrice=p=>p.price.length?`<small>Harga mulai dari</small><b>${rp(Math.min(...p.price.map(x=>x[1])))}</b><small>/orang</small>`:`<small>Harga mulai dari</small><b>Hubungi admin</b>`;
-const card=p=>`<article class="card"><div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p><div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
+const card=p=>`<article class="card"><div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p>${startTag(p)}<div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
 function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
   return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
@@ -44,7 +46,7 @@ if($("#filter")){
 if($("#detail")){
   const p=PACKAGES.find(x=>x.slug==new URLSearchParams(location.search).get("p"))||PACKAGES[0];
   document.title=`${p.name} | Konsorsium Nasional`;
-  $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
+  $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><p>${startTag(p)}</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
   <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(([k,v])=>`<tr><td>Start ${k}</td><td><b>${rp(v)}</b></td></tr>`).join("")}</table>`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
   <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="${p.pdf||"materi/itinerary-"+p.slug+".pdf"}" download>Download itinerary PDF</a></p></div>
   <h2>Itinerary</h2>${p.it.map((d,i)=>`<details${i?"":" open"}><summary>Hari ${i+1}: ${d[0]} (${d[1]})</summary><p>${d[2]}</p>${d[3]?`<p class="muted">Hotel: ${d[3]}</p>`:""}</details>`).join("")}
@@ -95,11 +97,12 @@ if($("#slider")){
 /* kalkulator pesanan */
 if($("#c-paket")){
   let cur=PACKAGES[0],list=PACKAGES,pax=1;
-  const KOTA=SITE.kota;
-  $("#c-kota").innerHTML=KOTA.map(k=>`<option>${k}</option>`).join("");
+  $("#c-kota").insertAdjacentHTML("afterend",'<small id="c-knote" class="muted"></small>');
+  const kfill=()=>{const prev=$("#c-kota").value,K=kotaOf(cur);$("#c-kota").innerHTML=K.map(k=>`<option>${k}</option>`).join("");if(K.includes(prev))$("#c-kota").value=prev;
+    $("#c-knote").textContent=cur.start=="jakarta"?"Paket ini hanya berangkat dari Jakarta.":"Paket ini bisa berangkat dari seluruh kota di Indonesia."};
   const TUJ=[...new Set(PACKAGES.flatMap(destOf))];
   $("#c-tujuan").innerHTML=TUJ.map(t=>`<option>${t}</option>`).join("")+'<option value="*">Semua tujuan</option>';
-  const draw=()=>{const t=$("#c-tujuan").value;list=t=="*"?PACKAGES:PACKAGES.filter(p=>destOf(p).includes(t));if(!list.length)list=PACKAGES;cur=list[0];
+  const draw=()=>{const t=$("#c-tujuan").value;list=t=="*"?PACKAGES:PACKAGES.filter(p=>destOf(p).includes(t));if(!list.length)list=PACKAGES;cur=list[0];kfill();
     $("#c-paket").innerHTML=list.map((p,i)=>`<button type="button" class="opt${i?"":" on"}" data-i="${i}"><b>${p.name}</b><span>${p.days}</span></button>`).join("");
     $("#c-jml").textContent=list.length+" paket";};
   const tgl=()=>{const d=dates(cur).slice(0,40);$("#c-tgl").innerHTML=d.map(x=>`<option value="${label(x.d)}">${label(x.d)}${x.peak?" (high season)":""}</option>`).join("")||"<option>Tanyakan admin</option>"};
@@ -113,7 +116,7 @@ if($("#c-paket")){
     $("#c-send").href=wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat dan harga:\nPaket: ${cur.name}\nBerangkat dari: ${kota}\nTanggal: ${tg}\nPeserta: ${pax} orang${single?"\nKamar sendiri (single supplement)":""}${note?"\nCatatan: "+note:""}`);
     $("#c-send").target="_blank";$("#c-send").rel="noopener";
   };
-  $("#c-paket").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=list[+b.dataset.i];tgl();upd()};
+  $("#c-paket").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=list[+b.dataset.i];kfill();tgl();upd()};
   $("#c-tujuan").onchange=()=>{draw();tgl();upd()};
   $("#c-min").onclick=()=>{pax=Math.max(1,pax-1);upd()};$("#c-plus").onclick=()=>{pax=Math.min(50,pax+1);upd()};
   ["c-kota","c-tgl","c-single","c-note"].forEach(id=>$("#"+id).addEventListener("input",upd));
