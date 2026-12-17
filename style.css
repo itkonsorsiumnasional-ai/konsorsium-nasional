@@ -228,3 +228,12 @@ header nav .mcta{display:none}
  header nav a{text-align:center}
  header nav .mcta{display:block;background:var(--gold);color:var(--navy);font-weight:800}
 }
+
+/* animasi: GSAP, Motion, Lenis */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+html.fxp h1,html.fxp h2{visibility:hidden}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .16em;margin-bottom:-.16em}
+.wi{display:inline-block;will-change:transform}
+.fx .card,.fx .why{transition:none;will-change:transform}
+.fx .card:hover,.fx .why:hover{transform:none;box-shadow:none}
+.fx .card .top{transform-origin:center}
