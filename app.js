@@ -164,3 +164,5 @@ if($("#dok")){
 }
 
 function destOf(p){const t=String(p.type||"").trim();return t?[t]:[]}
+
+(()=>{const s=document.createElement("script");s.src="fx.js";document.body.appendChild(s)})();
