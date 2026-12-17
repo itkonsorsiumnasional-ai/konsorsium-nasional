@@ -1,5 +1,6 @@
 /* Memuat content.json (diedit lewat admin.html), lalu menjalankan app.js */
 window.addEventListener("error",e=>{const d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;font:13px sans-serif;padding:10px 14px";d.textContent="Kesalahan: "+(e.message||"gagal memuat")+" ("+String(e.filename||e.target&&(e.target.src||e.target.href)||"").split("/").pop()+":"+(e.lineno||"?")+")";document.body.appendChild(d)},true);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fxp");
 (async()=>{
   let C;
   try{const r=await fetch("content.json?v="+Date.now());if(!r.ok)throw 0;C=await r.json()}
@@ -9,7 +10,7 @@ window.addEventListener("error",e=>{const d=document.createElement("div");d.styl
     price:(p.price||[]).map(x=>[x.kota,+x.harga||0]),
     sched:Object.fromEntries((p.jadwal||[]).filter(j=>j.bulan&&(j.tgl||"").trim()).map(j=>[j.bulan,j.tgl.trim()])),
     it:(p.it||[]).map(d=>[d.judul,d.makan,d.isi,d.hotel||""]),
-    inc:p.inc||[],exc:p.exc||[],costs:p.costs||[]}));
+    inc:p.inc||[],exc:p.exc||[],costs:p.costs||[],terms:p.terms||[]}));
   window.GALERI=C.galeri||[];window.DOKUM=C.dokumentasi||[];window.FLYERS=C.flyers||[];window.TERMS=C.terms||[];
   const s=document.createElement("script");s.src="app.js";document.body.appendChild(s);
 })();
