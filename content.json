@@ -2187,6 +2187,364 @@
     "Apabila terjadi kenaikan harga tour, airport tax atau kenaikan kurs mata uang asing, maka kami berhak menagih selisih harga tour dan lain-lainnya.",
     "Dengan membayar Deposit Tour, maka dianggap telah memahami dan menerima kondisi di atas."
    ]
+  },
+  {
+   "slug": "8d-hongkong-shenzhen-macau-guangzhou-by-sq",
+   "aktif": true,
+   "name": "8D Hongkong Shenzhen Macau Guangzhou By SQ",
+   "type": "China",
+   "route": "Hongkong",
+   "days": "8 hari 7 malam",
+   "note": "",
+   "img": "galeri/8d7n-hong-kong-city-adventure-mxsrop8p.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 9999000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-03",
+     "tgl": "16 21 27"
+    },
+    {
+     "bulan": "2027-04",
+     "tgl": "10"
+    },
+    {
+     "bulan": "2027-05",
+     "tgl": "08 22"
+    }
+   ],
+   "it": [
+    {
+     "judul": "JAKARTA - SINGAPORE - HONG KONG",
+     "makan": "No Meal",
+     "isi": "Berkumpul di Soekarno-Hatta International Airport untuk penerbangan menuju Hong Kong dengan transit di Singapore.\nFlight SQ953: Jakarta - Singapore, pukul 08:40 - 11:20.\nFlight SQ894: Singapore - Hongkong, pukul 13:10 - 17:10.\nSetibanya di Hong Kong, Anda diantar menuju hotel untuk check in dan beristirahat.",
+     "hotel": "Panda Hotel / setara lain"
+    },
+    {
+     "judul": "HONG KONG - SHENZHEN",
+     "makan": "B, L",
+     "isi": "Setelah sarapan, Anda menyusuri Avenue of Stars, promenade tepi Victoria Harbour yang terkenal dengan panorama gedung pencakar langit.\nBerfoto di Clock Tower, menara jam bersejarah di Tsim Sha Tsui.\nMengunjungi 1881 Heritage, kompleks bangunan bersejarah bergaya kolonial.\nAnda kemudian naik tram menuju Victoria Peak untuk menikmati pemandangan kota dari ketinggian.\nPerjalanan dilanjutkan menuju Shenzhen, tempat Anda berjalan-jalan di Dongmen, kawasan belanja yang ramai, sebelum beristirahat di hotel.\nShop: Jewelry & Chocolate Shop.",
+     "hotel": "Jingpeng Hotel / setara lain"
+    },
+    {
+     "judul": "SHENZHEN",
+     "makan": "B, L",
+     "isi": "Hari ini Anda mengunjungi Civic Center, pusat kota Shenzhen dengan bangunan modernnya yang megah.\nSelanjutnya menjelajahi Nantou Ancient City, kota tua dengan suasana tradisional yang menarik untuk berjalan santai dan berfoto.\nShop: Tongrentang, Jade Museum.",
+     "hotel": "Jingpeng Hotel / setara lain"
+    },
+    {
+     "judul": "SHENZHEN - ZHONGSHAN - ZHUHAI",
+     "makan": "B, L",
+     "isi": "Pagi hari perjalanan menuju Zhongshan.\nMengunjungi Sun Yat Sen Former Residence Memorial Hall, rumah masa kecil tokoh revolusi Dr. Sun Yat-sen.\nBerjalan di Sun Wen West Pedestrian Street, jalan pejalan kaki yang ramai.\nSelanjutnya menuju Zhuhai, melewati Lovers Road, jalan tepi laut yang romantis.\nBerfoto di Fishing Statue, patung ikonik kota Zhuhai.\nBerbelanja di kawasan Gongbei sebelum beristirahat di hotel.\nShop: Latex Shop.",
+     "hotel": "Days Inn Zhuhai Wyndham / setara lain"
+    },
+    {
+     "judul": "ZHUHAI - MACAU - ZHUHAI",
+     "makan": "B, L",
+     "isi": "Hari ini Anda menyeberang ke Macao dan mengunjungi Ruin of St Paul's, fasad gereja bersejarah yang menjadi ikon Macao.\nMenyusuri Senado Square, lapangan dengan lantai bergelombang bergaya Portugis yang dikelilingi bangunan berwarna-warni.\nAnda juga melihat Parisian Macao dan The Venetian Macao, dua resor megah dengan arsitektur yang memukau.\nSetelah selesai, kembali ke Zhuhai.\nShop: Souvenir Shop.",
+     "hotel": "Days Inn Zhuhai Wyndham / setara lain"
+    },
+    {
+     "judul": "ZHUHAI - FOSHAN",
+     "makan": "B, L",
+     "isi": "Pagi hari Anda melihat Sun Moon Shell, bangunan ikonik di tepi laut Zhuhai.\nPerjalanan dilanjutkan menuju Foshan.\nDi Foshan Anda mengunjungi Ancestral Temple (Zumiao), kuil tua yang menjadi pusat budaya kota ini.\nMengunjungi Huang Feihong Memorial Hall dan Ip Man Hall, tempat mengenang dua tokoh kungfu legendaris.\nAnda juga menyaksikan Lion Dance Show, pertunjukan tarian singa khas Foshan, sebelum beristirahat di hotel.\nShop: Silk Shop.",
+     "hotel": "Rezen Langyu Hotel / setara lain"
+    },
+    {
+     "judul": "FOSHAN - PANYU - GUANGZHOU",
+     "makan": "B, L",
+     "isi": "Hari ini Anda menuju Panyu dan menjelajahi Shawan Ancient Town, kota kuno dengan bangunan tradisional khas Lingnan.\nPerjalanan dilanjutkan ke Guangzhou.\nBerfoto di Flower City Square (Huacheng Square), alun-alun luas di pusat kota baru Guangzhou.\nMelihat Guangzhou Tower yang menjulang.\nBerjalan di Beijing Road, jalan pejalan kaki yang ramai oleh pertokoan.",
+     "hotel": "Starry Four Sea Hotel / setara lain"
+    },
+    {
+     "judul": "GUANGZHOU - SINGAPORE - JAKARTA",
+     "makan": "B",
+     "isi": "Diantar ke airport untuk perjalanan kembali ke Tanah Air.\nFlight SQ851: Guangzhou - Singapore, pukul 13:30 - 17:50.\nTransit di Singapore.\nFlight SQ968: Singapore - Jakarta, pukul 22:40 - 23:25.\nTiba di Jakarta.\nHome Sweet Home.",
+     "hotel": "-"
+    }
+   ],
+   "inc": [
+    "Tiket ekonomi Singapore Airlines sesuai rute dengan bagasi 25 kg/orang.",
+    "Akomodasi hotel sesuai program perjalanan.",
+    "Makan sesuai jadwal acara.",
+    "Tour sesuai jadwal acara.",
+    "Tiket masuk lokasi wisata sesuai jadwal acara.",
+    "Tiket masuk pertunjukan sesuai jadwal.",
+    "Asuransi Perjalanan dari Great Eastern Insurance.",
+    "Airport Tax.",
+    "Hotel lokal bintang 4/5.",
+    "Bus pariwisata.",
+    "Travel Insurance termasuk."
+   ],
+   "exc": [
+    "Biaya pengurusan Visa China.",
+    "Tips Guide & Driver.",
+    "Pengeluaran pribadi seperti Mini Bar, Telepon, Laundry dan lain-lain.",
+    "Tips Porter di hotel, airport dan stasiun kereta.",
+    "Tour, transportasi dan makan tambahan di luar jadwal acara.",
+    "PPN 1%.",
+    "Biaya tambahan akibat perubahan Fuel Surcharge dan Tax apabila diberlakukan oleh maskapai penerbangan."
+   ],
+   "costs": [
+    "DEWASA TWIN / TRIPLE: IDR 9.999.000/pax.",
+    "DEWASA SINGLE: IDR 12.999.000/pax.",
+    "ANAK NO BED: IDR 9.499.000/pax.",
+    "VISA CHINA: Biaya pengurusan visa belum termasuk, mengikuti ketentuan pengurusan visa.",
+    "TIPS GUIDE & DRIVER: IDR 800.000/pax (sesuai tabel harga tour).",
+    "TAX & FUEL SURCHARGE: IDR 1.900.000/pax.",
+    "TRAVEL INSURANCE: Termasuk.",
+    "DEPOSIT: IDR 8.500.000/orang.",
+    "PELUNASAN: 45 hari sebelum keberangkatan.",
+    "Pendaftaran kurang dari 45 hari sebelum keberangkatan wajib melakukan Full Payment.",
+    "GANTI NAMA lebih dari 45 hari sebelum keberangkatan: Penalti Rp 0.",
+    "GANTI NAMA kurang dari 45 hari sebelum keberangkatan: Penalti Rp 750.000/orang.",
+    "GANTI NAMA kurang dari 21 hari sebelum keberangkatan: Penalti Rp 2.000.000/orang.",
+    "PERUBAHAN TANGGAL 60 hari atau lebih sebelum keberangkatan: Penalti Rp 500.000/orang.",
+    "PERUBAHAN TANGGAL kurang dari 60 hari sebelum keberangkatan: Penalti Rp 750.000/orang.",
+    "PERUBAHAN TANGGAL kurang dari 30 hari sebelum keberangkatan: Penalti Rp 1.000.000/orang.",
+    "TOTAL TIPPING RINCIAN: IDR 850.000/pax berdasarkan rincian Tour Leader, Tour Guide dan Coach Driver."
+   ],
+   "start": "jakarta",
+   "unggulan": false,
+   "terms": [
+    "Update program: 08 Desember 2026.",
+    "Product Code: HZM.",
+    "Maskapai penerbangan: Singapore Airlines.",
+    "Jadwal keberangkatan tahun 2027: Maret tanggal 16, 21, 27; April tanggal 10; Mei tanggal 08, 22.",
+    "SHOPPING STOPS: Konsorsium Tour adalah shopping tour, harga tour disubsidi dari Shopping Stops.",
+    "Setiap peserta diminta kerja samanya untuk bisa mengunjungi Shopping Stops minimal selama 60 menit di setiap shopping stops untuk menghindari penalti dari subsidi yang telah diberikan.",
+    "Shopping Stops: Jewelry & Chocolate Shop, Tongrentang, Jade Museum, Latex Shop, Souvenir Shop dan Silk Shop.",
+    "Toko wajib dapat berubah sewaktu-waktu dari yang tertera di brosur.",
+    "Peserta tour tidak bisa memilih toko wajib yang diinginkan, keputusan tersebut sepenuhnya di tangan local agent.",
+    "Setiap peserta wajib mengunjungi toko yang telah ditentukan.",
+    "Setiap peserta wajib mengikuti program yang dijalankan di dalam toko tersebut.",
+    "Peserta tidak diwajibkan untuk membeli.",
+    "Peserta diharapkan jeli dalam mengambil keputusan untuk membeli.",
+    "Segala risiko atas pembelian yang dilakukan peserta bukan menjadi tanggung jawab pihak operator.",
+    "Apabila peserta memutuskan tidak mau mengunjungi toko wajib yang ditentukan, maka akan dikenakan penalti sebesar RMB 300 - 500 per orang per toko.",
+    "DEPOSIT: Deposit tour adalah sebesar Rp 8.500.000 per orang.",
+    "Deposit harus dibayarkan maksimum 2 (dua) hari setelah melakukan reservasi.",
+    "Deposit tidak dapat dikembalikan oleh peserta dengan alasan apapun.",
+    "Pendaftaran kurang dari 45 hari sebelum keberangkatan harus melakukan Full Payment.",
+    "PEMBAYARAN FULL PAYMENT: Full Payment harus dilakukan 45 hari sebelum keberangkatan.",
+    "Bila waktu yang ditentukan belum melakukan pelunasan, peserta dianggap membatalkan diri dan deposit yang sudah dibayarkan tidak dapat dikembalikan.",
+    "Pembayaran Full Payment harus dilakukan tanpa menunggu kepastian Visa diterima atau tidak.",
+    "GANTI NAMA: Penggantian nama peserta dapat dilakukan sepanjang ticket belum di-issued / dicetak.",
+    "Penggantian nama lebih dari 45 hari sebelum tanggal keberangkatan: Penalti Rp 0.",
+    "Penggantian nama kurang dari 45 hari sebelum keberangkatan: Penalti Rp 750.000 per orang.",
+    "Penggantian nama kurang dari 21 hari sebelum keberangkatan: Penalti Rp 2.000.000 per orang.",
+    "Penggantian nama tidak dapat dilakukan apabila ticket telah di-issued / dicetak.",
+    "PEMBATALAN OLEH PESERTA TOUR: Apabila peserta tour membatalkan diri dengan alasan apapun, maka akan dikenakan penalti sebagai berikut.",
+    "Pembatalan lebih dari 45 hari sebelum tanggal keberangkatan: Deposit hangus.",
+    "Pembatalan kurang dari 45 hari sebelum tanggal keberangkatan: 50% dari biaya tour.",
+    "Pembatalan kurang dari 14 hari sebelum tanggal keberangkatan: Seluruh biaya hangus.",
+    "Jika pembatalan tour disebabkan oleh alasan sakit dari pihak lain (bukan tamu yang bersangkutan), maka tetap berlaku ketentuan T&C pembatalan seperti yang telah dijelaskan di atas.",
+    "Jika pembatalan tour disebabkan oleh alasan sakit dari tamu yang bersangkutan, refund tidak dapat dijamin 100%.",
+    "Pihak operator akan berusaha membantu mengajukan refund. Tamu wajib memberikan dokumen penunjang lengkap sesuai yang diminta untuk proses refund.",
+    "Setiap pengajuan akan dibahas serta diproses sesuai kasus masing-masing.",
+    "Besaran refund akan mengikuti kebijakan dari pihak terkait, seperti airlines, land tour, dan vendor lainnya.",
+    "Proses refund kurang lebih sekitar 1 hingga 3 bulan.",
+    "PERUBAHAN TANGGAL OLEH PESERTA TOUR: Peserta tour yang ingin mengganti tanggal keberangkatan ke tanggal lain akan dikenakan penalti.",
+    "Perubahan dilakukan 60 hari atau lebih sebelum tanggal keberangkatan: Penalti Rp 500.000 per orang.",
+    "Perubahan dilakukan kurang dari 60 hari sebelum tanggal keberangkatan: Penalti Rp 750.000 per orang.",
+    "Perubahan tanggal maksimal hanya 2 peserta.",
+    "Perubahan dilakukan kurang dari 30 hari sebelum keberangkatan: Penalti Rp 1.000.000 per orang. Perubahan tanggal maksimal hanya 2 peserta.",
+    "PEMBATALAN OLEH OPERATOR: Apabila tour dibatalkan oleh pihak Operator, maka peserta akan menerima pengembalian / refund 100% tanpa dipotong biaya apapun.",
+    "Pengembalian / refund tidak berlaku untuk peserta yang mengurus Visa Tempel baik melalui Operator maupun mengurus di pihak lain.",
+    "KEBERANGKATAN: Group akan diberangkatkan apabila peserta mencapai minimum 20 peserta.",
+    "Operator berhak membatalkan group apabila jumlah peserta kurang dari yang ditentukan.",
+    "Keputusan pembatalan group akan diinformasikan paling lambat 30 hari sebelum keberangkatan.",
+    "FUEL SURCHARGE & TAX: Harga setiap ticket penerbangan selalu terdiri atas Fare & Fuel Surcharge / Tax.",
+    "Fuel Surcharge dapat berubah sewaktu-waktu dan baru akan dikenakan oleh Airline pada saat issued ticket.",
+    "Setiap perubahan Fuel Surcharge baik naik maupun turun akan menjadi beban dari peserta tour.",
+    "FORCE MAJEURE / KEHILANGAN / KERUSAKAN BAGASI: Apabila terjadi Force Majeure (kondisi di luar kendali seperti kehilangan, kerusakan, gangguan, keterlambatan sarana angkutan/transportasi, bencana alam dan lain-lain) yang dapat memengaruhi acara tour, maka acara akan diubah dan bersifat non-refundable (tidak dapat dikembalikan).",
+    "Biaya Tour tidak termasuk segala pengeluaran tambahan yang disebabkan oleh Force Majeure.",
+    "Apabila timbul biaya tambahan karena dampak Force Majeure maka dibayar langsung di lapangan.",
+    "Operator tidak bertanggung jawab dan tidak dapat dituntut karena kecelakaan, kerusakan, kehilangan dan keterlambatan bagasi oleh maskapai penerbangan, hotel dan transportasi lainnya.",
+    "ASURANSI: Setiap peserta tour Konsorsium pasti sudah tercover Asuransi perjalanan standard dari perusahaan Asuransi yang bekerja sama dengan Konsorsium.",
+    "Pertanggungan peserta akan mengikuti peraturan dari polis yang berlaku dari pihak Asuransi.",
+    "Usia maksimal yang dapat dilindungi Asuransi perjalanan Great Eastern adalah 75 tahun terhitung pada saat keberangkatan.",
+    "PERATURAN VISA GROUP: Bagi peserta yang menggunakan Visa Group, secara otomatis terikat kepada ketentuan Visa Group.",
+    "Seluruh peserta harus tiba di China dan pulang dari China bersama-sama.",
+    "Seluruh peserta harus menginap di hotel yang sama sesuai yang dilaporkan ketika pengajuan visa group.",
+    "Peserta tour dilarang memisahkan diri dari group tanpa sepengetahuan Tour Leader / Local Guide.",
+    "Setiap pelanggaran terhadap ketentuan Visa Group dapat mengakibatkan peserta dikenakan sanksi penalti hingga pencekalan (daftar hitam) permanen oleh otoritas Tiongkok.",
+    "SHOPPING TOUR / TOKO WAJIB: Beberapa produk adalah Shopping Tour, dimana setiap peserta diwajibkan mengikuti ketentuan shopping tour.",
+    "Toko wajib dapat berubah sewaktu-waktu dari yang tertera di brosur.",
+    "Peserta tour tidak bisa memilih toko wajib yang diinginkan, keputusan tersebut sepenuhnya di tangan local agent.",
+    "Setiap peserta wajib mengunjungi toko yang telah ditentukan.",
+    "Setiap peserta wajib mengikuti program yang dijalankan di dalam toko tersebut.",
+    "Setiap peserta tidak diwajibkan untuk membeli.",
+    "Peserta diharapkan jeli dalam mengambil keputusan untuk membeli.",
+    "Segala risiko atas pembelian yang dilakukan peserta bukan menjadi tanggung jawab pihak operator.",
+    "Apabila peserta memutuskan tidak mau mengunjungi toko wajib yang ditentukan, maka akan dikenakan penalti sebesar RMB 300 - 500 per orang per toko.",
+    "BELANJA ONLINE: Bagi peserta yang membeli barang online di China dan ingin mengirimkan ke alamat hotel yang digunakan, nama dan alamat hotel baru bisa diberikan paling cepat 10 - 7 hari sebelum keberangkatan.",
+    "Dengan membayar uang muka pendaftaran Anda dianggap telah memahami dan menerima syarat dan kondisi di atas."
+   ]
+  },
+  {
+   "slug": "8d6n-explore-greater-bay-area-christmas-holiday",
+   "aktif": true,
+   "name": "8D6N Explore Greater Bay Area Christmas Holiday",
+   "type": "China",
+   "route": "Shenzhen",
+   "days": "8 hari 6 malam",
+   "note": "Explore Greater Bay Area - Christmas Holiday - Shenzhen Airlines",
+   "img": "galeri/8d6n-china-lima-destinasi-menawan-mxsrthh8.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta - Departure 24 Desember",
+     "harga": 6990000
+    },
+    {
+     "kota": "Jakarta - Departure 27 Desember",
+     "harga": 7790000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2026-12",
+     "tgl": "24 27"
+    }
+   ],
+   "it": [
+    {
+     "judul": "DAY 1 : JAKARTA",
+     "makan": "No Meal",
+     "isi": "Berkumpul di Bandara Internasional Bandara Soekarno-Hatta untuk memulai perjalanan seru Anda menuju Shenzhen.",
+     "hotel": "-"
+    },
+    {
+     "judul": "DAY 2 : JAKARTA - SHENZHEN - GUANGZHOU",
+     "makan": "L",
+     "isi": "Flight: ZH162 CGK-SZX 01:55-08:05.\nSetibanya di Bandara Shenzhen, peserta dijemput dan perjalanan dilanjutkan menuju Guangzhou.\nMengunjungi Yongqingfang, kawasan heritage yang menghadirkan perpaduan bangunan tradisional Lingnan dengan suasana modern yang penuh kafe, toko, dan spot foto menarik.\nDilanjutkan ke Huacheng Square, pusat kota modern Guangzhou yang dikelilingi gedung-gedung pencakar langit.\nKemudian berfoto di Canton Tower dari luar, salah satu landmark paling ikonik Guangzhou.\nSore hari menikmati waktu di Beijing Road Shopping Area, kawasan pedestrian populer yang ramai dengan berbagai pilihan shopping dan kuliner.\nOptional Tour: Pearl River Night Cruise.",
+     "hotel": "Feili Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 3 : GUANGZHOU - PANYU - FOSHAN",
+     "makan": "B, L",
+     "isi": "Setelah sarapan, perjalanan menuju Panyu untuk mengunjungi Shawan Ancient Town, kawasan kota tua dengan nuansa tradisional Lingnan, gang-gang bersejarah, dan suasana lokal yang khas.\nSelanjutnya menuju Foshan untuk mengunjungi Shunde Archway, salah satu landmark kawasan Shunde.\nKemudian menikmati suasana Fengjian Water Town, desa air yang terkenal dengan kanal, jembatan batu, dan atmosfer tradisional yang tenang.\nPerjalanan dilanjutkan ke Huagai Road Pedestrian Street, kawasan populer untuk menikmati kuliner dan berbelanja, sebelum check-in hotel.",
+     "hotel": "Yinhao Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 4 : FOSHAN - ZHUHAI",
+     "makan": "B, L",
+     "isi": "Perjalanan dilanjutkan menuju Zhuhai.\nDalam perjalanan, mengunjungi Silk Shop untuk melihat berbagai produk sutra khas China.\nKemudian menyusuri Lovers Road, jalan pesisir yang terkenal dengan pemandangan lautnya.\nBerfoto di Fisher Girl Statue, salah satu simbol kota Zhuhai.\nHari ditutup dengan waktu bebas untuk berbelanja di Gongbei Shopping Area, kawasan komersial populer dekat perbatasan Zhuhai-Macau.\nShopping Stop: Silk Shop.",
+     "hotel": "Days Inn Zhuhai Wyndham atau Xiangjiang Victory Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 5 : ZHUHAI",
+     "makan": "B, L",
+     "isi": "Hari ini dilanjutkan dengan shopping stop di Latex dan Bamboo.\nKemudian berfoto di Sun & Moon Shell, gedung opera berbentuk kerang yang menjadi salah satu landmark paling ikonik di Zhuhai.\nSetelah itu mengunjungi Beishan Dayuan, kawasan budaya dan kreatif yang menawarkan perpaduan bangunan bersejarah dengan suasana modern yang unik.\nShopping Stop: Latex Shop dan Bamboo Shop.",
+     "hotel": "Days Inn Zhuhai Wyndham atau Xiangjiang Victory Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 6 : ZHUHAI - ZHONGSHAN - SHENZHEN",
+     "makan": "B, L",
+     "isi": "Setelah sarapan, perjalanan menuju Zhongshan untuk mengunjungi Sun Yat-sen's Former Residence Memorial Hall, kawasan memorial yang mengenang kehidupan dan warisan Sun Yat-sen.\nDilanjutkan ke Sun Wen West Road Pedestrian Street, kawasan heritage dengan bangunan bergaya klasik dan deretan pertokoan yang menarik untuk dijelajahi.\nSelanjutnya perjalanan menuju Shenzhen dan menikmati waktu berbelanja di Dongmen Shopping Area, salah satu pusat shopping dan kuliner paling populer di kota.",
+     "hotel": "Dejin Hotel / Venus Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 7 : SHENZHEN",
+     "makan": "B, L",
+     "isi": "Hari ini menjelajahi sisi budaya dan sejarah Shenzhen.\nMengunjungi Tongrentang dan Jade Exhibition.\nDilanjutkan ke Nantou Ancient City, kawasan bersejarah yang menjadi saksi perkembangan Shenzhen dari kota kuno hingga metropolitan modern.\nPerjalanan kemudian menuju Lotus Mountain, salah satu area hijau populer di Shenzhen yang menawarkan suasana santai sekaligus panorama kota.\nShopping Stop: Tongrentang / Herb Shop dan Jade Exhibition / Giok Shop.",
+     "hotel": "Dejin Hotel / Venus Hotel atau setaraf"
+    },
+    {
+     "judul": "DAY 8 : SHENZHEN - JAKARTA",
+     "makan": "B",
+     "isi": "Flight: ZH162 SZX-CGK 20:50-00:55+1.\nSetelah sarapan, perjalanan dilanjutkan dengan photo stop di Diwang Building (tiket tidak termasuk), salah satu landmark gedung pencakar langit Shenzhen.\nKemudian mengunjungi OH Bay, kawasan waterfront modern dengan ruang terbuka dan panorama kota.\nDilanjutkan ke Shekou Sea World, kawasan tepi laut yang populer dengan suasana rekreasi dan kulinernya.\nSetelah selesai, peserta diantar menuju Bandara Shenzhen untuk penerbangan kembali ke Jakarta.",
+     "hotel": "-"
+    }
+   ],
+   "inc": [
+    "Ticket pesawat udara pulang pergi kelas ekonomi Shenzhen Airlines (non-endorsable, non-refundable & non-reroutable berdasarkan harga group / promosi).",
+    "Penginapan di hotel bintang 4 lokal berdasarkan minimum 2 (dua) orang dalam 1 kamar (twin sharing).",
+    "Acara tour, transportasi dan makan sesuai yang tercantum dalam acara perjalanan.",
+    "Makan pagi (B), makan siang (L), dan makan malam (D) sesuai itinerary.",
+    "Berat maksimum sebesar 20 kg/Pcs untuk 1 bagasi atau sesuai dengan peraturan maskapai penerbangan yang digunakan.",
+    "Berat maksimum 7 kg untuk 1 handbag kecil untuk dibawa ke kabin pesawat atau sesuai dengan peraturan maskapai penerbangan yang digunakan.",
+    "Tour Leader berpengalaman dari Indonesia.",
+    "TERMASUK 5 KUNJUNGAN TOKO WAJIB SELAMA TOUR BERLANGSUNG (Herb, Giok, Latex, Silk, Bamboo)."
+   ],
+   "exc": [
+    "Biaya dokumen perjalanan seperti paspor, visa, entry permit, dan lain-lain.",
+    "Airport tax International IDR 2.100.000 (dapat berubah sewaktu-waktu).",
+    "Pengeluaran pribadi seperti telepon, room service, laundry, mini bar, tambahan makanan dan minuman serta pengeluaran lainnya.",
+    "Excess baggage (biaya kelebihan barang bawaan di atas 20 kg).",
+    "Biaya bea masuk yang dikenakan oleh bea cukai di Jakarta maupun di negara yang dikunjungi.",
+    "Biaya Single Supplement bagi peserta yang menempati 1 kamar sendiri.",
+    "Travelling bag.",
+    "Tour tambahan (Optional Tour) yang mungkin diadakan selama perjalanan (harga perkiraan).",
+    "Optional Tour: Splendid China + China Folk sebesar RMB 350/pax.",
+    "Optional Tour: Shijingshan Mountain termasuk cable car + dinner + night market sebesar RMB 350/pax.",
+    "Optional Tour: Shenzhen Diwang Building sebesar RMB 180/pax.",
+    "Optional Tour: Pearl River Zhujiang sebesar RMB 250/pax.",
+    "Tips untuk Tour Leader, Lokal Guide & Driver IDR 900.000/pax.",
+    "Menggunakan Visa China GROUP Rp 980.000++/orang (scan passport dan file foto).",
+    "Jika tamu menggunakan apply visa biasa dan atau menggunakan visa yang masih aktif ada surcharge sebesar IDR 480.000/pax.",
+    "Asuransi perjalanan.",
+    "PPN 1.1%."
+   ],
+   "costs": [
+    "DEPARTURE 24 DESEMBER: Adult/Child Twin & Extra Bed IDR 6.990.000/pax.",
+    "DEPARTURE 24 DESEMBER: Child No Bed IDR 6.790.000/pax.",
+    "DEPARTURE 27 DESEMBER: Adult/Child Twin & Extra Bed IDR 7.790.000/pax.",
+    "DEPARTURE 27 DESEMBER: Child No Bed IDR 7.590.000/pax.",
+    "SINGLE SUPPLEMENT: IDR 3.500.000/pax.",
+    "AIRPORT TAX + FUEL SURCHARGE: IDR 2.200.000/pax.",
+    "Airport Tax International pada bagian biaya tidak termasuk tercantum IDR 2.100.000 dan dapat berubah sewaktu-waktu.",
+    "Tips Tour Leader, Lokal Guide & Driver: IDR 900.000/pax.",
+    "Visa China Group: IDR 980.000++/orang.",
+    "Surcharge apabila tamu menggunakan apply visa biasa atau menggunakan visa yang masih aktif: IDR 480.000/pax.",
+    "PPN: 1.1%.",
+    "Deposit sebesar IDR 9.000.000/orang pada saat pendaftaran + biaya visa.",
+    "Uang Muka Pendaftaran tidak dapat dikembalikan (down payment non-refundable).",
+    "Pelunasan paling lambat 25 hari sebelum keberangkatan: pembayaran 100% dari biaya tour.",
+    "Optional Tour Splendid China + China Folk: RMB 350/pax.",
+    "Optional Tour Shijingshan Mountain termasuk cable car + dinner + night market: RMB 350/pax.",
+    "Optional Tour Shenzhen Diwang Building: RMB 180/pax.",
+    "Optional Tour Pearl River Zhujiang: RMB 250/pax.",
+    "Diwang Building pada itinerary merupakan photo stop dan tiket tidak termasuk."
+   ],
+   "start": "jakarta",
+   "unggulan": false,
+   "terms": [
+    "NOTE: Acara Perjalanan dan susunan kota tidak fixed, dapat berubah sewaktu-waktu tanpa pemberitahuan di awal. Akan tetapi tidak mengurangi jumlah malam, tempat wisata dan kota yang dikunjungi.",
+    "Harga berdasarkan 25 Peserta Dewasa + 1 Tour Leader.",
+    "Airport Tax Internasional, Fuel Surcharge, biaya visa dan asuransi perjalanan pribadi dapat berubah sewaktu-waktu, dan akan disesuaikan kepada peserta sebelum keberangkatan.",
+    "Pelunasan tidak dapat menunggu kepastian visa diterima atau tidak.",
+    "Group akan diberangkatkan apabila mencapai jumlah minimum peserta sesuai yang tercantum di bagian harga tersebut di atas.",
+    "Acara perjalanan dapat berubah / diputar berdasarkan kondisi tiap-tiap penerbangan dan hotel di masing-masing kota / negara.",
+    "Apabila dalam periode tour di kota-kota yang dikunjungi sedang berlangsung pameran / konferensi, atau hotel yang ditawarkan sedang penuh, maka akan diganti dengan hotel-hotel lain yang setaraf di kota terdekat.",
+    "No meals on board.",
+    "Harga yang tertera di dalam selling itinerary merupakan untuk WNI (Indonesian Passport Holder) / Indonesian Market.",
+    "Bagasi kabin / hand carry: 1 buah, maksimal 7 kg, ukuran tidak melebihi 20 cm x 30 cm x 40 cm.",
+    "Bagasi check-in maksimal 20 kg, berukuran maksimal 40 cm x 60 cm x 100 cm.",
+    "Apabila terjadi Force Majeure (kondisi di luar kendali seperti kehilangan, kerusakan, gangguan, keterlambatan sarana angkutan/transportasi, bencana alam dan lain-lain) yang dapat memengaruhi acara tour, maka acara akan dirubah dan bersifat non-refundable (tidak dapat dikembalikan).",
+    "Biaya Tour tidak termasuk segala pengeluaran tambahan yang disebabkan oleh Force Majeure.",
+    "Pengunduran diri / pindah tanggal / pindah acara tour sebelum tanggal keberangkatan akan dikenakan biaya pembatalan sebagai berikut:",
+    "Setelah pendaftaran: Uang Muka Pendaftaran (non-refundable).",
+    "30 - 15 hari kalender sebelum tanggal keberangkatan: 50% dari biaya tour.",
+    "14 - 07 hari kalender sebelum tanggal keberangkatan: 75% dari biaya tour.",
+    "06 hari kalender sebelum tanggal keberangkatan: 100% dari biaya tour.",
+    "Dengan membayar uang tanda jadi / uang muka pendaftaran Biaya Tour, Anda dianggap telah memahami dan menerima syarat & kondisi di atas.",
+    "Syarat & Kondisi Tour selengkapnya berlaku sesuai dengan yang tertera di dalam brosur program tour / website.",
+    "PEMBAYARAN TOUR: Deposit sebesar IDR 9.000.000/orang pada saat pendaftaran + biaya visa.",
+    "Uang Muka Pendaftaran tidak dapat dikembalikan (down payment non-refundable).",
+    "Paling lambat 25 hari sebelum keberangkatan: pembayaran 100% dari biaya tour.",
+    "Update brosur: WZ 17 Dec 2026.",
+    "Departure 24 & 27 December - Christmas Holiday.",
+    "Termasuk 5 kunjungan toko wajib selama tour berlangsung: Herb, Giok, Latex, Silk, Bamboo.",
+    "Shopping stops merupakan bagian dari program perjalanan dan peserta diharapkan mengikuti kunjungan toko yang telah ditentukan.",
+    "Biaya optional tour merupakan harga perkiraan dan dapat berubah."
+   ]
   }
  ],
  "galeri": [
