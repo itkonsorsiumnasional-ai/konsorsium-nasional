@@ -1858,6 +1858,170 @@
     "9 hari kalender sebelum tanggal keberangkatan : 100% dari biaya tour ",
     "Dengan membayar uang tanda jadi / uang muka pendaftaran Biaya Tour, Anda dianggap telah memahami dan menerima syarat & kondisi di atas. Syarat & Kondisi Tour selengkapnya berlaku sesuai dengan yang tertera di dalam brosur program tour / website. "
    ]
+  },
+  {
+   "slug": "10d-great-deal-chongqing-jiuzhaigou-bipenggou-siguniang-mountain",
+   "aktif": true,
+   "name": "Great Deal Chongqing Jiuzhaigou Bipenggou Siguniang Mountain",
+   "type": "China",
+   "route": "China",
+   "days": "10D8N",
+   "note": "10D Great Deal China",
+   "img": "galeri/china-s-four-season-scenic-adventure-mxspmumk.jpg",
+   "pdf": "",
+   "price": [
+    {
+     "kota": "Jakarta",
+     "harga": 13380000
+    }
+   ],
+   "jadwal": [
+    {
+     "bulan": "2027-02",
+     "tgl": "14"
+    },
+    {
+     "bulan": "2027-04",
+     "tgl": "09 16 23"
+    },
+    {
+     "bulan": "2027-05",
+     "tgl": "07 14 21 28"
+    },
+    {
+     "bulan": "2027-06",
+     "tgl": "04 11"
+    }
+   ],
+   "it": [
+    {
+     "judul": "JAKARTA - CHENGDU",
+     "makan": "",
+     "isi": "Malam kumpul di bandara untuk bertemu dengan tour leader Anda. Penerbangan menuju ke Chengdu.",
+     "hotel": ""
+    },
+    {
+     "judul": "CHENGDU - CHONGQING",
+     "makan": "Lunch\nDinner",
+     "isi": "Setibanya di Chengdu, Anda akan langsung diantar menuju Chongqing. Setibanya di Chongqing, Anda akan diajak untuk photostop di Liziba LRT yang terkenal karena kereta yang menembus gedung apartemen. Dilanjutkan menuju Danzishi Old Street, Jiefangbei Pedestrian Street yang merupakan salah satu kawasan bisnis tersibuk di China bagian barat. Malam hari Anda akan diajak untuk melihat Hongyadong, yang dahulu dikenal dengan nama Hongya Gate, salah satu gerbang di kota tua Chongqing.",
+     "hotel": "Chongqing Kyriad Hotel atau setara"
+    },
+    {
+     "judul": "CHONGQING",
+     "makan": "Breakfast\nLunch",
+     "isi": "Hari ini, Anda akan diajak untuk fullday tour kota Chongqing, dimulai dengan photo stop di Sujiaba Interchange, dikenal sebagai jembatan ramp perkotaan tertinggi di Tiongkok, struktur ini berdiri dengan ketinggian mencapai 72 meter. Jembatan ini dirancang khusus untuk mengatasi perbedaan ketinggian vertikal sejauh 30 meter antara Jembatan Sungai Yangtze Caiyuanba dan Jalan Haitong, sekaligus menjadi contoh sempurna bagi reputasi Chongqing sebagai Kota Pegunungan Ajaib 8D. Dilanjutkan ke Shibati Traditional Cultural District, Eling Park, yang merupakan ruang terbuka hijau perkotaan yang bersejarah dan menyuguhkan pemandangan panoramik 360 derajat yang tiada duanya ke arah lanskap kota Chongqing yang spektakuler, tepat di titik pertemuan Sungai Yangtze dan Sungai Jialing. Lalu ke Raffles City Chongqing yang terkenal.",
+     "hotel": "Chongqing Kyriad Hotel atau setara"
+    },
+    {
+     "judul": "CHONGQING - CHENGDU - JIUZHAIGOU",
+     "makan": "Breakfast\nLunch\nDinner",
+     "isi": "Perjalanan Anda hari ini dilanjutkan menuju kota Chengdu dengan menggunakan bus, kemudian dari Chengdu dilanjutkan menuju Jiuzhaigou dengan menggunakan kereta cepat (second class seat). Setibanya di Jiuzhaigou, Anda akan diantar menuju hotel untuk bermalam.",
+     "hotel": "Jiuzhaigou New Jiubin Hotel atau setaraf"
+    },
+    {
+     "judul": "JIUZHAIGOU",
+     "makan": "Breakfast\nLunch\nDinner",
+     "isi": "Hari ini, Anda akan diajak fullday tour kota Jiuzhaigou, mengunjungi Jiuzhaigou Scenic Area (termasuk eco friendly bus).",
+     "hotel": "Jiuzhaigou New Jiubin Hotel atau setara"
+    },
+    {
+     "judul": "JIUZHAIGOU - LIXIAN",
+     "makan": "Breakfast\nLunch\nDinner",
+     "isi": "Setelah sarapan pagi, Anda akan diajak mengunjungi Tibetan Village, kemudian Anda akan diantar menuju Lixian. Dalam perjalanan, Anda akan singgah untuk photostop di Songpan Ancient Town (tidak termasuk city wall). Lalu bermalam di Lixian.",
+     "hotel": "Zhuishan Mingjing Hot Spring Hotel atau setaraf"
+    },
+    {
+     "judul": "LIXIAN - BIPENGGOU - SIGUNIANG MOUNTAIN",
+     "makan": "Breakfast\nLunch\nDinner",
+     "isi": "Pagi ini, Anda diajak untuk mengunjungi Bipenggou Scenic Area (termasuk electric cart) yang sangat indah, danau sejernih kaca dilatar belakangi pergunungan. Setelah itu, menuju Siguniang Mountain untuk check in hotel dan bermalam.",
+     "hotel": "Siguniangshan Fushan Hengyang Hotel atau setara"
+    },
+    {
+     "judul": "SIGUNIANG MOUNTAIN - DUJIANGYAN",
+     "makan": "Breakfast\nLunch\nDinner",
+     "isi": "Hari ini, Anda akan diajak ke Shuangqiao Valley Scenic Area di Siguniang Mountain (termasuk ticket shuttle bus). Yang merupakan lembah yang paling berkembang, mudah diakses, dan memiliki pemandangan paling indah di antara tiga lembah utama di Kawasan Pemandangan Gunung Siguniang, kemudian menuju Dujiangyan untuk bermalam. Anda juga dapat melihat keindahan malam hari Nanqiao Bridge dan fenomena Blue Tears yang terkenal.",
+     "hotel": "Dujiangyan Lifeng Hotel / Zhefei Hotel atau setara"
+    },
+    {
+     "judul": "DUJIANGYAN - CHENGDU",
+     "makan": "Breakfast\nLunch",
+     "isi": "Pagi ini Anda akan mengunjungi Yangtianwo Panda Square untuk photostop yang terkenal dengan Icon Panda Raksasa Selfie, lalu menuju Zhongshuge Bookstore. Kemudian Anda dapat menjelajahi Chunxi Road, Taikoo Li dan IFS, sebuah jalan perbelanjaan khusus pejalan kaki di Chengdu, ibu kota provinsi Sichuan. Lebih dari 700 toko dapat ditemukan di sini termasuk pusat perbelanjaan besar, department store, supermarket, kios kaki lima, dan butik, serta kafe modern.",
+     "hotel": "Holiday Inn Chengdu Century City East Wing Hotel atau setaraf"
+    },
+    {
+     "judul": "CHENGDU - JAKARTA",
+     "makan": "Breakfast\nLunch",
+     "isi": "Setelah sarapan pagi dan check out hotel, Anda akan diajak ke Kuanzhai Alleys merupakan kawasan bersejarah yang hidup dan telah berusia 300 tahun, terletak di Distrik Qingyang, Chengdu. Dibangun pada masa Dinasti Qing, sekitar tahun 1718, sebagai area tempat tinggal bagi tentara Manchu, kawasan ini telah berkembang menjadi kawasan pejalan kaki percontohan nasional yang memadukan arsitektur halaman khas Sichuan Barat yang tetap terjaga dengan budaya urban modern yang trendi. Kemudian makan siang dan menuju airport untuk penerbangan kembali ke tanah air. Dengan tibanya Anda di Tanah Air, berakhirlah perjalanan kita. Terimakasih atas partisipasi Anda dan sampai jumpa pada tour berikutnya.",
+     "hotel": ""
+    }
+   ],
+   "inc": [
+    "Ticket pesawat udara pulang pergi kelas ekonomi (non-endorsable, non-refundable & non-reroutable berdasarkan harga group / promosi) dengan pesawat AIR CHINA.",
+    "Penginapan di hotel berdasarkan 2 (dua) orang dalam 1 kamar (twin sharing).",
+    "Acara tour, transportasi dan makan sesuai yang tercantum dalam acara perjalanan. (B - Makan Pagi; L - Makan Siang; D - Makan Malam).",
+    "Berat maksimum sebesar 23 kg untuk 1 bagasi atau sesuai dengan peraturan maskapai penerbangan yang digunakan.",
+    "Berat maksimum 5 kg untuk 1 handbag kecil untuk dibawa ke kabin pesawat atau sesuai dengan peraturan maskapai penerbangan yang digunakan.",
+    "Air Mineral 1 botol per orang per hari.",
+    "Tour Leader dari Indonesia."
+   ],
+   "exc": [
+    "Biaya dokumen perjalanan seperti: paspor, entry permit, dll.",
+    "Airport tax International, fuel surcharge, dan tax lainnya (dapat berubah sewaktu-waktu).",
+    "Pengeluaran pribadi seperti: telepon, room service, laundry, mini bar, tambahan makanan dan minuman serta pengeluaran lainnya.",
+    "Excess baggage (biaya kelebihan barang bawaan di atas 23 kg), biaya bea masuk yang dikenakan oleh bea cukai di Jakarta maupun di negara yang dikunjungi.",
+    "Biaya Single Supplement bagi peserta yang menempati 1 kamar sendiri.",
+    "Travelling bag.",
+    "China Group Visa sebesar IDR 980.000/pax. Group visa dengan ketentuan berangkat dan pulang harus on group, tidak boleh extend.",
+    "MUST USE GROUP VISA. Jika holding visa / apply visa sendiri maka akan ada surcharge sebesar IDR 480.000/pax.",
+    "Persyaratan visa: Scan Passport halaman depan dan softcopy pas foto dengan latar belakang foto warna putih dalam bentuk JPG/JPEG/PDF.",
+    "Penggunaan group visa mempermudah penyelenggara tur dan tamu dalam proses pengurusan visa ke China. Namun, tamu tidak diperbolehkan memisahkan diri dari rangkaian acara tur selama perjalanan berlangsung.",
+    "Tips untuk Tour Leader, Lokal Guide & Driver IDR 1.200.000/pax.",
+    "PPN 1.1%.",
+    "Optional Tour: Two Rivers Night Cruise + Nanbin Road sebesar RMB 340/pax.",
+    "Optional Tour: HotPot Dinner sebesar RMB 340/pax.",
+    "Optional Tour: Tibetan and Qiang Song and Dance Show sebesar RMB 340/pax.",
+    "Optional Tour: BBQ buffet + Night View of Twin Towers sebesar RMB 340/pax.",
+    "Optional Tour: Panda Valley sebesar RMB 150/pax."
+   ],
+   "costs": [
+    "DEPOSIT: IDR 6.000.000/pax disertai copy passport.",
+    "ADDITIONAL TAX & FUEL SURCHARGE: IDR 3.700.000/pax (subject to change).",
+    "CHINA GROUP VISA: IDR 980.000/pax.",
+    "SURCHARGE HOLDING VISA / APPLY VISA SENDIRI: IDR 480.000/pax.",
+    "TIPS TOUR LEADER, LOCAL GUIDE & DRIVER: IDR 1.200.000/pax.",
+    "SINGLE SUPPLEMENT: IDR 3.500.000/pax.",
+    "BIAYA SINGLE SUPPLEMENT LIXIAN: IDR 500.000/orang/malam untuk 1 malam.",
+    "BIAYA SINGLE SUPPLEMENT SIGUNIANG: Mengikuti ketentuan hotel, tidak tersedia triple room / extra bed.",
+    "OPTIONAL TOUR TWO RIVERS NIGHT CRUISE + NANBIN ROAD: RMB 340/pax.",
+    "OPTIONAL TOUR HOTPOT DINNER: RMB 340/pax.",
+    "OPTIONAL TOUR TIBETAN AND QIANG SONG AND DANCE SHOW: RMB 340/pax.",
+    "OPTIONAL TOUR BBQ BUFFET + NIGHT VIEW OF TWIN TOWERS: RMB 340/pax.",
+    "OPTIONAL TOUR PANDA VALLEY: RMB 150/pax.",
+    "PPN: 1.1%."
+   ],
+   "unggulan": false,
+   "start": "jakarta",
+   "terms": [
+    "Harga berdasarkan 24 Peserta Dewasa + 1 Tour Leader.",
+    "Harga yang tertera merupakan harga untuk Indonesian Passport Holder (WNI). Jika ada tamu WNA, harus check kembali ke team operation mengenai harga dan ketentuan lainnya.",
+    "Airport Tax Internasional, Fuel Surcharge, biaya visa dan asuransi perjalanan pribadi dapat berubah sewaktu-waktu, dan akan disesuaikan kepada peserta sebelum keberangkatan.",
+    "Meals on board.",
+    "Para peserta tour diwajibkan mengunjungi toko-toko yang sudah ditentukan di setiap kota. Apabila tidak ingin mengunjungi akan dikenakan biaya tambahan sebesar minimum USD 150 per orang untuk setiap toko. Jadwal Kunjungan Toko Wajib akan menyesuaikan jadwal acara pada saat tour.",
+    "Para peserta tour diwajibkan mengikuti susunan jadwal perjalanan yang sudah ditentukan, tidak boleh jalan sendiri atau memisahkan diri dari rombongan.",
+    "Dalam hal aplikasi visa (jika ada), Peserta bersedia memenuhi kelengkapan persyaratan dokumen sesuai jadwal dan ketentuan dari pihak Kedutaan, dan biaya visa tetap harus dilunasi walaupun visa tidak disetujui oleh pihak Kedutaan.",
+    "Group akan diberangkatkan apabila mencapai jumlah minimum peserta sesuai yang tercantum di bagian harga tersebut di atas.",
+    "Acara perjalanan dapat berubah / diputar berdasarkan kondisi tiap-tiap penerbangan dan hotel di masing-masing kota / negara. Apabila dalam periode tour di kota-kota yang dikunjungi sedang berlangsung pameran / konferensi, atau hotel yang ditawarkan sedang penuh, maka akan diganti dengan hotel-hotel lain yang setaraf di kota terdekat.",
+    "Apabila terjadi Force Majeur (kondisi di luar kendali seperti kehilangan, kerusakan, gangguan, keterlambatan sarana angkutan/transportasi, bencana alam dll) yang dapat memengaruhi acara tour, maka acara akan dirubah dan bersifat non-refundable (tidak dapat dikembalikan). Biaya Tour tidak termasuk segala pengeluaran tambahan yang disebabkan oleh Force Majeur.",
+    "Pengunduran diri / pindah tanggal / pindah acara tour sebelum tanggal keberangkatan akan dikenakan biaya pembatalan sebagai berikut:",
+    "Setelah pendaftaran: Uang Muka Pendaftaran (non-refundable).",
+    "20 - 10 hari kalender sebelum tanggal keberangkatan: 75% dari biaya tour.",
+    "9 hari kalender sebelum tanggal keberangkatan: 100% dari biaya tour.",
+    "Dengan membayar uang tanda jadi / uang muka pendaftaran Biaya Tour, Anda dianggap telah memahami dan menerima syarat & kondisi di atas. Syarat & Kondisi Tour selengkapnya berlaku sesuai dengan yang tertera di dalam brosur program tour / website.",
+    "Biaya tour tidak dapat dikembalikan jika ada pembatalan dari pihak tamu.",
+    "Acara perjalanan, Harga Tour / Visa / Apt Tax & YQ serta flight detail dapat berubah sewaktu-waktu tanpa pemberitahuan lebih lanjut.",
+    "Susunan acara dapat berubah sewaktu-waktu disesuaikan dengan kondisi dan waktu setempat.",
+    "Produk ini tidak bisa extend."
+   ]
   }
  ],
  "galeri": [
