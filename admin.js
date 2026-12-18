@@ -110,6 +110,20 @@ const field=(label,path,o={})=>{
   if(o.text)return `<label>${label}<textarea data-b="${path}" rows="${o.rows||3}">${esc(v)}</textarea></label>`;
   return `<label>${label}<input data-b="${path}" value="${esc(v)}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.num?'inputmode="numeric" data-num':""}></label>`;
 };
+
+/* caption otomatis untuk dokumentasi: dari nama file dan tanggal foto */
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const tglID=dt=>`${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}`;
+async function autoCap(file){
+  const nm=file.name.replace(/\.[^.]+$/,"");let dt=null;
+  let m=nm.match(/(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])/);if(m)dt=new Date(+m[1],+m[2]-1,+m[3]);
+  if(!dt){try{const s=await file.slice(0,131072).arrayBuffer();const t=new TextDecoder("latin1").decode(s);const e=t.match(/(20\d{2}):(0[1-9]|1[0-2]):(0[1-9]|[12]\d|3[01]) \d\d:\d\d:\d\d/);if(e)dt=new Date(+e[1],+e[2]-1,+e[3])}catch(_){}}
+  if(!dt&&file.lastModified)dt=new Date(file.lastModified);
+  let t=nm.replace(/(20\d{2})[-_.]?\d{2}[-_.]?\d{2}/g," ").replace(/\b(at|jam)\s+\d{1,2}[.:]\d{2}([.:]\d{2})?/gi," ").replace(/[_\-.()]+/g," ").replace(/\b(IMG|DSC|DSCN|PXL|MVIMG|WA|PHOTO|WhatsApp Image|WhatsApp|Screenshot|Image|Foto|Copy|salinan)\b/gi," ").replace(/\b\d{3,}\b/g," ").replace(/\s+/g," ").trim();
+  if(!/[A-Za-z]{3}/.test(t))t="Dokumentasi keberangkatan";
+  t=t.replace(/\b([a-z])/g,c=>c.toUpperCase());
+  return{judul:t,ket:dt?"Dokumentasi · "+tglID(dt):"Dokumentasi"};
+}
 const imgField=(label,path,folder)=>{
   const v=get(path)||"";
   return `<label>${label}</label><div>${v?`<img class="prev" src="${esc(PREV[v]||v)}" alt="">`:`<p class="muted">Belum ada foto.</p>`}
@@ -233,7 +247,7 @@ function viewGaleri(){
   <div class="grid2">${field("Judul",`galeri.${i}.judul`)}${field("Keterangan",`galeri.${i}.ket`)}</div>${imgField("Foto",`galeri.${i}.img`,"galeri")}</div>`).join("");
 }
 function viewDok(){
-  return `<div class="hint">Foto di sini tampil di halaman <b>Dokumentasi</b>. Bisa diperbesar saat diklik. Pakai foto landscape.</div><div style="margin-bottom:14px"><button class="btn" data-act="dok-add">+ Tambah foto</button></div>`+
+  return `<div class="hint">Foto di sini tampil di halaman <b>Dokumentasi</b>. Bisa diperbesar saat diklik. Pakai foto landscape.</div><div style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="dok-add">+ Tambah foto</button><label class="btn out" style="cursor:pointer;margin:0">+ Unggah banyak foto sekaligus<input type="file" id="dok-multi" accept="image/*" multiple hidden></label></div><p class="muted" style="margin:-4px 0 14px">Judul dan keterangan terisi otomatis dari nama file dan tanggal foto. Bisa diubah kapan saja.</p>`+
   C.dokumentasi.map((g,i)=>`<div class="card"><div class="bar" style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Foto ${i+1}</b><span class="acts"><button class="btn out sm" data-act="dok-up" data-i="${i}">↑</button> <button class="btn out sm" data-act="dok-down" data-i="${i}">↓</button> <button class="btn red sm" data-act="dok-del" data-i="${i}">Hapus</button></span></div>
   <div class="grid2">${field("Judul",`dokumentasi.${i}.judul`)}${field("Keterangan (lokasi, tanggal)",`dokumentasi.${i}.ket`)}</div>${imgField("Foto",`dokumentasi.${i}.img`,"galeri")}</div>`).join("");
 }
@@ -270,9 +284,17 @@ document.addEventListener("change",async e=>{
   const el=e.target;
   if(el.id=="cp-it"&&el.value!==""){if(confirm("Itinerary paket ini akan diganti dengan salinan. Lanjut?")){C.packages[pi].it=JSON.parse(JSON.stringify(C.packages[+el.value].it));mark();render(1)}else el.value="";return}
   if(el.id=="cp-jad"&&el.value!==""){if(confirm("Jadwal paket ini akan diganti dengan salinan. Lanjut?")){C.packages[pi].jadwal=JSON.parse(JSON.stringify(C.packages[+el.value].jadwal));mark();render(1)}else el.value="";return}
+  if(el.id=="dok-multi"&&el.files.length){
+    const fs=[...el.files];el.disabled=true;let n=0;
+    for(const f of fs){toast(`Mengunggah foto ${n+1} dari ${fs.length}...`);
+      try{const path=await upload(f,"galeri");const c=await autoCap(f);C.dokumentasi.unshift({img:path,judul:c.judul,ket:c.ket});n++}
+      catch(x){toast(x.status==403||x.status==401?"Token tidak punya izin menulis.":"Gagal mengunggah "+f.name+" ("+x.message+").",true);break}}
+    mark();render(1);if(n)toast(n+" foto terunggah lengkap dengan judul dan keterangan otomatis. Klik Simpan perubahan.");return}
   if(el.dataset.up&&el.files[0]){
     el.disabled=true;toast("Mengunggah file...");
-    try{const path=await upload(el.files[0],el.dataset.folder);set(el.dataset.up,path);toast("File terunggah. Klik Simpan perubahan untuk memasangnya.");render(1)}
+    try{const path=await upload(el.files[0],el.dataset.folder);set(el.dataset.up,path);
+      const dm=el.dataset.up.match(/^dokumentasi\.(\d+)\.img$/);if(dm){const g=C.dokumentasi[+dm[1]],c=await autoCap(el.files[0]);if(!g.judul||g.judul=="Foto baru")g.judul=c.judul;if(!g.ket)g.ket=c.ket}
+toast("File terunggah. Klik Simpan perubahan untuk memasangnya.");render(1)}
     catch(x){toast(x.status==403||x.status==401?"Token tidak punya izin menulis.":"Gagal mengunggah ("+x.message+").",true);el.disabled=false}
   }
 });
