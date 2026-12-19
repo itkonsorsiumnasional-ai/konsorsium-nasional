@@ -248,3 +248,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .stb{display:inline-block;font-size:12px;font-weight:700;color:#0b5a3a;background:#e2f5ea;border-radius:999px;padding:4px 10px;margin:2px 0 6px}
 .stb.jkt{color:#8a5a00;background:#fdf0cf}
+
+/* tab bar bawah (HP) */
+#tabbar{display:none}
+@media(max-width:860px){
+ header #mn,header #mt,header .hcta{display:none!important}
+ header .nav{min-height:64px}
+ #tabbar{display:flex;box-sizing:border-box;width:auto;padding-bottom:6px;gap:2px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:6px;box-shadow:0 10px 30px rgba(11,36,71,.25)}
+ #tabbar a{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:18px;color:#5b6b85;font-size:10.5px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+ #tabbar a svg{width:22px;height:22px}
+ #tabbar a.on{background:var(--navy);color:#fff}
+ #tabbar a.on svg{color:var(--gold)}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ body .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){#tabbar a{font-size:9.5px}}
