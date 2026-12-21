@@ -170,4 +170,25 @@ if($("#dok")){
 
 function destOf(p){const t=String(p.type||"").trim();return t?[t]:[]}
 
+if($("#kform")){const E=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+ const ik=(d)=>`<span class="kib"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+ const K=SITE.kantor||[],rows=[];
+ K.forEach(k=>rows.push([ik('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>').replace('class="kib"','class="kib r"'),E(k.jenis||"Alamat Kantor"),`<b>${E(k.nama)}</b><br>${E(k.alamat).replace(/\n/g,"<br>")}`]));
+ const tels=K.filter(k=>k.telp);if(tels.length)rows.push([ik('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>').replace('class="kib"','class="kib y"'),"Telepon",tels.map(k=>`<a href="tel:${E(k.telp).replace(/[^\d+]/g,"")}">${E(k.telp)}</a>${tels.length>1?` <small>(${E(k.jenis||k.nama)})</small>`:""}`).join("<br>")]);
+ rows.push([ik('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z"/>').replace('class="kib"','class="kib g"'),"WhatsApp (Fast Response)",`<a href="${wa("Halo Konsorsium Nasional")}" target="_blank" rel="noopener">${E(SITE.waDisplay)}</a>`]);
+ if(SITE.email)rows.push([ik('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>').replace('class="kib"','class="kib b"'),"Email",`<a href="mailto:${E(SITE.email)}">${E(SITE.email)}</a>`]);
+ rows.push([ik('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>').replace('class="kib"','class="kib p"'),"Website",`<a href="https://${E(SITE.domain).replace(/^https?:\/\//,"")}" target="_blank" rel="noopener">${E(SITE.domain)}</a>`]);
+ $("#k-info").innerHTML=rows.map(r=>`<li>${r[0]}<div><strong>${r[1]}</strong><span>${r[2]}</span></div></li>`).join("");
+ $("#k-wa").href=wa("Halo Konsorsium Nasional, saya ingin bertanya.");
+ $("#kform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=n=>(f.get(n)||"").toString().trim();
+  const m=`Halo Konsorsium Nasional, saya ingin menghubungi.\nNama: ${g("Nama")}\nNo. WhatsApp: ${g("WhatsApp")}${g("Email")?"\nEmail: "+g("Email"):""}\nKeperluan: ${g("Keperluan")}\nPesan: ${g("Pesan")}`;
+  window.open(wa(m),"_blank","noopener")};
+ const mp=k=>{const q=encodeURIComponent(k.peta||k.alamat);return `<iframe loading="lazy" title="Peta ${E(k.nama)}" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&output=embed&z=16"></iframe><a class="kopen" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Buka di Google Maps</a>`};
+ const tabs=$("#k-tabs"),show=i=>{$("#k-map").innerHTML=K[i]?mp(K[i]):"";[...tabs.children].forEach((b,j)=>b.classList.toggle("on",j==i))};
+ tabs.innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}">${E(k.jenis||k.nama)}</button>`).join("");
+ tabs.onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)};show(0);if(K.length<2)tabs.hidden=true;
+ const J=(SITE.jam&&SITE.jam.length?SITE.jam:[{hari:"Senin - Jumat",jam:"09.00 - 17.00 WIB"},{hari:"Sabtu",jam:"09.00 - 15.00 WIB"},{hari:"Minggu & Hari Libur",jam:"Tutup"}]);
+ $("#k-jam").innerHTML=J.filter(x=>x.hari).map(x=>`<tr><td>${E(x.hari)}</td><td>${E(x.jam)}</td></tr>`).join("");
+}
+
 (()=>{const s=document.createElement("script");s.src="fx.js";document.body.appendChild(s)})();
