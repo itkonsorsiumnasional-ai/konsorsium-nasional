@@ -112,6 +112,8 @@ const field=(label,path,o={})=>{
 };
 
 /* caption otomatis untuk dokumentasi: dari nama file dan tanggal foto */
+let DOKTRIP="";
+const tripList=()=>[...new Set((C.dokumentasi||[]).map(g=>(g.trip||"").trim()).filter(Boolean))];
 const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const tglID=dt=>`${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}`;
 async function autoCap(file){
@@ -249,9 +251,9 @@ function viewGaleri(){
   <div class="grid2">${field("Judul",`galeri.${i}.judul`)}${field("Keterangan",`galeri.${i}.ket`)}</div>${imgField("Foto",`galeri.${i}.img`,"galeri")}</div>`).join("");
 }
 function viewDok(){
-  return `<div class="hint">Foto di sini tampil di halaman <b>Dokumentasi</b>. Bisa diperbesar saat diklik. Pakai foto landscape.</div><div style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="dok-add">+ Tambah foto</button><label class="btn out" style="cursor:pointer;margin:0">+ Unggah banyak foto sekaligus<input type="file" id="dok-multi" accept="image/*" multiple hidden></label></div><p class="muted" style="margin:-4px 0 14px">Judul dan keterangan terisi otomatis dari nama file dan tanggal foto. Bisa diubah kapan saja.</p>`+
+  return `<div class="hint">Foto di sini tampil di halaman <b>Dokumentasi</b>. Bisa diperbesar saat diklik. Pakai foto landscape.</div><div style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-act="dok-add">+ Tambah foto</button><label class="btn out" style="cursor:pointer;margin:0">+ Unggah banyak foto sekaligus<input type="file" id="dok-multi" accept="image/*" multiple hidden></label></div><div class="card"><h2>Folder trip</h2><p class="muted" style="margin-bottom:8px">Isi nama trip dulu, lalu foto yang kamu tambah atau unggah akan masuk ke folder trip itu. Di halaman Dokumentasi, pengunjung melihat folder per trip.</p><label>Trip / folder untuk foto berikutnya<input id="dok-trip" value="${esc(DOKTRIP)}" placeholder="Contoh: Tour 3 Negara 16 Des 2026" list="trip-list" autocomplete="off"></label><datalist id="trip-list">${tripList().map(t=>`<option value="${esc(t)}">`).join("")}</datalist>${tripList().length?`<div class="chips">${tripList().map(t=>`<button type="button" class="chip" data-act="trip-set" data-v="${esc(t)}">${esc(t)} (${C.dokumentasi.filter(g=>(g.trip||"").trim()==t).length})</button>`).join("")}</div>`:""}</div><p class="muted" style="margin:-4px 0 14px">Judul dan keterangan terisi otomatis dari nama file dan tanggal foto. Bisa diubah kapan saja.</p>`+
   C.dokumentasi.map((g,i)=>`<div class="card"><div class="bar" style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Foto ${i+1}</b><span class="acts"><button class="btn out sm" data-act="dok-up" data-i="${i}">↑</button> <button class="btn out sm" data-act="dok-down" data-i="${i}">↓</button> <button class="btn red sm" data-act="dok-del" data-i="${i}">Hapus</button></span></div>
-  <div class="grid2">${field("Judul",`dokumentasi.${i}.judul`)}${field("Keterangan (lokasi, tanggal)",`dokumentasi.${i}.ket`)}</div>${imgField("Foto",`dokumentasi.${i}.img`,"galeri")}</div>`).join("");
+  <div class="grid2">${field("Judul",`dokumentasi.${i}.judul`)}${field("Keterangan (lokasi, tanggal)",`dokumentasi.${i}.ket`)}</div><label>Trip / folder<input data-b="dokumentasi.${i}.trip" value="${esc(g.trip||"")}" placeholder="Kosong = masuk folder Lainnya" list="trip-list" autocomplete="off"></label>${imgField("Foto",`dokumentasi.${i}.img`,"galeri")}</div>`).join("");
 }
 function viewMateri(){
   return `<div class="hint">File di sini tampil di halaman <b>Info Product</b> sebagai tombol download untuk agent. Boleh gambar (flyer) atau PDF.</div><div style="margin-bottom:14px"><button class="btn" data-act="fly-add">+ Tambah materi</button></div>`+
@@ -282,6 +284,7 @@ function render(keepScroll){
 
 /* ---------- interaksi ---------- */
 document.addEventListener("input",e=>{
+  if(e.target.id=="dok-trip"){DOKTRIP=e.target.value;return}
   const el=e.target.closest("[data-b]");if(!el)return;
   let v;if(el.type=="checkbox")v=el.checked;else if(el.hasAttribute("data-lines"))v=el.value.split("\n");else if(el.hasAttribute("data-num"))v=+el.value.replace(/\D/g,"")||0;else v=el.value;
   set(el.dataset.b,v);
@@ -293,7 +296,7 @@ document.addEventListener("change",async e=>{
   if(el.id=="dok-multi"&&el.files.length){
     const fs=[...el.files];el.disabled=true;let n=0;
     for(const f of fs){toast(`Mengunggah foto ${n+1} dari ${fs.length}...`);
-      try{const path=await upload(f,"galeri");const c=await autoCap(f);C.dokumentasi.unshift({img:path,judul:c.judul,ket:c.ket});n++}
+      try{const path=await upload(f,"galeri");const c=await autoCap(f);C.dokumentasi.unshift({img:path,judul:c.judul,ket:c.ket,trip:DOKTRIP});n++}
       catch(x){toast(x.status==403||x.status==401?"Token tidak punya izin menulis.":"Gagal mengunggah "+f.name+" ("+x.message+").",true);break}}
     mark();render(1);if(n)toast(n+" foto terunggah lengkap dengan judul dan keterangan otomatis. Klik Simpan perubahan.");return}
   if(el.dataset.up&&el.files[0]){
@@ -341,6 +344,7 @@ document.addEventListener("click",e=>{
       pk.forEach(r=>{const d=r.data;let s=d.slug||(d.name||"paket").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");while(C.packages.some(q=>q.slug==s))s+="-"+Math.random().toString(36).slice(2,5);
         C.packages.push({slug:s,aktif:true,name:"",type:"3 Negara",route:"",days:"",note:"",img:"",pdf:"",price:[],jadwal:[],it:[],inc:[],exc:[],costs:[],...d,slug:s})});
       mark();render(1);toast(pk.length+" paket ditambahkan. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON tidak valid: "+e.message,1)}return}
+    case"trip-set":DOKTRIP=b.dataset.v;{const t=$("#dok-trip");if(t)t.value=DOKTRIP}toast("Foto berikutnya masuk ke folder: "+DOKTRIP);return;
     case"type-set":C.packages[pi].type=b.dataset.t;mark();render(1);return;
     case"terms-fill":if(!(C.packages[pi].terms||[]).length||ok("Ganti syarat paket ini dengan syarat umum?")){C.packages[pi].terms=[...(C.terms||[])];mark();render(1);toast("Syarat umum disalin. Ubah sesuai program ini lalu Simpan.")}return;
     case"json-copy":copyText($("#js-all").value);return;
@@ -350,7 +354,7 @@ document.addEventListener("click",e=>{
     case"json-apply":{try{const o=JSON.parse($("#js-all").value);if(!o||!o.site||!Array.isArray(o.packages))throw new Error("Harus punya bagian site dan packages");
       if(!ok("Ganti SELURUH data website dengan JSON ini ("+o.packages.length+" paket)? Perubahan baru tersimpan setelah klik Simpan."))return;
       for(const k of Object.keys(C))delete C[k];Object.assign(C,o);C.packages.forEach(p=>{p.price=p.price||[];p.jadwal=p.jadwal||[];p.it=p.it||[]});C.galeri=C.galeri||[];C.dokumentasi=C.dokumentasi||[];C.flyers=C.flyers||[];C.terms=C.terms||[];pi=null;mark();render(1);toast("JSON diterapkan. Klik Simpan untuk menyimpan ke website.")}catch(e){toast("JSON tidak valid: "+e.message,1)}return}
-    case"dok-add":C.dokumentasi.unshift({img:"",judul:"Foto baru",ket:""});mark();render(1);return;
+    case"dok-add":C.dokumentasi.unshift({img:"",judul:"Foto baru",ket:"",trip:DOKTRIP});mark();render(1);return;
     case"dok-del":if(ok("Hapus foto ini?")){C.dokumentasi.splice(i,1);mark();render(1)}return;
     case"dok-up":mv(C.dokumentasi,i,-1);mark();render(1);return;
     case"dok-down":mv(C.dokumentasi,i,1);mark();render(1);return;
