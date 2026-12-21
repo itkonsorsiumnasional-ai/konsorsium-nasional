@@ -155,14 +155,32 @@ if(fc&&list.length){const r=document.createElement("div");r.className="fsoc";r.i
 /* halaman dokumentasi */
 if($("#dok")){
  const E=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
- const L=(window.DOKUM||[]).filter(d=>d.img);
- $("#dok").innerHTML=L.length?L.map((d,i)=>`<button type="button" class="dk" data-i="${i}" aria-label="Perbesar foto ${E(d.judul)}"><img src="${E(d.img)}" alt="${E(d.judul)}" loading="lazy"><span><b>${E(d.judul)}</b>${d.ket?`<small>${E(d.ket)}</small>`:""}</span></button>`).join(""):`<p class="empty">Dokumentasi segera hadir.</p>`;
- let cur=0;const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
+ const ALL=(window.DOKUM||[]).filter(d=>d.img),LAIN="Lainnya",tr=d=>(d.trip||"").trim()||LAIN;
+ const trips=[...new Set(ALL.map(tr))].sort((a,b)=>(a==LAIN)-(b==LAIN)),hasTrip=ALL.some(d=>(d.trip||"").trim());
+ let list=ALL,cur=0,open=null,flat=false;
+ const bar=document.createElement("div");bar.id="dokbar";$("#dok").before(bar);
+ const draw=()=>{
+  const g=$("#dok");
+  if(!ALL.length){bar.innerHTML="";g.className="dok";g.innerHTML=`<p class="empty">Dokumentasi segera hadir.</p>`;return}
+  if(!hasTrip||flat||open){
+   list=open?ALL.filter(d=>tr(d)==open):ALL;
+   bar.innerHTML=hasTrip?`<div class="dcrumb"><button type="button" data-t="">&larr; Semua folder trip</button>${open?`<b>${E(open)}</b><span>${list.length} foto</span>`:`<b>Semua foto</b><span>${list.length} foto</span>`}</div><div class="dchips">${trips.map(t=>`<button type="button" class="${open==t?"on":""}" data-t="${E(t)}">${E(t)}</button>`).join("")}</div>`:"";
+   g.className="dok";
+   g.innerHTML=list.map((d,i)=>`<button type="button" class="dk" data-i="${i}" aria-label="Perbesar foto ${E(d.judul)}"><img src="${E(d.img)}" alt="${E(d.judul)}" loading="lazy"><span><b>${E(d.judul)}</b>${d.ket?`<small>${E(d.ket)}</small>`:""}</span></button>`).join("");
+  }else{
+   bar.innerHTML=`<p class="dhint">Pilih folder trip untuk melihat dokumentasinya. <button type="button" class="dall" data-all="1">Lihat semua foto</button></p>`;
+   g.className="dfolders";
+   g.innerHTML=trips.map(t=>{const f=ALL.filter(d=>tr(d)==t);return `<button type="button" class="fold" data-t="${E(t)}"><span class="fcov"><img src="${E(f[0].img)}" alt="" loading="lazy"></span><span class="ftx"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>${E(t)}</b><small>${f.length} foto</small></span></button>`}).join("");
+  }
+ };
+ draw();
+ bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){flat=true;open=null}else{flat=false;open=b.dataset.t||null}draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"})};
+ const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
  lb.innerHTML=`<button class="lb-x" aria-label="Tutup">×</button><button class="lb-p" aria-label="Sebelumnya">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Berikutnya">›</button>`;
  document.body.appendChild(lb);
- const show=i=>{cur=(i+L.length)%L.length;const d=L[cur];lb.querySelector("img").src=d.img;lb.querySelector("img").alt=d.judul||"";lb.querySelector("figcaption").textContent=[d.judul,d.ket].filter(Boolean).join(" · ");lb.hidden=false;document.body.style.overflow="hidden"};
+ const show=i=>{cur=(i+list.length)%list.length;const d=list[cur];lb.querySelector("img").src=d.img;lb.querySelector("img").alt=d.judul||"";lb.querySelector("figcaption").textContent=[d.judul,d.ket].filter(Boolean).join(" · ");lb.hidden=false;document.body.style.overflow="hidden"};
  const close=()=>{lb.hidden=true;document.body.style.overflow=""};
- $("#dok").onclick=e=>{const b=e.target.closest(".dk");if(b)show(+b.dataset.i)};
+ $("#dok").onclick=e=>{const f=e.target.closest(".fold");if(f){open=f.dataset.t;draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"});return}const b=e.target.closest(".dk");if(b)show(+b.dataset.i)};
  lb.querySelector(".lb-x").onclick=close;lb.querySelector(".lb-p").onclick=()=>show(cur-1);lb.querySelector(".lb-n").onclick=()=>show(cur+1);
  lb.onclick=e=>{if(e.target===lb)close()};
  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
