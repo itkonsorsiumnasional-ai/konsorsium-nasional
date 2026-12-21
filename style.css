@@ -304,3 +304,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:560px){.kform{grid-template-columns:1fr}.kcard{padding:20px}.kwa{width:100%;text-align:center}}
 .kfh{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}.kfh svg{flex:none;margin-top:2px}.kfh .kh2{margin:0 0 8px}.kfh p{margin:0;color:#44546f;font-size:14px}
 .kjam td:last-child{white-space:nowrap}.kjam td:first-child{padding-right:10px}
+
+/* dokumentasi per trip (folder) */
+.dfolders{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:18px 0 40px}
+.fold{all:unset;box-sizing:border-box;display:block;cursor:pointer;position:relative;padding-top:12px}
+.fold::before,.fold::after{content:"";position:absolute;left:14px;right:14px;top:0;height:20px;border-radius:14px 14px 0 0;background:#c9d7ec}.fold::after{left:7px;right:7px;top:6px;background:#aebfdc}
+.fcov{position:relative;z-index:1;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0b2447;box-shadow:0 10px 26px rgba(11,36,71,.18)}
+.fcov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.fold:hover .fcov img{transform:scale(1.07)}
+.fcov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,15,35,.82))}
+.ftx{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;color:#fff}
+.ftx svg{color:var(--gold);grid-row:1/3}.ftx b{font-size:16px;line-height:1.25}.ftx small{opacity:.85;font-size:13px}
+.fold:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:16px}
+.dhint{margin:18px 0 0;color:#44546f}.dall{all:unset;cursor:pointer;color:var(--navy);font-weight:800;text-decoration:underline}
+.dcrumb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.dcrumb button{all:unset;cursor:pointer;font-weight:800;color:var(--navy);background:#fff;border:1.5px solid #cfdaec;border-radius:999px;padding:8px 14px}.dcrumb b{font-size:20px;color:var(--navy)}.dcrumb span{color:#44546f}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dchips button{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:#33415c;background:#fff;border:1.5px solid #cfdaec;border-radius:999px;padding:7px 14px}.dchips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
