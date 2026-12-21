@@ -40,7 +40,26 @@
    "tiktok": "https://www.tiktok.com/@konsorsiumnasionall?lang=id-ID",
    "threads": "https://www.threads.com/@konsorsiumnasional_official",
    "facebook": "https://web.facebook.com/profile.php?id=100088644983474&_rdc=1&_rdr#"
-  }
+  },
+  "jam": [
+   {
+    "hari": "Senin - Jumat",
+    "jam": "09.00 - 17.00 WIB"
+   },
+   {
+    "hari": "Sabtu",
+    "jam": "09.00 - 15.00 WIB"
+   },
+   {
+    "hari": "Minggu & Hari Libur",
+    "jam": "Tutup"
+   },
+   {
+    "hari": "",
+    "jam": ""
+   }
+  ],
+  "email": "konsorsiumnasionalofficial@gmail.com"
  },
  "home": {
   "heroA": "Program Tour 2 & 3 Negara Asia ",
