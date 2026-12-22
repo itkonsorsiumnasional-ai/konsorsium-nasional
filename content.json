@@ -98,15 +98,18 @@
    "price": [
     {
      "kota": "Medan",
-     "harga": 5950000
+     "harga": 5950000,
+     "coret": 0
     },
     {
      "kota": "Jakarta",
-     "harga": 6690000
+     "harga": 6690000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 6990000
+     "harga": 6990000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -247,15 +250,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 11950000
+     "harga": 11950000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 13490000
+     "harga": 13490000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 10290000
+     "harga": 10290000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -395,15 +401,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 6290000
+     "harga": 6290000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 6490000
+     "harga": 6490000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 5690000
+     "harga": 5690000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -523,15 +532,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 6490000
+     "harga": 6490000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 6890000
+     "harga": 6890000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 5890000
+     "harga": 5890000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -657,15 +669,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 6450000
+     "harga": 6450000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 8790000
+     "harga": 8790000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 5250000
+     "harga": 5250000,
+     "coret": 0
     }
    ],
    "jadwal": [],
@@ -740,15 +755,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 6750000
+     "harga": 6750000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 9190000
+     "harga": 9190000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 5450000
+     "harga": 5450000,
+     "coret": 0
     }
    ],
    "jadwal": [],
@@ -821,15 +839,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 7850000
+     "harga": 7850000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 9890000
+     "harga": 9890000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 6390000
+     "harga": 6390000,
+     "coret": 0
     }
    ],
    "jadwal": [],
@@ -913,15 +934,18 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 7650000
+     "harga": 7650000,
+     "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 9790000
+     "harga": 9790000,
+     "coret": 0
     },
     {
      "kota": "Medan",
-     "harga": 6290000
+     "harga": 6290000,
+     "coret": 0
     }
    ],
    "jadwal": [],
@@ -998,7 +1022,8 @@
    "price": [
     {
      "kota": "Start Jakarta",
-     "harga": 9990000
+     "harga": 9990000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1154,7 +1179,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 12490000
+     "harga": 12490000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1308,7 +1334,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 7980000
+     "harga": 7980000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1434,7 +1461,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 10990000
+     "harga": 10990000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1533,7 +1561,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 17990000
+     "harga": 17990000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1642,7 +1671,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 5890000
+     "harga": 5890000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1772,7 +1802,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 8690000
+     "harga": 8690000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -1899,7 +1930,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 13380000
+     "harga": 13380000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -2063,11 +2095,13 @@
    "price": [
     {
      "kota": "Jakarta - Adult/Child Twin Share / Child Extra Bed",
-     "harga": 15900000
+     "harga": 15900000,
+     "coret": 0
     },
     {
      "kota": "Jakarta - Child No Bed",
-     "harga": 13965000
+     "harga": 13965000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -2220,7 +2254,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 9999000
+     "harga": 9999000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -2419,11 +2454,13 @@
    "price": [
     {
      "kota": "Jakarta - Departure 24 Desember",
-     "harga": 6990000
+     "harga": 6990000,
+     "coret": 0
     },
     {
      "kota": "Jakarta - Departure 27 Desember",
-     "harga": 7790000
+     "harga": 7790000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -2578,7 +2615,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 4990000
+     "harga": 4990000,
+     "coret": 0
     }
    ],
    "jadwal": [
@@ -3041,7 +3079,8 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 14400000
+     "harga": 13900000,
+     "coret": 14900000
     }
    ],
    "jadwal": [
