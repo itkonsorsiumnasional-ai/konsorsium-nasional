@@ -78,7 +78,7 @@ function clean(){
     p.slug=slug(p.slug||p.name);
     if(slugs.has(p.slug))return `Alamat paket "${p.slug}" dipakai dua kali.`;slugs.add(p.slug);
     for(const k of ["inc","exc","costs"])p[k]=(p[k]||[]).map(x=>x.trim()).filter(Boolean);
-    p.price=(p.price||[]).filter(x=>x.kota.trim()).map(x=>({kota:x.kota.trim(),harga:+x.harga||0}));
+    p.price=(p.price||[]).filter(x=>x.kota.trim()).map(x=>({kota:x.kota.trim(),harga:+x.harga||0,coret:+x.coret||0}));
     p.jadwal=(p.jadwal||[]).filter(j=>j.bulan);
   }
   C.terms=C.terms.map(x=>x.trim()).filter(Boolean);
@@ -176,19 +176,19 @@ function itDays(d){
 }
 function normIt(raw){return itDays(JSON.parse(raw))}
 /* Baca satu paket dari JSON dengan banyak kemungkinan nama kolom. Mengembalikan {data, rep (yang terbaca), unk (tidak dikenali)} */
-const ALIAS={name:["name","nama","title","judul","paket","nama_paket","namaPaket"],slug:["slug","id","alamat","url"],type:["type","jenis","tipe","kategori"],start:["start","berangkat_dari","berangkatDari","kota_berangkat","asal"],route:["route","rute","tujuan","destinasi"],days:["days","durasi","lama","hari_malam","duration"],note:["note","catatan","keunggulan","highlight","ket","keterangan"],img:["img","foto","gambar","image","photo"],pdf:["pdf","file_pdf","itinerary_pdf"],price:["price","prices","harga","tarif"],jadwal:["jadwal","schedule","sched","keberangkatan","tanggal"],it:["it","itinerary","itinerari","hari","rundown","program","jadwal_harian"],inc:["inc","include","includes","termasuk","fasilitas","harga_termasuk","harga_sudah_termasuk","sudah_termasuk"],exc:["exc","exclude","excludes","tidak_termasuk","tidakTermasuk","tidak termasuk","belum_termasuk","harga_belum_termasuk"],costs:["costs","biaya","dp","biaya_lain","syarat_biaya"],terms:["terms","syarat","syarat_ketentuan","syaratKetentuan","syarat_dan_ketentuan","syarat dan ketentuan","persyaratan","ketentuan","informasi","informasi_persyaratan","syarat_pemesanan","tnc","s&k"],aktif:["aktif","active","tampil"],unggulan:["unggulan","featured","favorit"]};
+const ALIAS={name:["name","nama","title","judul","paket","nama_paket","namaPaket"],slug:["slug","id","alamat","url"],type:["type","jenis","tipe","kategori"],promo:["promo","label_promo","labelPromo","promosi"],start:["start","berangkat_dari","berangkatDari","kota_berangkat","asal"],route:["route","rute","tujuan","destinasi"],days:["days","durasi","lama","hari_malam","duration"],note:["note","catatan","keunggulan","highlight","ket","keterangan"],img:["img","foto","gambar","image","photo"],pdf:["pdf","file_pdf","itinerary_pdf"],price:["price","prices","harga","tarif"],jadwal:["jadwal","schedule","sched","keberangkatan","tanggal"],it:["it","itinerary","itinerari","hari","rundown","program","jadwal_harian"],inc:["inc","include","includes","termasuk","fasilitas","harga_termasuk","harga_sudah_termasuk","sudah_termasuk"],exc:["exc","exclude","excludes","tidak_termasuk","tidakTermasuk","tidak termasuk","belum_termasuk","harga_belum_termasuk"],costs:["costs","biaya","dp","biaya_lain","syarat_biaya"],terms:["terms","syarat","syarat_ketentuan","syaratKetentuan","syarat_dan_ketentuan","syarat dan ketentuan","persyaratan","ketentuan","informasi","informasi_persyaratan","syarat_pemesanan","tnc","s&k"],aktif:["aktif","active","tampil"],unggulan:["unggulan","featured","favorit"]};
 function readPkg(o){
   if(!o||typeof o!="object"||Array.isArray(o))throw new Error("Satu paket harus diawali { dan diakhiri }");
   const itN=first(o,ALIAS.it);
   if(itN[1]&&!Array.isArray(itN[1])&&typeof itN[1]=="object"){const sub=itN[1],dn=first(sub,["hari","days","items","it","itinerary","rundown","program","jadwal_harian","detail"]);
     const rest={...sub};if(dn[0])delete rest[dn[0]];o={...rest,...o};o[itN[0]]=dn[1]||[]}
   const d={},rep=[],used=new Set(),get=k=>{const [n,v]=first(o,ALIAS[k]);if(n)used.add(n);return v};
-  for(const k of ["name","type","route","days","note","img","pdf"]){const v=get(k);if(v!=null&&String(v).trim()!==""){d[k]=STR(v).trim();rep.push(({name:"nama",type:"jenis",route:"rute",days:"durasi",note:"keunggulan",img:"foto",pdf:"PDF"})[k])}}
+  for(const k of ["name","type","route","days","note","promo","img","pdf"]){const v=get(k);if(v!=null&&String(v).trim()!==""){d[k]=STR(v).trim();rep.push(({name:"nama",type:"jenis",route:"rute",days:"durasi",note:"keunggulan",promo:"label promo",img:"foto",pdf:"PDF"})[k])}}
   let v=get("slug");if(v!=null&&String(v).trim()){d.slug=String(v).trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");rep.push("alamat paket")}
   {const sv=get("start");if(sv!=null){const t=String(sv).toLowerCase();d.start=/jakarta|cgk|hanya/.test(t)&&!/semua|seluruh/.test(t)?"jakarta":"semua";rep.push("berangkat dari")}}
   for(const k of ["aktif","unggulan"]){v=get(k);if(typeof v=="boolean"){d[k]=v;rep.push(k)}}
   v=get("price");if(v!=null){let arr=Array.isArray(v)?v:typeof v=="object"?Object.entries(v):[];
-    d.price=arr.map(x=>{if(Array.isArray(x))return{kota:STR(x[0]),harga:NUM(x[1])};const g=a=>first(x,a)[1];return{kota:STR(g(["kota","city","dari","asal","berangkat","nama","name"])),harga:NUM(g(["harga","price","nilai","tarif","amount"]))}}).filter(x=>x.kota||x.harga);if(d.price.length)rep.push(d.price.length+" harga");else delete d.price}
+    d.price=arr.map(x=>{if(Array.isArray(x))return{kota:STR(x[0]),harga:NUM(x[1]),coret:NUM(x[2])};const g=a=>first(x,a)[1];return{kota:STR(g(["kota","city","dari","asal","berangkat","nama","name"])),harga:NUM(g(["harga","price","nilai","tarif","amount","harga_promo","promo"])),coret:NUM(g(["coret","harga_coret","hargaCoret","harga_normal","normal","harga_asli","asli"]))}}).filter(x=>x.kota||x.harga);if(d.price.length)rep.push(d.price.length+" harga");else delete d.price}
   v=get("jadwal");if(v!=null){let arr=Array.isArray(v)?v:typeof v=="object"?Object.entries(v).map(([bulan,tgl])=>({bulan,tgl})):[];
     const DT=s=>{s=String(s).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(\*?)$/);if(m)return[m[1]+"-"+m[2].padStart(2,"0"),(+m[3])+m[4]];m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(\*?)$/);if(m)return[m[3]+"-"+m[2].padStart(2,"0"),(+m[1])+m[4]];return null};
     if(arr.length&&arr.every(x=>typeof x=="string"&&DT(x))){const mp={};arr.forEach(s=>{const[a,b]=DT(s);(mp[a]=mp[a]||[]).push(b)});arr=Object.entries(mp).map(([bulan,t])=>({bulan,tgl:t.join(" ")}))}
@@ -219,13 +219,13 @@ function viewPaketEdit(){
   <div class="card"><h2>Informasi paket</h2><div class="grid2">${field("Nama paket",b+".name")}${field("Alamat paket (huruf kecil, pakai strip)",b+".slug")}
   <label>Jenis<input data-b="${b}.type" value="${esc(p.type||"")}" placeholder="Ketik jenis paket, misalnya Korea atau Umroh" list="jenis-list" autocomplete="off"><datalist id="jenis-list">${jenisList().map(t=>`<option value="${esc(t)}">`).join("")}</datalist><span class="chips">${jenisList().map(t=>`<button type="button" class="chip${p.type==t?" on":""}" data-act="type-set" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</span></label>
   ${field("Durasi",b+".days",{ph:"7 hari 6 malam"})}
-  <label>Berangkat dari<select data-b="${b}.start"><option value="semua"${p.start!="jakarta"?" selected":""}>Seluruh kota di Indonesia</option><option value="jakarta"${p.start=="jakarta"?" selected":""}>Hanya Jakarta</option></select></label></div>${field("Rute",b+".route",{ph:"Malaysia - Singapore - Thailand"})}${field("Keunggulan singkat",b+".note",{ph:"Free cable car Genting Highland"})}
+  <label>Berangkat dari<select data-b="${b}.start"><option value="semua"${p.start!="jakarta"?" selected":""}>Seluruh kota di Indonesia</option><option value="jakarta"${p.start=="jakarta"?" selected":""}>Hanya Jakarta</option></select></label></div>${field("Rute",b+".route",{ph:"Malaysia - Singapore - Thailand"})}${field("Keunggulan singkat",b+".note",{ph:"Free cable car Genting Highland"})}${field("Label promo (opsional)",b+".promo",{ph:"Promo sampai 31 Des 2026"})}
   <label class="chk"><input type="checkbox" data-b="${b}.aktif" ${p.aktif!==false?"checked":""}> Tampilkan paket di website</label>
   <label class="chk"><input type="checkbox" data-b="${b}.unggulan" ${p.unggulan?"checked":""}> Produk unggulan (tampil di halaman beranda)</label></div>
   <div class="card"><h2>Foto dan PDF</h2>${imgField("Foto paket",b+".img","galeri")}
   <label>PDF itinerary (kosong = materi/itinerary-${esc(p.slug)}.pdf)</label><p class="muted">${esc(p.pdf||"")}</p><input type="file" accept="application/pdf" data-up="${b}.pdf" data-folder="materi">${p.pdf?`<br><button class="btn out sm" data-act="clr" data-p="${b}.pdf">Pakai PDF bawaan</button>`:""}</div>
   <div class="card"><h2>Harga mulai dari</h2><p class="muted" style="margin-bottom:8px">Kosongkan baris untuk menampilkan "Hubungi admin". Harga terendah dipakai di kartu paket.</p>
-  ${p.price.map((x,j)=>`<div class="pr">${field("Kota berangkat",`${b}.price.${j}.kota`)}${field("Harga per orang (Rp)",`${b}.price.${j}.harga`,{num:1})}<button class="btn red sm" data-act="price-del" data-j="${j}">Hapus</button></div>`).join("")}
+  ${p.price.map((x,j)=>`<div class="pr">${field("Kota berangkat",`${b}.price.${j}.kota`)}${field("Harga per orang (Rp)",`${b}.price.${j}.harga`,{num:1})}${field("Harga coret (opsional)",`${b}.price.${j}.coret`,{num:1,ph:"Harga normal sebelum promo"})}<button class="btn red sm" data-act="price-del" data-j="${j}">Hapus</button></div>`).join("")}
   <button class="btn out sm" data-act="price-add">+ Tambah harga</button></div>
   <div class="card"><h2>Itinerary</h2>${p.it.map((d,j)=>`<div class="sub"><div class="bar"><span>Hari ${j+1}</span><span class="acts"><button class="btn out sm" data-act="day-up" data-j="${j}">↑</button> <button class="btn out sm" data-act="day-down" data-j="${j}">↓</button> <button class="btn red sm" data-act="day-del" data-j="${j}">Hapus</button></span></div>
   <div class="grid2">${field("Judul hari",`${b}.it.${j}.judul`)}${field("Makan (contoh: B, L, D)",`${b}.it.${j}.makan`)}</div>${field("Isi acara",`${b}.it.${j}.isi`,{text:1,rows:4})}${field("Hotel",`${b}.it.${j}.hotel`)}</div>`).join("")}
@@ -318,7 +318,7 @@ document.addEventListener("click",e=>{
     case"pkg-del":if(ok(`Hapus paket "${C.packages[i].name}"? Untuk sementara, lebih aman memakai opsi "Tampilkan paket" dimatikan.`)){C.packages.splice(i,1);mark();render()}return;
     case"pkg-up":mv(C.packages,i,-1);mark();render(1);return;
     case"pkg-down":mv(C.packages,i,1);mark();render(1);return;
-    case"price-add":p.price.push({kota:"",harga:0});mark();render(1);return;
+    case"price-add":p.price.push({kota:"",harga:0,coret:0});mark();render(1);return;
     case"price-del":p.price.splice(j,1);mark();render(1);return;
     case"day-add":p.it.push({judul:"",makan:"",isi:"",hotel:""});mark();render(1);return;
     case"day-del":if(ok("Hapus hari ini?")){p.it.splice(j,1);mark();render(1)}return;
