@@ -12,8 +12,13 @@ const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{co
 const label=d=>`${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
 const kotaOf=p=>p.start=='jakarta'?[(SITE.kota.find(k=>/jakarta/i.test(k))||'Jakarta')]:SITE.kota;
 const startTag=p=>p.start=='jakarta'?'<span class="stb jkt">✈ Berangkat hanya dari Jakarta</span>':'<span class="stb">✈ Berangkat dari seluruh kota di Indonesia</span>';
-const minPrice=p=>p.price.length?`<small>Harga mulai dari</small><b>${rp(Math.min(...p.price.map(x=>x[1])))}</b><small>/orang</small>`:`<small>Harga mulai dari</small><b>Hubungi admin</b>`;
-const card=p=>`<article class="card"><div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p>${startTag(p)}<div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
+const rowMin=p=>p.price.reduce((m,x)=>x[1]<m[1]?x:m,p.price[0]);
+const strike=x=>x&&x[2]>x[1]?`<s class="coret">${rp(x[2])}</s>`:"";
+const hemat=x=>x&&x[2]>x[1]?x[2]-x[1]:0;
+const minPrice=p=>{if(!p.price.length)return`<small>Harga mulai dari</small><b>Hubungi admin</b>`;const m=rowMin(p);return`<small>Harga mulai dari</small>${strike(m)}<b${hemat(m)?` class="pr"`:""}>${rp(m[1])}</b><small>/orang</small>${hemat(m)?`<em class="hemat">Hemat ${rp(hemat(m))}</em>`:""}`};
+const promoTag=p=>{const m=p.price.length?rowMin(p):null,h=hemat(m);return(h||p.promo)?`<span class="pbadge">PROMO</span>`:""};
+const E0=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const card=p=>`<article class="card">${promoTag(p)}<div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p>${startTag(p)}<div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
 function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
   return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
@@ -49,7 +54,7 @@ if($("#detail")){
   const p=PACKAGES.find(x=>x.slug==new URLSearchParams(location.search).get("p"))||PACKAGES[0];
   document.title=`${p.name} | Konsorsium Nasional`;
   $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><p>${startTag(p)}</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
-  <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(([k,v])=>`<tr><td>Start ${k}</td><td><b>${rp(v)}</b></td></tr>`).join("")}</table>`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
+  <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(x=>`<tr><td>Start ${x[0]}</td><td>${strike(x)} <b>${rp(x[1])}</b></td></tr>`).join("")}</table>${p.promo||p.price.some(x=>hemat(x))?`<p class="promonote">${p.promo?E0(p.promo):"Harga promo, jumlah seat terbatas."}</p>`:""}`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
   <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="${p.pdf||"materi/itinerary-"+p.slug+".pdf"}" download>Download itinerary PDF</a></p></div>
   <h2>Itinerary</h2>${p.it.map((d,i)=>`<details${i?"":" open"}><summary>Hari ${i+1}: ${d[0]} (${d[1]})</summary><p>${d[2]}</p>${d[3]?`<p class="muted">Hotel: ${d[3]}</p>`:""}</details>`).join("")}
   <div class="cols"><div class="box"><h2>Termasuk</h2><ul>${li(p.inc)}</ul></div><div class="box"><h2>Tidak termasuk</h2><ul>${li(p.exc)}</ul></div></div>
@@ -114,7 +119,7 @@ if($("#c-paket")){
     const rows=[["Paket",cur.name],["Berangkat dari",kota],["Tanggal",tg],["Peserta",pax+" orang"]];if(single)rows.push(["Kamar","Sendiri (single supplement)"]);
     $("#c-sum").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     const hit=cur.price.find(x=>x[0]==kota);
-    $("#c-est").textContent=hit?`Harga mulai dari ${rp(hit[1])} x ${pax} = ${rp(hit[1]*pax)} (estimasi, belum termasuk tipping dan biaya lain).`:"Harga untuk pilihan ini dikonfirmasi admin.";
+    $("#c-est").textContent=hit?`${hit[2]>hit[1]?`Harga promo ${rp(hit[1])} (normal ${rp(hit[2])})`:`Harga mulai dari ${rp(hit[1])}`} x ${pax} = ${rp(hit[1]*pax)} (estimasi, belum termasuk tipping dan biaya lain).`:"Harga untuk pilihan ini dikonfirmasi admin.";
     $("#c-send").href=wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat dan harga:\nPaket: ${cur.name}\nBerangkat dari: ${kota}\nTanggal: ${tg}\nPeserta: ${pax} orang${single?"\nKamar sendiri (single supplement)":""}${note?"\nCatatan: "+note:""}`);
     $("#c-send").target="_blank";$("#c-send").rel="noopener";
   };
