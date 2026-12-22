@@ -7,7 +7,7 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentEleme
   catch(e){document.body.innerHTML="<p style='padding:30px;font-family:sans-serif'>Konten gagal dimuat. Buka lewat alamat website, bukan langsung dari file.</p>";return}
   window.SITE={name:"Konsorsium Nasional",wa:C.site.wa,waDisplay:C.site.waDisplay,domain:C.site.domain,tagline:C.site.tagline,ticker:C.site.ticker||[],kota:C.site.kota||[],kantor:C.site.kantor||[],sosmed:C.site.sosmed||{},email:C.site.email||"",jam:C.site.jam||[],hero:C.home||{}};
   window.PACKAGES=(C.packages||[]).filter(p=>p.aktif!==false).map(p=>({...p,
-    price:(p.price||[]).map(x=>[x.kota,+x.harga||0]),
+    price:(p.price||[]).map(x=>[x.kota,+x.harga||0,+x.coret||0]),
     sched:Object.fromEntries((p.jadwal||[]).filter(j=>j.bulan&&(j.tgl||"").trim()).map(j=>[j.bulan,j.tgl.trim()])),
     it:(p.it||[]).map(d=>[d.judul,d.makan,d.isi,d.hotel||""]),
     inc:p.inc||[],exc:p.exc||[],costs:p.costs||[],terms:p.terms||[]}));
