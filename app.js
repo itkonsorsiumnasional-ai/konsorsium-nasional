@@ -205,7 +205,7 @@ if($("#kform")){const E=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp
  $("#k-wa").href=wa("Halo Konsorsium Nasional, saya ingin bertanya.");
  $("#kform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=n=>(f.get(n)||"").toString().trim();
   const m=`Halo Konsorsium Nasional, saya ingin menghubungi.\nNama: ${g("Nama")}\nNo. WhatsApp: ${g("WhatsApp")}${g("Email")?"\nEmail: "+g("Email"):""}\nKeperluan: ${g("Keperluan")}\nPesan: ${g("Pesan")}`;
-  window.open(wa(m),"_blank","noopener")};
+  track("kontak_submit",{keperluan:g("Keperluan")});window.open(wa(m),"_blank","noopener")};
  const mp=k=>{const q=encodeURIComponent(k.peta||k.alamat);return `<iframe loading="lazy" title="Peta ${E(k.nama)}" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&output=embed&z=16"></iframe><a class="kopen" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Buka di Google Maps</a>`};
  const tabs=$("#k-tabs"),show=i=>{$("#k-map").innerHTML=K[i]?mp(K[i]):"";[...tabs.children].forEach((b,j)=>b.classList.toggle("on",j==i))};
  tabs.innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}">${E(k.jenis||k.nama)}</button>`).join("");
