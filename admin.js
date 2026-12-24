@@ -90,12 +90,26 @@ function clean(){
   if(!C.site.kota.length)return "Daftar kota berangkat tidak boleh kosong.";
   return "";
 }
+/* sitemap.xml ikut diperbarui otomatis setiap kali Simpan */
+async function syncSitemap(){
+  const d="https://"+String(C.site.domain||"konsorsiumnasional.com").replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/.*$/,"");
+  const t=new Date().toISOString().slice(0,10);
+  const u=["","paket","info-product","dokumentasi","kontak","agent"].map(x=>d+"/"+x);
+  (C.packages||[]).filter(p=>p.aktif!==false&&p.slug).forEach(p=>u.push(d+"/detail?p="+encodeURIComponent(p.slug)));
+  const x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u.map(l=>"<url><loc>"+l.replace(/&/g,"&amp;")+"</loc><lastmod>"+t+"</lastmod></url>").join("\n")+"\n</urlset>\n";
+  let cur=null;try{cur=await api("sitemap.xml")}catch(e){if(e.status!==404)throw e}
+  const strip=v=>v.replace(/<lastmod>.*?<\/lastmod>/g,"");
+  if(cur&&strip(dec(cur.content))===strip(x))return;
+  await api("sitemap.xml",{method:"PUT",body:JSON.stringify({message:"Admin: update sitemap.xml",content:enc(x),sha:cur?cur.sha:undefined,branch:S.branch})});
+}
 async function save(){
   const bad=clean();if(bad){toast(bad,true);return}
   const b=$("#save");b.disabled=true;b.textContent="Menyimpan...";
   try{
     const j=await api("content.json",{method:"PUT",body:JSON.stringify({message:"Admin: update content.json",content:enc(JSON.stringify(C,null,1)),sha,branch:S.branch})});
-    sha=j.content.sha;dirty=false;$("#dirty").hidden=true;toast("Tersimpan. Website ikut berubah dalam sekitar 1 menit.");render();
+    sha=j.content.sha;dirty=false;$("#dirty").hidden=true;
+    let sm="";try{await syncSitemap()}catch(_){sm=" (sitemap belum ikut diperbarui)"}
+    toast("Tersimpan. Website ikut berubah dalam sekitar 1 menit."+sm);render();
   }catch(e){
     toast(e.status==409||e.status==422?"Konflik: file diubah dari tempat lain. Muat ulang halaman ini, lalu ulangi perubahan.":e.status==403||e.status==401?"Token tidak punya izin menulis (Contents: Read and write).":"Gagal menyimpan ("+e.message+").",true);
   }
