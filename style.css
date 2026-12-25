@@ -327,3 +327,47 @@ td .coret{display:inline;margin-right:8px}
 .pbadge{position:absolute;z-index:3;top:12px;right:12px;background:#d9232d;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2px;padding:6px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(217,35,45,.4)}
 .promonote{margin:8px 0 0;color:#b42318;font-weight:700;font-size:14px}
 .hemat{display:inline-block;margin-top:4px;font-style:normal;font-weight:800;font-size:13px;color:#b42318;background:#fde8e8;border-radius:999px;padding:3px 10px}
+
+/* halaman info product */
+.iph{position:relative;overflow:hidden;padding:44px 0 56px;background:linear-gradient(100deg,rgba(255,255,255,.55),rgba(214,232,252,.5) 55%,rgba(168,204,244,.55))}
+.ip .wrap{max-width:1180px}
+.iph::before{content:"";position:absolute;inset:0;background:url(galeri/hero.jpg) right center/50% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 90%);mask-image:linear-gradient(90deg,transparent 52%,#000 90%);opacity:.9}
+.iph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(246,247,250,.9))}
+.iphin{position:relative;z-index:1}
+.ipbadge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.3px;text-transform:uppercase;border-radius:20px;padding:7px 18px;box-shadow:0 4px 12px rgba(232,179,57,.35)}
+.iph h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;margin:16px 0 10px;color:var(--navy);max-width:640px}.iph h1 span{color:#1d5aa8}
+.iph p{max-width:520px;color:#35496b;font-size:clamp(16px,1.8vw,19px);margin:0}
+.ipbar{display:block;width:70px;height:5px;border-radius:3px;background:var(--gold);margin-top:18px}
+.ipbody{padding:8px 16px 40px}
+.ipsec{display:flex;align-items:center;gap:16px;margin:26px 0 14px}
+.ipsec h2{display:flex;align-items:center;gap:10px;margin:0;font-size:clamp(26px,3.4vw,36px);color:var(--navy)}
+.ipsec h2 svg{width:36px;height:36px;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ipline{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),rgba(232,179,57,.15))}
+.ipnote{display:flex;align-items:center;gap:8px;margin:0;background:#fff;border-radius:14px;padding:12px 18px;font-weight:600;color:var(--navy);box-shadow:0 6px 18px rgba(11,36,71,.08);font-size:15px}
+.ipnote svg{width:20px;height:20px;flex:none;fill:var(--navy)}
+.iplist{display:grid;gap:12px}
+.ipr{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,.96);border:1px solid #e3ebf6;border-radius:18px;padding:10px 18px 10px 10px;box-shadow:0 8px 24px rgba(11,36,71,.08)}
+.ipimg{flex:none;width:170px;height:96px;border-radius:12px;background-size:cover;position:relative;overflow:hidden}
+.ipimg::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;background:linear-gradient(135deg,transparent 50%,var(--gold) 51%)}
+.ipmain{flex:1 1 280px;min-width:240px}
+.ipt{display:inline-block;background:#dbe9fb;color:#1d5aa8;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 9px}
+.ipmain h3{margin:6px 0 4px;font-size:clamp(18px,2vw,24px);color:var(--navy);line-height:1.15}
+.ipmain p{display:flex;align-items:center;gap:6px;margin:0;color:#44546f;font-size:15px}
+.ipmain p svg{width:18px;height:18px;flex:none;fill:var(--gold);stroke:var(--gold)}
+.ipcol{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid #dfe6f1;flex:none;color:var(--navy)}
+.ipcol svg{width:30px;height:30px;flex:none;fill:none;stroke:#e0a21c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ipcol small{display:block;font-size:13px;color:#44546f}.ipcol b{display:block;font-size:16px}
+.ipdl{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 22px;box-shadow:0 6px 16px rgba(11,36,71,.25)}
+.ipdl svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ipdl.gold{background:var(--gold);color:var(--navy)}
+.ipf{padding:16px 18px}
+@media(max-width:1100px){.ipc2{display:none}}
+@media(max-width:980px){.ipimg{width:140px}}
+@media(max-width:760px){
+ .iph{padding:30px 0 44px}.iph::before{background-size:100% auto;background-position:right bottom;opacity:.2;-webkit-mask-image:none;mask-image:none}
+ .ipsec{flex-wrap:wrap}.ipline{display:none}.ipnote{width:100%}
+ .ipr{flex-wrap:wrap;gap:10px;padding:10px}
+ .ipimg{width:100%;height:150px}.ipmain{flex-basis:100%}
+ .ipcol,.ipc2{display:flex;min-width:0;border:0;padding:0;flex:1 1 40%}
+ .ipdl{width:100%;justify-content:center}
+}
