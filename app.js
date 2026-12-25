@@ -52,7 +52,7 @@ if($("#filter")){
 }
 if($("#detail")){
   const p=PACKAGES.find(x=>x.slug==new URLSearchParams(location.search).get("p"))||PACKAGES[0];
-  document.title=`${p.name} | Konsorsium Nasional`;
+  document.title=`${p.name} | Konsorsium Nasional`;{const d=`${p.name}, ${p.days}. Rute ${p.route}. Paket tour B2B Konsorsium Nasional lengkap dengan harga, jadwal, dan itinerary.`,u="https://konsorsiumnasional.com/detail?p="+p.slug,set=(s,v)=>{const e=document.querySelector(s);e&&e.setAttribute(e.tagName=="LINK"?"href":"content",v)};set('meta[name="description"]',d);set('link[rel="canonical"]',u);set('meta[property="og:title"]',document.title);set('meta[property="og:description"]',d);set('meta[property="og:url"]',u);set('meta[name="twitter:title"]',document.title);set('meta[name="twitter:description"]',d)}
   $("#detail").innerHTML=`<p class="eyebrow">${p.type} · ${p.days}</p><h1>${p.name}</h1><p>${p.route}. ${p.note}.</p><p>${startTag(p)}</p><img class="pimg" src="${p.foto}" alt="${p.name}" style="object-position:${p.pos}">
   <div class="box">${p.price.length?`<h2>Harga mulai dari (per orang)</h2><table>${p.price.map(x=>`<tr><td>Start ${x[0]}</td><td>${strike(x)} <b>${rp(x[1])}</b></td></tr>`).join("")}</table>${p.promo||p.price.some(x=>hemat(x))?`<p class="promonote">${p.promo?E0(p.promo):"Harga promo, jumlah seat terbatas."}</p>`:""}`:`<h2>Harga mulai dari</h2><p>Hubungi admin untuk harga terbaru.</p>`}
   <p><a class="btn gold" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon harga net dan komisi ${p.name}.`)}">Minta harga agent</a> <a class="btn" href="${p.pdf||"materi/itinerary-"+p.slug+".pdf"}" download>Download itinerary PDF</a></p></div>
