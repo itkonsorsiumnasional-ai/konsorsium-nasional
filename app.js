@@ -188,7 +188,7 @@ if($("#dok")){
   }
  };
  draw();
- {const c=$("#dkcol");if(c){const im=[...new Set(ALL.map(d=>d.img))].slice(0,3);while(im.length&&im.length<3)im.push(im[im.length%im.length]);c.innerHTML=im.map((u,i)=>`<img src="${E(u)}" alt="" style="--r:${[-5,3,-3][i]}deg;--y:${[8,-6,10][i]}px">`).join("")}}
+ {const c=$("#dkcol");if(c){const fx3=(SITE.dokhero||[]).filter(Boolean),im=fx3.length?fx3.slice(0,3):[...new Set(ALL.map(d=>d.img))].slice(0,3);while(im.length&&im.length<3)im.push(im[im.length%im.length]);c.innerHTML=im.map((u,i)=>`<img src="${E(u)}" alt="" style="--r:${[-5,3,-3][i]}deg;--y:${[8,-6,10][i]}px">`).join("")}}
  bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){flat=true;open=null}else{flat=false;open=b.dataset.t||null}draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"})};
  const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
  lb.innerHTML=`<button class="lb-x" aria-label="Tutup">×</button><button class="lb-p" aria-label="Sebelumnya">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Berikutnya">›</button>`;
