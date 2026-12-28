@@ -19,6 +19,14 @@ const minPrice=p=>{if(!p.price.length)return`<small>Harga mulai dari</small><b>H
 const promoTag=p=>{const m=p.price.length?rowMin(p):null,h=hemat(m);return(h||p.promo)?`<span class="pbadge">PROMO</span>`:""};
 const E0=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const card=p=>`<article class="card">${promoTag(p)}<div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p>${startTag(p)}<div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
+const pcard=p=>{
+  const cap=s=>String(s||"").replace(/\b\p{L}/gu,m=>m.toUpperCase());
+  const parts=String(p.route||"").split(/\s+-\s+/).filter(Boolean);
+  let chip;
+  if(/3/.test(p.type)&&parts.length>=3){const last=parts.slice(2).join(" + "),c=/bangkok|pattaya/i.test(last)?"r":"g";chip=`<span class="rc">${parts.slice(0,2).join(" – ")}</span><span class="rc ${c}">${last}</span>`}
+  else chip=`<span class="rc">${parts.join(" – ")}</span>`;
+  const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',pl='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6 2.5 2.5 6z"/></svg>',tg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>';
+  return `<article class="card pcard">${promoTag(p)}<div class="pci" style="background-image:linear-gradient(180deg,rgba(11,36,71,0) 45%,rgba(11,36,71,.35)),url('${p.foto}');background-position:${p.pos}"><span class="pct">${p.type}</span><div class="pcr">${chip}</div></div><div class="pcb"><p class="pcrt">${pin}${String(p.route||"").replace(/ - /g," – ")}</p><h3>${p.name}</h3><p class="pcl">${cal}${cap(p.days)}</p><p class="pcl pcs">${pl}${p.start=="jakarta"?"Berangkat hanya dari Jakarta":"Berangkat dari seluruh kota di Indonesia"}</p><div class="pcp">${tg}<div class="price">${minPrice(p)}</div></div><a class="pcbtn" href="detail?p=${p.slug}">Lihat detail <span aria-hidden="true">→</span></a></div></article>`};
 function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
   return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
@@ -43,7 +51,7 @@ if($("#filter")){
  fill("#f-tujuan",T);fill("#f-rute",R);fill("#f-durasi",D,v=>v+" hari");
  const run=()=>{const t=$("#f-tujuan").value,r=$("#f-rute").value,d=$("#f-durasi").value;
   const L=PACKAGES.filter(p=>(!t||dest(p).includes(t))&&(!r||p.route==r)&&(!d||hari(p)==d));
-  $("#cards").innerHTML=L.map(card).join("");$("#f-kosong").hidden=L.length>0;
+  $("#cards").innerHTML=L.map(pcard).join("");$("#f-kosong").hidden=L.length>0;
   $("#f-info").textContent=(t||r||d)?`Menampilkan ${L.length} dari ${PACKAGES.length} paket`:"";
   if(window.revealAll)window.revealAll()};
  ["#f-tujuan","#f-rute","#f-durasi"].forEach(s=>$(s).onchange=run);
