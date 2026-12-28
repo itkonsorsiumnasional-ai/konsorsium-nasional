@@ -10,7 +10,10 @@ const MONTH=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
 const today=new Date();today.setHours(0,0,0,0);
 const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{const[y,m]=ym.split("-").map(Number);return{d:new Date(y,m-1,parseInt(t)),peak:t.endsWith("*")}})).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
 const label=d=>`${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
-const kotaOf=p=>p.start=='jakarta'?[(SITE.kota.find(k=>/jakarta/i.test(k))||'Jakarta')]:SITE.kota;
+const splitKota=s=>String(s||"").split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
+const kotaOf=p=>{
+  if(p.price&&p.price.length){const o=[];p.price.forEach(x=>splitKota(x[0]).forEach(c=>{if(!o.includes(c))o.push(c)}));return o.filter(c=>!/land\s*tour/i.test(c)).concat(o.filter(c=>/land\s*tour/i.test(c)))}
+  return p.start=='jakarta'?[(SITE.kota.find(k=>/jakarta/i.test(k))||'Jakarta')]:SITE.kota};
 const startTag=p=>p.start=='jakarta'?'<span class="stb jkt">✈ Berangkat hanya dari Jakarta</span>':'<span class="stb">✈ Berangkat dari seluruh kota di Indonesia</span>';
 const rowMin=p=>p.price.reduce((m,x)=>x[1]<m[1]?x:m,p.price[0]);
 const strike=x=>x&&x[2]>x[1]?`<s class="coret">${rp(x[2])}</s>`:"";
@@ -115,7 +118,7 @@ if($("#c-paket")){
   let cur=PACKAGES[0],list=PACKAGES,pax=1;
   $("#c-kota").insertAdjacentHTML("afterend",'<small id="c-knote" class="muted"></small>');
   const kfill=()=>{const prev=$("#c-kota").value,K=kotaOf(cur);$("#c-kota").innerHTML=K.map(k=>`<option>${k}</option>`).join("");if(K.includes(prev))$("#c-kota").value=prev;
-    $("#c-knote").textContent=cur.start=="jakarta"?"Paket ini hanya berangkat dari Jakarta.":"Paket ini bisa berangkat dari seluruh kota di Indonesia."};
+    $("#c-knote").textContent=cur.start=="jakarta"?"Paket ini hanya berangkat dari Jakarta.":(cur.price&&cur.price.length?"Pilihan kota sesuai daftar harga paket ini. Kota lain? Tanyakan ke admin.":"Paket ini bisa berangkat dari seluruh kota di Indonesia.")};
   const TUJ=[...new Set(PACKAGES.flatMap(destOf))];
   $("#c-tujuan").innerHTML=TUJ.map(t=>`<option>${t}</option>`).join("")+'<option value="*">Semua tujuan</option>';
   const draw=()=>{const t=$("#c-tujuan").value;list=t=="*"?PACKAGES:PACKAGES.filter(p=>destOf(p).includes(t));if(!list.length)list=PACKAGES;cur=list[0];kfill();
@@ -127,7 +130,7 @@ if($("#c-paket")){
     $("#c-pax").textContent=pax;
     const rows=[["Paket",cur.name],["Berangkat dari",kota],["Tanggal",tg],["Peserta",pax+" orang"]];if(single)rows.push(["Kamar","Sendiri (single supplement)"]);
     $("#c-sum").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-    const hit=cur.price.find(x=>x[0]==kota);
+    const hit=cur.price.find(x=>splitKota(x[0]).includes(kota));
     $("#c-est").textContent=hit?`${hit[2]>hit[1]?`Harga promo ${rp(hit[1])} (normal ${rp(hit[2])})`:`Harga mulai dari ${rp(hit[1])}`} x ${pax} = ${rp(hit[1]*pax)} (estimasi, belum termasuk tipping dan biaya lain).`:"Harga untuk pilihan ini dikonfirmasi admin.";
     $("#c-send").href=wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat dan harga:\nPaket: ${cur.name}\nBerangkat dari: ${kota}\nTanggal: ${tg}\nPeserta: ${pax} orang${single?"\nKamar sendiri (single supplement)":""}${note?"\nCatatan: "+note:""}`);
     $("#c-send").target="_blank";$("#c-send").rel="noopener";
