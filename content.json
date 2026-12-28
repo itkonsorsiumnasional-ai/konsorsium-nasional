@@ -93,7 +93,7 @@
  },
  "packages": [
   {
-   "slug": "3-negara-asia-7d6n",
+   "slug": "3-negara-7d6n",
    "aktif": true,
    "name": "Tour 3 Negara Asia 7D6N",
    "type": "3 Negara",
@@ -104,18 +104,68 @@
    "pdf": "materi/tour-3-negara-7d6n-malaysia-singapore-thailand-hatyai-mxwv3ef6.pdf",
    "price": [
     {
-     "kota": "Medan",
-     "harga": 5950000,
-     "coret": 0
-    },
-    {
      "kota": "Jakarta",
      "harga": 6690000,
      "coret": 0
     },
     {
+     "kota": "Medan / Aceh / Palembang / Padang / Pekanbaru",
+     "harga": 6290000,
+     "coret": 0
+    },
+    {
      "kota": "Surabaya",
      "harga": 6990000,
+     "coret": 0
+    },
+    {
+     "kota": "Semarang",
+     "harga": 8150000,
+     "coret": 0
+    },
+    {
+     "kota": "Yogyakarta",
+     "harga": 8490000,
+     "coret": 0
+    },
+    {
+     "kota": "Pontianak",
+     "harga": 7290000,
+     "coret": 0
+    },
+    {
+     "kota": "Banjarmasin",
+     "harga": 8690000,
+     "coret": 0
+    },
+    {
+     "kota": "Balikpapan",
+     "harga": 9150000,
+     "coret": 0
+    },
+    {
+     "kota": "Bali / Lombok",
+     "harga": 7490000,
+     "coret": 0
+    },
+    {
+     "kota": "Makassar",
+     "harga": 9190000,
+     "coret": 0
+    },
+    {
+     "kota": "Labuan Bajo",
+     "harga": 10790000,
+     "coret": 0
+    },
+    {
+     "kota": "Manado",
+     "harga": 10950000,
+     "coret": 0
+    },
+    {
+     "kota": "Land Tour Only",
+     "harga": 4750000,
      "coret": 0
     }
    ],
@@ -241,9 +291,9 @@
    "unggulan": true
   },
   {
-   "slug": "3-negara-asia-8d7n",
+   "slug": "3-negara-8d7n",
    "aktif": true,
-   "name": "Tour 3 Negara Asia Bangkok Pattaya 8D7N ",
+   "name": "Tour 3 Negara Asia 8D7N Bangkok Pattaya",
    "type": "3 Negara",
    "route": "Malaysia - Singapore - Bangkok - Pattaya",
    "days": "8 hari 7 malam",
@@ -253,17 +303,77 @@
    "price": [
     {
      "kota": "Jakarta",
-     "harga": 11950000,
+     "harga": 11990000,
+     "coret": 0
+    },
+    {
+     "kota": "Medan / Padang / Pekanbaru",
+     "harga": 10290000,
+     "coret": 0
+    },
+    {
+     "kota": "Banjarmasin",
+     "harga": 13990000,
      "coret": 0
     },
     {
      "kota": "Surabaya",
-     "harga": 13490000,
+     "harga": 12450000,
      "coret": 0
     },
     {
-     "kota": "Medan",
-     "harga": 10290000,
+     "kota": "Semarang / Balikpapan",
+     "harga": 13850000,
+     "coret": 0
+    },
+    {
+     "kota": "Makassar",
+     "harga": 14350000,
+     "coret": 0
+    },
+    {
+     "kota": "Bali",
+     "harga": 13990000,
+     "coret": 0
+    },
+    {
+     "kota": "Lombok",
+     "harga": 14350000,
+     "coret": 0
+    },
+    {
+     "kota": "Aceh",
+     "harga": 11490000,
+     "coret": 0
+    },
+    {
+     "kota": "Pontianak",
+     "harga": 12690000,
+     "coret": 0
+    },
+    {
+     "kota": "Labuan Bajo",
+     "harga": 16390000,
+     "coret": 0
+    },
+    {
+     "kota": "Yogyakarta",
+     "harga": 14250000,
+     "coret": 0
+    },
+    {
+     "kota": "Manado",
+     "harga": 17550000,
+     "coret": 0
+    },
+    {
+     "kota": "Palembang",
+     "harga": 11650000,
+     "coret": 0
+    },
+    {
+     "kota": "Land Tour Only",
+     "harga": 6150000,
      "coret": 0
     }
    ],
@@ -392,7 +502,7 @@
    "unggulan": true
   },
   {
-   "slug": "2-negara-asia-4d3n",
+   "slug": "2-negara-4d3n",
    "aktif": true,
    "name": "Tour 2 Negara 4D3N",
    "type": "2 Negara",
@@ -408,13 +518,23 @@
      "coret": 0
     },
     {
+     "kota": "Medan / Padang / Pekanbaru",
+     "harga": 5690000,
+     "coret": 0
+    },
+    {
      "kota": "Surabaya",
      "harga": 6490000,
      "coret": 0
     },
     {
-     "kota": "Medan",
-     "harga": 5690000,
+     "kota": "Bali",
+     "harga": 6990000,
+     "coret": 0
+    },
+    {
+     "kota": "Land Tour Only",
+     "harga": 3850000,
      "coret": 0
     }
    ],
@@ -523,7 +643,7 @@
    "unggulan": true
   },
   {
-   "slug": "2-negara-asia-5d4n",
+   "slug": "2-negara-5d4n",
    "aktif": true,
    "name": "Tour 2 Negara 5D4N",
    "type": "2 Negara",
@@ -539,13 +659,63 @@
      "coret": 0
     },
     {
-     "kota": "Surabaya",
-     "harga": 6890000,
+     "kota": "Padang / Pekanbaru / Medan / Aceh / Palembang",
+     "harga": 5890000,
      "coret": 0
     },
     {
-     "kota": "Medan",
-     "harga": 5890000,
+     "kota": "Balikpapan",
+     "harga": 8150000,
+     "coret": 0
+    },
+    {
+     "kota": "Surabaya",
+     "harga": 6790000,
+     "coret": 0
+    },
+    {
+     "kota": "Yogyakarta",
+     "harga": 8150000,
+     "coret": 0
+    },
+    {
+     "kota": "Bali",
+     "harga": 7150000,
+     "coret": 0
+    },
+    {
+     "kota": "Makassar",
+     "harga": 8790000,
+     "coret": 0
+    },
+    {
+     "kota": "Lombok",
+     "harga": 8250000,
+     "coret": 0
+    },
+    {
+     "kota": "Labuan Bajo",
+     "harga": 11190000,
+     "coret": 0
+    },
+    {
+     "kota": "Manado",
+     "harga": 11150000,
+     "coret": 0
+    },
+    {
+     "kota": "Semarang",
+     "harga": 7690000,
+     "coret": 0
+    },
+    {
+     "kota": "Pontianak",
+     "harga": 7150000,
+     "coret": 0
+    },
+    {
+     "kota": "Land Tour",
+     "harga": 4350000,
      "coret": 0
     }
    ],
