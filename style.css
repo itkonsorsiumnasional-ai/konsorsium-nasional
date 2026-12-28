@@ -371,3 +371,40 @@ td .coret{display:inline;margin-right:8px}
  .ipcol,.ipc2{display:flex;min-width:0;border:0;padding:0;flex:1 1 40%}
  .ipdl{width:100%;justify-content:center}
 }
+
+/* halaman paket */
+.pkh{position:relative;overflow:hidden;padding:34px 0 86px;background:linear-gradient(100deg,rgba(255,255,255,.6),rgba(214,232,252,.5) 55%,rgba(168,204,244,.55))}
+.pkh::before{content:"";position:absolute;inset:0;background:url(galeri/hero.jpg) right center/46% auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 54%,#000 92%);mask-image:linear-gradient(90deg,transparent 54%,#000 92%);opacity:.85}
+.pkh .wrap{position:relative;z-index:1}
+.pkh h1{margin:0;padding-left:16px;border-left:6px solid var(--gold);font-size:clamp(36px,5.4vw,60px);line-height:1.05;color:var(--navy)}
+.pkh p{margin:10px 0 0 22px;max-width:560px;color:#35496b;font-size:clamp(15px,1.7vw,18px)}
+.pk .wrap{max-width:1180px}
+.pkbody{margin-top:-54px;position:relative;z-index:2;padding-bottom:40px}
+.pkf{grid-template-columns:repeat(3,1fr) auto;gap:18px;align-items:center;border-radius:20px;padding:16px 22px;margin:0 0 14px;background:rgba(255,255,255,.97)}
+.pkf .fi{display:flex;align-items:center;gap:12px;min-width:0}
+.pkf .fi i{flex:none;width:44px;height:44px;border-radius:50%;background:#fbd86a;display:grid;place-items:center}
+.pkf .fi svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pkf label{flex:1;min-width:0;gap:4px;font-size:15px;color:var(--navy)}
+.pkf select{padding:11px 40px 11px 14px;border-radius:12px;border-width:1.5px;font-weight:600;width:100%}
+.pkf .btn.out{display:inline-flex;align-items:center;gap:8px}.pkf .btn.out svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pkgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.pcard{border-radius:20px;border:1px solid #e3ebf6;box-shadow:0 10px 28px rgba(11,36,71,.1);background:#fff;position:relative}
+.pci{position:relative;min-height:170px;background-size:cover;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0 0 0 0}
+.pct{align-self:flex-start;margin-left:10px;background:var(--gold);color:var(--navy);font-weight:800;font-size:14px;border-radius:999px 999px 0 0;padding:6px 14px 4px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.pcr{display:flex;flex-wrap:nowrap;margin:0 8px;border-radius:999px 999px 0 0;overflow:hidden;font-weight:700;font-size:12px;color:#fff}
+.rc{background:#0b2f7a;padding:7px 9px;white-space:nowrap;min-width:0;flex:0 1 auto}.rc:only-child{flex:1;text-align:center}.rc:first-child:not(:only-child){flex:1 1 auto}
+.rc.g{background:#16a05a}.rc.r{background:#d9232d}
+.pcb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcrt{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#44546f}
+.pcrt svg{width:16px;height:16px;flex:none;fill:#1d5aa8;stroke:#1d5aa8}
+.pcb h3{margin:0;font-size:21px;line-height:1.15;color:var(--navy)}
+.pcl{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;color:#33425e}
+.pcl svg{width:19px;height:19px;flex:none;fill:none;stroke:#d9232d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcs svg{fill:#d9232d;stroke:#d9232d}
+.pcp{display:flex;align-items:center;gap:10px;margin-top:auto;background:#fdf1d3;border-radius:12px;padding:10px 12px}
+.pcp>svg{width:24px;height:24px;flex:none;fill:#d9232d;stroke:#d9232d;stroke-width:1.4;stroke-linejoin:round}
+.pcp .price{margin:0;color:var(--navy)}.pcp .price small:first-child{font-weight:800;color:#b42318;font-size:14px}.pcp .price b{font-size:20px}
+.pcbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#0b2f7a;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;box-shadow:0 6px 16px rgba(11,47,122,.25)}
+.pcbtn:hover{background:#0b2447}
+@media(max-width:900px){.pkf{grid-template-columns:1fr;gap:12px}.pkf .btn.out{width:100%;justify-content:center}}
+@media(max-width:760px){.pkh{padding:26px 0 72px}.pkh::before{background-size:100% auto;background-position:right bottom;opacity:.2;-webkit-mask-image:none;mask-image:none}.pkh h1{border-left-width:5px}.pkbody{margin-top:-46px}}
