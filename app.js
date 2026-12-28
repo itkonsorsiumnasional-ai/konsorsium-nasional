@@ -182,19 +182,20 @@ if($("#dok")){
    g.className="dok";
    g.innerHTML=list.map((d,i)=>`<button type="button" class="dk" data-i="${i}" aria-label="Perbesar foto ${E(d.judul)}"><img src="${E(d.img)}" alt="${E(d.judul)}" loading="lazy"><span><b>${E(d.judul)}</b>${d.ket?`<small>${E(d.ket)}</small>`:""}</span></button>`).join("");
   }else{
-   bar.innerHTML=`<p class="dhint">Pilih folder trip untuk melihat dokumentasinya. <button type="button" class="dall" data-all="1">Lihat semua foto</button></p>`;
+   bar.innerHTML=`<div class="dchips"><button type="button" class="on" data-t="">Semua</button>${trips.map(t=>`<button type="button" data-t="${E(t)}">${E(t)}</button>`).join("")}</div><p class="dhint">Pilih album untuk melihat fotonya. <button type="button" class="dall" data-all="1">Lihat semua foto</button></p>`;
    g.className="dfolders";
-   g.innerHTML=trips.map(t=>{const f=ALL.filter(d=>tr(d)==t);return `<button type="button" class="fold" data-t="${E(t)}"><span class="fcov"><img src="${E(f[0].img)}" alt="" loading="lazy"></span><span class="ftx"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>${E(t)}</b><small>${f.length} foto</small></span></button>`}).join("");
+   g.innerHTML=trips.map(t=>{const f=ALL.filter(d=>tr(d)==t);return `<article class="alb" data-t="${E(t)}"><div class="albi"><img src="${E(f[0].img)}" alt="" loading="lazy"></div><div class="albb"><h3>${E(t)}</h3><p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>${f.length} Foto</p><button type="button" class="albbtn">Lihat Album <span aria-hidden="true">→</span></button></div></article>`}).join("");
   }
  };
  draw();
+ {const c=$("#dkcol");if(c){const im=[...new Set(ALL.map(d=>d.img))].slice(0,3);while(im.length&&im.length<3)im.push(im[im.length%im.length]);c.innerHTML=im.map((u,i)=>`<img src="${E(u)}" alt="" style="--r:${[-5,3,-3][i]}deg;--y:${[8,-6,10][i]}px">`).join("")}}
  bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.all){flat=true;open=null}else{flat=false;open=b.dataset.t||null}draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"})};
  const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
  lb.innerHTML=`<button class="lb-x" aria-label="Tutup">×</button><button class="lb-p" aria-label="Sebelumnya">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" aria-label="Berikutnya">›</button>`;
  document.body.appendChild(lb);
  const show=i=>{cur=(i+list.length)%list.length;const d=list[cur];lb.querySelector("img").src=d.img;lb.querySelector("img").alt=d.judul||"";lb.querySelector("figcaption").textContent=[d.judul,d.ket].filter(Boolean).join(" · ");lb.hidden=false;document.body.style.overflow="hidden"};
  const close=()=>{lb.hidden=true;document.body.style.overflow=""};
- $("#dok").onclick=e=>{const f=e.target.closest(".fold");if(f){open=f.dataset.t;draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"});return}const b=e.target.closest(".dk");if(b)show(+b.dataset.i)};
+ $("#dok").onclick=e=>{const f=e.target.closest(".alb");if(f){open=f.dataset.t;draw();window.scrollTo({top:Math.max(0,bar.getBoundingClientRect().top+scrollY-110),behavior:"smooth"});return}const b=e.target.closest(".dk");if(b)show(+b.dataset.i)};
  lb.querySelector(".lb-x").onclick=close;lb.querySelector(".lb-p").onclick=()=>show(cur-1);lb.querySelector(".lb-n").onclick=()=>show(cur+1);
  lb.onclick=e=>{if(e.target===lb)close()};
  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
