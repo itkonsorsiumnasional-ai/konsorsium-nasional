@@ -8,7 +8,8 @@ const rp=n=>"Rp "+n.toLocaleString("id-ID");
 const li=a=>a.map(x=>`<li>${x}</li>`).join("");
 const MONTH=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const today=new Date();today.setHours(0,0,0,0);
-const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{const[y,m]=ym.split("-").map(Number);return{d:new Date(y,m-1,parseInt(t)),peak:t.endsWith("*")}})).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
+const dates=p=>Object.entries(p.sched).flatMap(([ym,s])=>s.split(" ").map(t=>{const[y,m]=ym.split("-").map(Number),ps=(p.psched||{})[ym],dd=parseInt(t),pr=!!(ps&&ps.t.includes(dd));return{d:new Date(y,m-1,dd),peak:t.endsWith("*"),promo:pr,h:pr?ps.h:0}})).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
+const promoDates=p=>dates(p).filter(x=>x.promo);
 const label=d=>`${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`;
 const splitKota=s=>String(s||"").split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
 const kotaOf=p=>{
@@ -19,8 +20,8 @@ const rowMin=p=>p.price.reduce((m,x)=>x[1]<m[1]?x:m,p.price[0]);
 const strike=x=>x&&x[2]>x[1]?`<s class="coret">${rp(x[2])}</s>`:"";
 const hemat=x=>x&&x[2]>x[1]?x[2]-x[1]:0;
 const minPrice=p=>{if(!p.price.length)return`<small>Harga mulai dari</small><b>Hubungi admin</b>`;const m=rowMin(p);return`<small>Harga mulai dari</small>${strike(m)}<b${hemat(m)?` class="pr"`:""}>${rp(m[1])}</b><small>/orang</small>${hemat(m)?`<em class="hemat">Hemat ${rp(hemat(m))}</em>`:""}`};
-const promoTag=p=>{const m=p.price.length?rowMin(p):null,h=hemat(m);return(h||p.promo)?`<span class="pbadge">PROMO</span>`:""};
-const isPromo=p=>!!(p.promo||(p.price||[]).some(x=>hemat(x)));
+const promoTag=p=>{const m=p.price.length?rowMin(p):null,h=hemat(m);return(h||p.promo||promoDates(p).length)?`<span class="pbadge">PROMO</span>`:""};
+const isPromo=p=>!!(p.promo||(p.price||[]).some(x=>hemat(x))||promoDates(p).length);
 const tglPromo=s=>{const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[3]} ${MONTH[+m[2]-1]} ${m[1]}`:""};
 const E0=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const card=p=>`<article class="card">${promoTag(p)}<div class="top has-img" style="background-image:linear-gradient(180deg,rgba(11,36,71,.1),rgba(11,36,71,.82)),url('${p.foto}');background-position:${p.pos}"><span>${p.type}</span><strong>${p.route}</strong></div><div class="body"><h3>${p.name}</h3><p class="muted">${p.days}</p>${startTag(p)}<div class="price">${minPrice(p)}</div><a class="btn" href="detail?p=${p.slug}">Lihat detail</a></div></article>`;
@@ -34,7 +35,10 @@ const pcard=p=>{
   return `<article class="card pcard">${promoTag(p)}<div class="pci" style="background-image:linear-gradient(180deg,rgba(11,36,71,0) 45%,rgba(11,36,71,.35)),url('${p.foto}');background-position:${p.pos}"><span class="pct">${p.type}</span><div class="pcr">${chip}</div></div><div class="pcb"><p class="pcrt">${pin}${String(p.route||"").replace(/ - /g," – ")}</p><h3>${p.name}</h3><p class="pcl">${cal}${cap(p.days)}</p><p class="pcl pcs">${pl}${p.start=="jakarta"?"Berangkat hanya dari Jakarta":"Berangkat dari seluruh kota di Indonesia"}</p><div class="pcp">${tg}<div class="price">${minPrice(p)}</div></div><a class="pcbtn" href="detail?p=${p.slug}">Lihat detail <span aria-hidden="true">→</span></a></div></article>`};
 function schedule(p){
   const g={};dates(p).forEach(x=>{const k=`${MONTH[x.d.getMonth()]} ${x.d.getFullYear()}`;(g[k]=g[k]||[]).push(x)});
-  return Object.entries(g).map(([k,a],i)=>`<details${i<2?" open":""}><summary>${k}</summary><div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}.`)}">${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`).join("")||"<p>Jadwal baru segera diumumkan.</p>";
+  const m0=p.price&&p.price.length?rowMin(p):null;
+  return Object.entries(g).map(([k,a],i)=>{const pr=a.filter(x=>x.promo),h=pr.length?Math.max(...pr.map(x=>x.h)):0;
+   const note=pr.length?`<p class="dpromo">🔥 <b>Promo tanggal ${pr.map(x=>x.d.getDate()).join(", ")}</b>${h?` · hemat ${rp(h)}/orang`:""}${h&&m0&&m0[1]>h?` · mulai <s>${rp(m0[1])}</s> <b>${rp(m0[1]-h)}</b>`:""}</p>`:"";
+   return `<details${i<2||pr.length?" open":""}><summary>${k}${pr.length?' <span class="dpb">🔥 Promo</span>':""}</summary>${note}<div class="dates">${a.map(x=>`<a class="date${x.peak?" peak":""}${x.promo?" promo":""}" target="_blank" rel="noopener" href="${wa(`Halo Konsorsium Nasional, saya agent. Mohon cek seat ${p.name} tanggal ${label(x.d)}${x.promo?" (promo)":""}.`)}">${x.promo?"<em>🔥</em>":""}${x.d.getDate()}<small>${["Min","Sen","Sel","Rab","Kam","Jum","Sab"][x.d.getDay()]}</small></a>`).join("")}</div></details>`}).join("")||"<p>Jadwal baru segera diumumkan.</p>";
 }
 const NAV=[["./","Beranda"],["paket","Paket"],...(PACKAGES.some(isPromo)?[["promo","Promo"]]:[]),["info-product","Info Product"],["dokumentasi","Dokumentasi"],["kontak","Kontak Kami"],["agent","Daftar Agent"]];
 const here0=location.pathname.split("/").pop().replace(/\.html$/,""),here=(here0==""||here0=="index")?"./":here0;
@@ -67,8 +71,8 @@ if($("#filter")){
 if($("#pcards")){
  const L=PACKAGES.filter(isPromo),hari=p=>p.type;
  const chips=p=>{const parts=String(p.route||"").split(/\s+-\s+/).filter(Boolean);if(/3/.test(p.type)&&parts.length>=3){const last=parts.slice(2).join(" + "),c=/bangkok|pattaya/i.test(last)?"r":"g";return `<span class="rc">${parts.slice(0,2).join(" – ")}</span><span class="rc ${c}">${last}</span>`}return `<span class="rc">${parts.join(" – ")}</span>`};
- const per=p=>p.promoPeriode||(p.promoSampai?"Sampai "+tglPromo(p.promoSampai):"Terbatas");
- const prc=p=>{const m=p.price.length?rowMin(p):null;return `<article class="prc"><a class="prci" href="detail?p=${p.slug}" style="background-image:linear-gradient(180deg,rgba(11,36,71,0) 50%,rgba(11,36,71,.4)),url('${p.foto}');background-position:${p.pos}"><span class="prb">${E0(p.promo||"PROMO")}</span><span class="pct">${p.type}</span><div class="pcr">${chips(p)}</div></a><div class="prcb"><h3><a href="detail?p=${p.slug}">${p.name}</a></h3><p class="prper"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Periode Promo: ${E0(per(p))}</p>${m?`<p class="prp">Mulai ${strike(m)} <b>${rp(m[1])}</b>/orang</p>`:""}<a class="prk" href="detail?p=${p.slug}"><span>🔥 ${E0(p.promoKet||"Harga Spesial Terbatas!")}</span><i aria-hidden="true">→</i></a></div></article>`};
+ const per=p=>{if(p.promoPeriode)return p.promoPeriode;if(p.promoSampai)return"Sampai "+tglPromo(p.promoSampai);const d=promoDates(p);return d.length?`${d.length} tanggal berangkat (mulai ${d[0].d.getDate()} ${MONTH[d[0].d.getMonth()]} ${d[0].d.getFullYear()})`:"Terbatas"};
+ const prc=p=>{const m=p.price.length?rowMin(p):null;return `<article class="prc"><a class="prci" href="detail?p=${p.slug}" style="background-image:linear-gradient(180deg,rgba(11,36,71,0) 50%,rgba(11,36,71,.4)),url('${p.foto}');background-position:${p.pos}"><span class="prb">${E0(p.promo||(promoDates(p).length?"Promo Tanggal Tertentu":"PROMO"))}</span><span class="pct">${p.type}</span><div class="pcr">${chips(p)}</div></a><div class="prcb"><h3><a href="detail?p=${p.slug}">${p.name}</a></h3><p class="prper"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Periode Promo: ${E0(per(p))}</p>${m?`<p class="prp">Mulai ${strike(m)} <b>${rp(m[1])}</b>/orang</p>`:""}<a class="prk" href="detail?p=${p.slug}"><span>🔥 ${E0(p.promoKet||"Harga Spesial Terbatas!")}</span><i aria-hidden="true">→</i></a></div></article>`};
  const fill=(id,vals)=>$(id).insertAdjacentHTML("beforeend",vals.map(v=>`<option value="${String(v).replace(/"/g,"&quot;")}">${v}</option>`).join(""));
  fill("#pf-tujuan",[...new Set(L.flatMap(destOf))]);fill("#pf-periode",[...new Set(L.map(per))]);
  const run=()=>{const t=$("#pf-tujuan").value,r=$("#pf-periode").value,X=L.filter(p=>(!t||destOf(p).includes(t))&&(!r||per(p)==r));
@@ -87,7 +91,7 @@ if($("#detail")){
   <h2>Itinerary</h2>${p.it.map((d,i)=>`<details${i?"":" open"}><summary>Hari ${i+1}: ${d[0]} (${d[1]})</summary><p>${d[2]}</p>${d[3]?`<p class="muted">Hotel: ${d[3]}</p>`:""}</details>`).join("")}
   <div class="cols"><div class="box"><h2>Termasuk</h2><ul>${li(p.inc)}</ul></div><div class="box"><h2>Tidak termasuk</h2><ul>${li(p.exc)}</ul></div></div>
   <div class="box"><h2>DP dan biaya</h2><ul>${li(p.costs)}</ul></div>
-  <h2>Jadwal keberangkatan</h2><p class="muted">Tanggal merah = high season. Ketuk tanggal untuk cek seat.</p>${schedule(p)}
+  <h2>Jadwal keberangkatan</h2><p class="muted">Tanggal merah = high season. Tanggal bertanda 🔥 = promo. Ketuk tanggal untuk cek seat.</p>${schedule(p)}
   ${p.terms&&p.terms.length?`<h2>Syarat dan ketentuan</h2><details><summary>Baca selengkapnya</summary><ol>${li(p.terms)}</ol></details>`:""}`;
 }
 if($("#jadwal")){
