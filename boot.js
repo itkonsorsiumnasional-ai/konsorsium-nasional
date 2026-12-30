@@ -13,8 +13,11 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentEleme
    else if(/^G-[A-Z0-9]+$/.test(ga)){window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ga);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ga;document.head.appendChild(s)}
    document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');if(a)track("wa_click",{link_url:a.href,halaman:location.pathname})},true)}
   window.SITE={name:"Konsorsium Nasional",wa:C.site.wa,waDisplay:C.site.waDisplay,domain:C.site.domain,tagline:C.site.tagline,ticker:C.site.ticker||[],kota:C.site.kota||[],kantor:C.site.kantor||[],sosmed:C.site.sosmed||{},email:C.site.email||"",jam:C.site.jam||[],dokhero:C.site.dokhero||[],hero:C.home||{}};
-  window.PACKAGES=(C.packages||[]).filter(p=>p.aktif!==false).map(p=>({...p,
-    price:(p.price||[]).map(x=>[x.kota,+x.harga||0,+x.coret||0]),
+  const _t0=new Date();_t0.setHours(0,0,0,0);
+  const _exp=p=>{const m=String(p.promoSampai||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return !!m&&new Date(+m[1],+m[2]-1,+m[3])<_t0};
+  window.PACKAGES=(C.packages||[]).filter(p=>p.aktif!==false).map(p=>({...p,promo:_exp(p)?"":(p.promo||""),
+    price:(p.price||[]).map(x=>[x.kota,+x.harga||0,_exp(p)?0:(+x.coret||0)]),
+    psched:Object.fromEntries((p.jadwal||[]).filter(j=>j.bulan&&(j.promoTgl||"").trim()).map(j=>[j.bulan,{t:j.promoTgl.trim().split(/[\s,]+/).map(x=>parseInt(x)).filter(Boolean),h:+j.hemat||0}])),
     sched:Object.fromEntries((p.jadwal||[]).filter(j=>j.bulan&&(j.tgl||"").trim()).map(j=>[j.bulan,j.tgl.trim()])),
     it:(p.it||[]).map(d=>[d.judul,d.makan,d.isi,d.hotel||""]),
     inc:p.inc||[],exc:p.exc||[],costs:p.costs||[],terms:p.terms||[]}));
