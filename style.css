@@ -491,3 +491,9 @@ td .coret{display:inline;margin-right:8px}
 .prk i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #1450c8;color:#1450c8;display:grid;place-items:center}
 @media(max-width:860px){.pmfeat{grid-template-columns:repeat(2,1fr);gap:6px}.pmfeat div{border-left:0;justify-content:flex-start}.pmh::before{background-size:100% auto;opacity:.25;-webkit-mask-image:none;mask-image:none}.pmburst{display:none}.pmh{padding-bottom:100px}}
 .prci .pcr .rc{flex:1 1 auto;font-size:11px;padding:7px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip}
+
+/* tanggal promo */
+.date.promo{position:relative;background:#fff3d6;border:2px solid #e8b339;color:#7a4b00}
+.date.promo em{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:14px}
+.dpromo{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#ffeceb;color:#a3141d;font-size:14px}.dpromo s{color:#7b8499}
+.dpb{display:inline-block;margin-left:8px;background:#d9232d;color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px}
