@@ -8759,5 +8759,201 @@
    "ket": "Batu Cave, Kuala Lumpur",
    "trip": "Rombongan Tour 2 dan 3 Negara Asia"
   }
- ]
+ ],
+ "seat": {
+  "raw": "Update seat 2 & 3 Negara 🇲🇾🇸🇬🇹🇭 periode Januari-Maret 2027\n\nKeberangkatan Dari seluruh Kota/Airport di Indonesia\n\nDaftar 01 Orang Berangkat\n\n✈️ 06 Januari 2027\n* 2 dan 3 Negara Bus 1  FULL \n* 2 dan 3 Negara Bus 2 FULL \n* 2 dan 3 Negara Bus 3  FULL \n\n✈️ 13 Januari 2027\n* 2 dan 3 Negara Bus 1 FULL\n* 2 dan 3 Negara Bus 2 sisa 4 Seat\n* \n✈️ 20 Januari 2027\n* 2 dan 3 Negara Bus 1  FULL\n* 2 dan 3 Negara Bus 2 sisa 12 Seat\n\n✈️ 27 Januari 2027\n* 2 dan 3 Negara Bus 1 sisa 23 Seat\n\n✈️ 01 Februari 2027\n*  3 Negara Bus 1 sisa 25 Seat\n\n✈️ 06 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 07 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 08 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 09 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 10 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 11 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 12 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 17 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n✈️ 24 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\n ✈️ 31 Maret 2027\n* 2 dan 3 Negara Bus 1 sisa 25 Seat\n\nSeat berlaku selama persediaan masih ada\n",
+  "judul": "Update seat 2 & 3 Negara 🇲🇾🇸🇬🇹🇭 periode Januari-Maret 2027",
+  "update": "2026-12-31",
+  "items": [
+   {
+    "tgl": "2027-01-06",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": true,
+      "sisa": 0
+     },
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 2",
+      "full": true,
+      "sisa": 0
+     },
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 3",
+      "full": true,
+      "sisa": 0
+     }
+    ]
+   },
+   {
+    "tgl": "2027-01-13",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": true,
+      "sisa": 0
+     },
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 2",
+      "full": false,
+      "sisa": 4
+     }
+    ]
+   },
+   {
+    "tgl": "2027-01-20",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": true,
+      "sisa": 0
+     },
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 2",
+      "full": false,
+      "sisa": 12
+     }
+    ]
+   },
+   {
+    "tgl": "2027-01-27",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 23
+     }
+    ]
+   },
+   {
+    "tgl": "2027-02-01",
+    "baris": [
+     {
+      "jenis": "3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-06",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-07",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-08",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-09",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-10",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-11",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-12",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-17",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-24",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   },
+   {
+    "tgl": "2027-03-31",
+    "baris": [
+     {
+      "jenis": "2 dan 3 Negara",
+      "bus": "Bus 1",
+      "full": false,
+      "sisa": 25
+     }
+    ]
+   }
+  ]
+ }
 }
