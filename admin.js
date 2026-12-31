@@ -150,6 +150,10 @@ function viewHome(){
   const aktif=C.packages.filter(p=>p.aktif!==false).length;
   return `<div class="hint">Perubahan yang kamu simpan langsung ditulis ke repositori GitHub. Website memperbaruinya otomatis dalam sekitar 1 menit.</div>
   <div class="stats"><div class="stat"><b>${aktif}/${C.packages.length}</b>Paket tampil</div><div class="stat"><b>${C.galeri.length}</b>Slide galeri</div><div class="stat"><b>${C.flyers.length}</b>Flyer</div><div class="stat"><b>${C.terms.length}</b>Poin syarat</div></div>
+  <div class="card"><h2>Update seat (2 &amp; 3 Negara)</h2><p class="muted" style="margin-bottom:8px">Tempel teks update seat dari WhatsApp apa adanya (format: baris ✈️ tanggal, lalu baris * Bus 1 FULL atau sisa N Seat). Klik Terapkan lalu Simpan. Tanggal yang sudah lewat hilang otomatis.</p>
+  <textarea id="seat-raw" rows="9" class="mono" spellcheck="false" placeholder="✈️ 06 Januari 2027&#10;* 2 dan 3 Negara Bus 1 FULL&#10;✈️ 13 Januari 2027&#10;* 2 dan 3 Negara Bus 2 sisa 4 Seat">${esc((C.seat&&C.seat.raw)||"")}</textarea>
+  <p class="muted">${C.seat&&C.seat.items?C.seat.items.length+" tanggal terbaca, diperbarui "+esc(C.seat.update||"-"):"Belum ada data seat."}</p>
+  <button class="btn sm" data-act="seat-apply">Terapkan update seat</button> <button class="btn out sm" data-act="seat-clear">Kosongkan</button></div>
   <div class="card"><h2>Paket</h2>${C.packages.map((p,i)=>`<div class="row"><div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${p.price.length?"Mulai dari "+rp(Math.min(...p.price.map(x=>+x.harga||0))):"Harga: hubungi admin"} · ${p.jadwal.length} bulan jadwal</span></div><span class="badge${p.aktif===false?" off":""}">${p.aktif===false?"Disembunyikan":"Tampil"}</span><button class="btn out sm" data-act="pkg-edit" data-i="${i}">Edit</button></div>`).join("")||"<p class='muted'>Belum ada paket.</p>"}</div>`;
 }
 function viewJson(){
@@ -229,6 +233,18 @@ function applyPkgJson(raw){
     const r=readPkg(L[0]);if(!r.rep.length)throw new Error("Tidak ada kolom yang dikenali. Kolom yang dibaca: nama, rute, durasi, harga, jadwal, itinerary, termasuk, tidak termasuk, biaya, syarat dan ketentuan.");
     if(!ok("Terbaca: "+r.rep.join(", ")+"."+(r.unk.length?"\n\nTidak dikenali (dilewati): "+r.unk.join(", ")+".":"")+"\n\nBagian yang terbaca akan menggantikan isi paket ini. Lanjutkan?"))return;
     Object.assign(C.packages[pi],r.data);mark();render(1);toast("JSON diterapkan: "+r.rep.join(", ")+". Klik Simpan untuk menyimpan.")}catch(e){toast("JSON tidak valid: "+e.message,1)}
+}
+const BULAN_ID={januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
+function parseSeat(t){
+  const items=[];let cur=null,judul="";
+  String(t).split(/\r?\n/).forEach(l=>{l=l.replace(/\u00a0/g," ").trim();if(!l)return;
+    if(/update seat/i.test(l)&&!judul){judul=l.replace(/^[^A-Za-z0-9]+/,"");return}
+    const m=l.match(/(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})/i);
+    if(m&&/^[^A-Za-z0-9]*\d|✈/.test(l)){cur={tgl:m[3]+"-"+String(BULAN_ID[m[2].toLowerCase()]).padStart(2,"0")+"-"+m[1].padStart(2,"0"),baris:[]};items.push(cur);return}
+    if(cur&&/^[*\-•·]/.test(l)){const s=l.replace(/^[*\-•·]\s*/,"").trim();if(!s)return;const b=s.match(/^(.*?)\s*(bus\s*\d+)\s*(.*)$/i);if(!b)return;
+      const rest=b[3],full=/full/i.test(rest),sm=rest.match(/sisa\s*(\d+)/i);if(!full&&!sm)return;
+      cur.baris.push({jenis:b[1].trim(),bus:b[2].replace(/\s+/," ").replace(/^./,c=>c.toUpperCase()),full,sisa:full?0:+sm[1]})}});
+  return{judul,items:items.filter(x=>x.baris.length)};
 }
 function jenisList(){return [...new Set(["3 Negara","2 Negara","Thailand",...C.packages.map(x=>(x.type||"").trim()).filter(Boolean)])]}
 function viewPaketEdit(){
@@ -364,6 +380,8 @@ document.addEventListener("click",e=>{
     case"js-apply-it":{try{let x=null;try{x=JSON.parse($("#js-it").value)}catch(e){}
       if(x&&!Array.isArray(x)&&typeof x=="object"&&Object.keys(x).some(k=>!ALIAS.it.includes(k)&&k!="detail")){applyPkgJson($("#js-it").value);return}
       const it=normIt($("#js-it").value);if(!ok("Ganti itinerary dengan "+it.length+" hari dari JSON ini?"))return;C.packages[pi].it=it;mark();render(1);toast("Itinerary diterapkan: "+it.length+" hari. Klik Simpan untuk menyimpan.")}catch(e){toast("JSON itinerary tidak valid: "+e.message,1)}return}
+    case"seat-apply":{const raw=$("#seat-raw").value,r=parseSeat(raw);if(!r.items.length){toast("Tidak ada tanggal yang terbaca. Pastikan ada baris tanggal dan baris Bus.",1);return}C.seat={raw,judul:r.judul,update:new Date().toISOString().slice(0,10),items:r.items};mark();render(1);toast(r.items.length+" tanggal seat terbaca. Klik Simpan untuk menyimpan.");return}
+    case"seat-clear":if(ok("Hapus semua data update seat?")){delete C.seat;mark();render(1)}return;
     case"js-apply-pkg":applyPkgJson($("#js-pkg").value);return;
     case"js-import-new":{try{const L=pkgList($("#js-new").value);const pk=L.map(x=>readPkg(x));
       const bad=pk.findIndex(r=>!r.data.name);if(bad>=0)throw new Error("Paket ke-"+(bad+1)+" belum punya nama");
