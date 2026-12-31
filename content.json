@@ -392,18 +392,18 @@
      "harga": [
       {
        "kota": "Jakarta",
-       "harga": 7690000,
-       "coret": 7250000
+       "harga": 7250000,
+       "coret": 7690000
       },
       {
        "kota": "Surabaya",
-       "harga": 7690000,
-       "coret": 7550000
+       "harga": 7550000,
+       "coret": 7690000
       },
       {
        "kota": "Medan",
-       "harga": 6990000,
-       "coret": 6690000
+       "harga": 6690000,
+       "coret": 6990000
       }
      ]
     },
