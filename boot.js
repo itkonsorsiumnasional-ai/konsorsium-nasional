@@ -15,6 +15,7 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentEleme
   window.SITE={name:"Konsorsium Nasional",wa:C.site.wa,waDisplay:C.site.waDisplay,domain:C.site.domain,tagline:C.site.tagline,ticker:C.site.ticker||[],kota:C.site.kota||[],kantor:C.site.kantor||[],sosmed:C.site.sosmed||{},email:C.site.email||"",jam:C.site.jam||[],dokhero:C.site.dokhero||[],hero:C.home||{}};
   const _t0=new Date();_t0.setHours(0,0,0,0);
   const _exp=p=>{const m=String(p.promoSampai||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return !!m&&new Date(+m[1],+m[2]-1,+m[3])<_t0};
+  window.SEAT=(()=>{const s=C.seat;if(!s||!s.items)return{items:[],judul:"",update:""};return{judul:s.judul||"",update:s.update||"",items:s.items.map(x=>{const m=String(x.tgl).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?{d:new Date(+m[1],+m[2]-1,+m[3]),baris:x.baris||[]}:null}).filter(x=>x&&x.d>=_t0&&x.baris.length).sort((a,c)=>a.d-c.d)}})();
   window.PACKAGES=(C.packages||[]).filter(p=>p.aktif!==false).map(p=>({...p,hhUpdate:p.hargaUpdate||"",promo:_exp(p)?"":(p.promo||""),
     price:(p.price||[]).map(x=>[x.kota,+x.harga||0,_exp(p)?0:(+x.coret||0)]),
     hh:(p.hargaHarian||[]).map(x=>{const m=String(x.tgl||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?{d:new Date(+m[1],+m[2]-1,+m[3]),season:x.season||"",seat:x.seat||"",promo:!!x.promo,rows:(x.harga||[]).filter(r=>r.kota&&+r.harga>0&&!/land\s*tour/i.test(r.kota)).map(r=>[r.kota,+r.harga||0,+r.coret||0])}:null}).filter(x=>x&&x.rows.length&&x.d>=_t0).sort((a,c)=>a.d-c.d),
