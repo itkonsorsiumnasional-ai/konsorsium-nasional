@@ -516,3 +516,11 @@ td .coret{display:inline;margin-right:8px}
 .hhn{margin:12px 2px 0;color:#5b6577;font-size:13px}
 @media(max-width:700px){.hht{overflow:visible}.hhr{min-width:0;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;border:1px solid #e8eef8;border-radius:12px;margin-bottom:8px;background:#fff}.hhh{display:none}.hhr .hhd{grid-column:1/3}.hhr .hhs{grid-column:3;text-align:right}.hhr [data-k]::before{content:attr(data-k);display:block;font-size:11px;color:#7b8499}.hhr .hhq{grid-column:1/3}.hhr .btn{grid-column:3;justify-self:end}}
 @media(max-width:700px){.hhr .btn{white-space:nowrap;padding:8px 12px}.hhp b{font-size:13px;white-space:nowrap}.hhr [data-k]{min-width:0}}
+
+/* update seat */
+.sc{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.sc.f{background:#ffe1e1;color:#b42318}.sc.o{background:#dcf5e5;color:#116b39}
+.seatbox{margin:14px 0;padding:12px 16px;background:#fff;border:1px solid #d5e0f2;border-radius:14px}
+.seatbox summary{cursor:pointer;font-weight:800;color:var(--navy)}.seatbox summary small{font-weight:500;color:#6b7893;margin-left:8px}
+.seatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.seati{border:1px solid #e8eef8;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
