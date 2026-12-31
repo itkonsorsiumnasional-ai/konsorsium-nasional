@@ -388,22 +388,22 @@
      "tgl": "2027-02-01",
      "season": "Imlek",
      "seat": "25 SEAT",
-     "promo": false,
+     "promo": true,
      "harga": [
       {
        "kota": "Jakarta",
-       "harga": 7250000,
-       "coret": 0
+       "harga": 7690000,
+       "coret": 7250000
       },
       {
        "kota": "Surabaya",
-       "harga": 7550000,
-       "coret": 0
+       "harga": 7690000,
+       "coret": 7550000
       },
       {
        "kota": "Medan",
-       "harga": 6690000,
-       "coret": 0
+       "harga": 6990000,
+       "coret": 6690000
       }
      ]
     },
